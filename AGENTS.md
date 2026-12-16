@@ -92,6 +92,13 @@ These rules apply to the entire repository and MUST be followed for every change
 - Ensure WASM files and decoders are served from the correct production paths with appropriate MIME/content encoding. If files are copied during `postinstall`, do not commit generated/ignored copies without an explicit need, and do not delete assets not created by the current task.
 - Do not raise the compatibility date, runtime version, browser target, or SSR configuration to solve an unrelated problem. Explain the reason and verify the impact if such a change is necessary.
 
+## Git commits
+
+- When a commit is explicitly requested, its message MUST follow Conventional Commits format: `<type>[optional scope]: <description>`. Use a type that accurately describes the change, such as `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`.
+- Mark breaking changes with `!` after the type/scope and explain them with a `BREAKING CHANGE:` footer when needed.
+- NEVER append a `Co-authored-by` trailer to a commit.
+- Do not create commits unless the user explicitly requests one.
+
 ## Performance and regression validation
 
 - Performance optimizations MUST have a representative test scenario and a relevant before/after comparison. Record the same conditions—device/browser, project size, object/NPC count, rendering quality, and measured metrics—and do not present different workloads as equivalent.

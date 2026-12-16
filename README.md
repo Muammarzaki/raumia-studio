@@ -19,11 +19,16 @@ The development server is available at `http://localhost:3000`.
 ## Project checks
 
 ```sh
+bun run check
+
+# Run checks individually
 bun run lint
 bun run typecheck
 bun run test:browser
 bun run build
 ```
+
+`bun run check` runs linting, typechecking, browser tests, and a production build in sequence. `bun run test` is an alias for the browser test suite.
 
 Browser tests run in headless Chromium. If Chromium is not installed yet, run `bunx playwright install chromium` once.
 

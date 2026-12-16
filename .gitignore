@@ -9,6 +9,9 @@ dist
 # Node dependencies
 node_modules
 
+# WASM assets copied from dependencies during postinstall
+/public/wasm/*.wasm
+
 # Logs
 logs
 *.log

@@ -2,9 +2,13 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-	compatibilityDate: "2025-07-15",
+	compatibilityDate: "2026-12-01",
 	devtools: { enabled: true },
 	modules: ["@nuxt/ui", "@pinia/nuxt", "@vueuse/nuxt"],
+	routeRules: {
+		"/studio/**": { ssr: false },
+		"/view/**": { ssr: false },
+	},
 	css: ["~/assets/css/main.css"],
 	hooks: {
 		"vite:extendConfig"(config) {
@@ -29,5 +33,19 @@ export default defineNuxtConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
+		optimizeDeps: {
+			exclude: [
+				"@dimforge/rapier3d-compat",
+				"@recast-navigation/three",
+				"recast-navigation",
+				"replicad",
+				"replicad-opencascadejs",
+				"web-ifc",
+			],
+		},
+		assetsInclude: ["**/*.wasm"],
+		build: {
+			target: "esnext",
+		},
 	},
 });

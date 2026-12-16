@@ -1,4 +1,5 @@
 ---
+
 title: KeepAlive Component Best Practices
 impact: HIGH
 impactDescription: KeepAlive caches component instances; misuse causes stale data, memory growth, or unexpected lifecycle behavior
@@ -24,20 +25,22 @@ tags: [vue3, keepalive, cache, performance, router, dynamic-components]
 Use KeepAlive when switching between views where state should persist (tabs, multi-step forms, dashboards). Avoid it when each visit should start fresh.
 
 **BAD:**
+
 ```vue
 <template>
-  <!-- State resets on every switch -->
-  <component :is="currentTab" />
+	<!-- State resets on every switch -->
+	<component :is="currentTab" />
 </template>
 ```
 
 **GOOD:**
+
 ```vue
 <template>
-  <!-- State preserved between switches -->
-  <KeepAlive>
-    <component :is="currentTab" />
-  </KeepAlive>
+	<!-- State preserved between switches -->
+	<KeepAlive>
+		<component :is="currentTab" />
+	</KeepAlive>
 </template>
 ```
 
@@ -54,9 +57,9 @@ Always cap cache size with `max` and restrict caching to specific components whe
 
 ```vue
 <template>
-  <KeepAlive :max="5" include="Dashboard,Settings">
-    <component :is="currentView" />
-  </KeepAlive>
+	<KeepAlive :max="5" include="Dashboard,Settings">
+		<component :is="currentView" />
+	</KeepAlive>
 </template>
 ```
 
@@ -73,9 +76,9 @@ defineOptions({ name: 'TabA' })
 
 ```vue
 <template>
-  <KeepAlive include="TabA,TabB">
-    <component :is="currentTab" />
-  </KeepAlive>
+	<KeepAlive include="TabA,TabB">
+		<component :is="currentTab" />
+	</KeepAlive>
 </template>
 ```
 
@@ -96,9 +99,12 @@ function invalidateCache(view) {
 </script>
 
 <template>
-  <KeepAlive>
-    <component :is="currentView" :key="`${currentView}-${viewKeys[currentView]}`" />
-  </KeepAlive>
+	<KeepAlive>
+		<component
+			:is="currentView"
+			:key="`${currentView}-${viewKeys[currentView]}`"
+		/>
+	</KeepAlive>
 </template>
 ```
 
@@ -126,11 +132,11 @@ Decide whether navigation should show cached state or a fresh view. A common pat
 
 ```vue
 <template>
-  <router-view v-slot="{ Component, route }">
-    <KeepAlive>
-      <component :is="Component" :key="route.fullPath" />
-    </KeepAlive>
-  </router-view>
+	<router-view v-slot="{ Component, route }">
+		<KeepAlive>
+			<component :is="Component" :key="route.fullPath" />
+		</KeepAlive>
+	</router-view>
 </template>
 ```
 

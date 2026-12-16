@@ -1,4 +1,5 @@
 ---
+
 name: routing
 description: File-based routing, dynamic routes, navigation, and middleware in Nuxt
 ---
@@ -58,11 +59,11 @@ console.log(route.params.id)
 
 ```vue
 <template>
-  <nav>
-    <NuxtLink to="/">Home</NuxtLink>
-    <NuxtLink to="/about">About</NuxtLink>
-    <NuxtLink :to="{ name: 'posts-id', params: { id: 1 } }">Post 1</NuxtLink>
-  </nav>
+	<nav>
+		<NuxtLink to="/">Home</NuxtLink>
+		<NuxtLink to="/about">About</NuxtLink>
+		<NuxtLink :to="{ name: 'posts-id', params: { id: 1 } }">Post 1</NuxtLink>
+	</nav>
 </template>
 ```
 
@@ -89,12 +90,12 @@ function goToPost(id: number) {
 ```ts
 // middleware/auth.ts
 export default defineNuxtRouteMiddleware((to, from) => {
-  const isAuthenticated = false // Your auth logic
+	const isAuthenticated = false; // Your auth logic
 
-  if (!isAuthenticated) {
-    return navigateTo('/login')
-  }
-})
+	if (!isAuthenticated) {
+		return navigateTo("/login");
+	}
+});
 ```
 
 Apply to pages:
@@ -115,8 +116,8 @@ Name files with `.global` suffix:
 ```ts
 // middleware/logging.global.ts
 export default defineNuxtRouteMiddleware((to, from) => {
-  console.log('Navigating to:', to.path)
-})
+	console.log("Navigating to:", to.path);
+});
 ```
 
 ### Inline Middleware
@@ -171,23 +172,23 @@ Define layouts in `app/layouts/`:
 ```vue
 <!-- layouts/default.vue -->
 <template>
-  <div>
-    <header>Header</header>
-    <slot />
-    <footer>Footer</footer>
-  </div>
+	<div>
+		<header>Header</header>
+		<slot />
+		<footer>Footer</footer>
+	</div>
 </template>
 ```
 
 ```vue
 <!-- layouts/admin.vue -->
 <template>
-  <div class="admin">
-    <AdminSidebar />
-    <main>
-      <slot />
-    </main>
-  </div>
+	<div class="admin">
+		<AdminSidebar />
+		<main>
+			<slot />
+		</main>
+	</div>
 </template>
 ```
 
@@ -250,8 +251,8 @@ pages/
 ```vue
 <!-- pages/parent.vue -->
 <template>
-  <NuxtPage />
-  <aside><NuxtPage name="sidebar" /></aside>
+	<NuxtPage />
+	<aside><NuxtPage name="sidebar" /></aside>
 </template>
 ```
 

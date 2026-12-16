@@ -1,4 +1,5 @@
 ---
+
 title: Template Refs Become Null When Elements Are Unmounted
 impact: MEDIUM
 impactDescription: Refs become null when conditionally rendered elements are removed, causing errors if not handled
@@ -20,6 +21,7 @@ This is especially tricky with `watchEffect` since it runs automatically and may
 - [ ] Use optional chaining (?.) when accessing ref properties in uncertain contexts
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, watchEffect } from 'vue'
@@ -34,12 +36,13 @@ watchEffect(() => {
 </script>
 
 <template>
-  <input v-if="showInput" ref="inputEl" />
-  <button @click="showInput = !showInput">Toggle</button>
+	<input v-if="showInput" ref="inputEl">
+	<button @click="showInput = !showInput">Toggle</button>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, watchEffect } from 'vue'
@@ -59,8 +62,8 @@ watchEffect(() => {
 </script>
 
 <template>
-  <input v-if="showInput" ref="inputEl" />
-  <button @click="showInput = !showInput">Toggle</button>
+	<input v-if="showInput" ref="inputEl">
+	<button @click="showInput = !showInput">Toggle</button>
 </template>
 ```
 
@@ -80,7 +83,7 @@ watch(inputEl, (el) => {
 </script>
 
 <template>
-  <input v-if="showInput" ref="inputEl" />
+	<input v-if="showInput" ref="inputEl">
 </template>
 ```
 
@@ -98,7 +101,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <input v-if="showInput" ref="my-input" />
+	<input v-if="showInput" ref="my-input">
 </template>
 ```
 
@@ -114,10 +117,11 @@ const showInput = ref(true)
 </script>
 
 <template>
-  <!-- Element always exists in DOM, ref is never null -->
-  <input v-show="showInput" ref="inputEl" />
+	<!-- Element always exists in DOM, ref is never null -->
+	<input v-show="showInput" ref="inputEl">
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Template Refs](https://vuejs.org/guide/essentials/template-refs.html)

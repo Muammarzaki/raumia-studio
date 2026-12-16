@@ -1,4 +1,5 @@
 ---
+
 title: Use Class-based Animations for Non-Enter/Leave Effects
 impact: LOW
 impactDescription: Class-based animations are simpler and more performant for elements that remain in the DOM
@@ -18,12 +19,14 @@ tags: [vue3, animation, css, class-binding, state]
 - Consider using `setTimeout` to auto-remove animation classes
 
 **When to Use Class-based Animations:**
+
 - User feedback (shake on error, pulse on success)
 - Attention-grabbing effects (highlight changes)
 - Hover/focus states that need more than CSS transitions
 - Any animation where the element stays mounted
 
 **When to Use Transition Component:**
+
 - Elements entering/leaving the DOM (v-if/v-show)
 - Route transitions
 - List item additions/removals
@@ -50,10 +53,10 @@ function submitForm() {
 </script>
 
 <template>
-  <div :class="{ shake: showError }">
-    <button @click="submitForm">Submit</button>
-    <span v-if="showError">This feature is disabled!</span>
-  </div>
+	<div :class="{ shake: showError }">
+		<button @click="submitForm">Submit</button>
+		<span v-if="showError">This feature is disabled!</span>
+	</div>
 </template>
 
 <style>
@@ -89,12 +92,9 @@ async function save() {
 </script>
 
 <template>
-  <button
-    @click="save"
-    :class="{ pulse: saved }"
-  >
-    {{ saved ? 'Saved!' : 'Save' }}
-  </button>
+	<button @click="save" :class="{ pulse: saved }">
+		{{ saved ? 'Saved!' : 'Save' }}
+	</button>
 </template>
 
 <style>
@@ -125,11 +125,7 @@ watch(value, () => {
 </script>
 
 <template>
-  <div
-    :class="{ highlight: justUpdated }"
-  >
-    Value: {{ value }}
-  </div>
+	<div :class="{ highlight: justUpdated }">Value: {{ value }}</div>
 </template>
 
 <style>
@@ -159,12 +155,12 @@ function notifyUser() {
 </script>
 
 <template>
-  <div
-    :class="{ bounce: needsAttention }"
-    @animationend="needsAttention = false"
-  >
-    <BellIcon />
-  </div>
+	<div
+		:class="{ bounce: needsAttention }"
+		@animationend="needsAttention = false"
+	>
+		<BellIcon />
+	</div>
 </template>
 
 <style>
@@ -196,12 +192,9 @@ function triggerAnimation() {
 </script>
 
 <template>
-  <div
-    :class="{ animate: isAnimating }"
-    @animationend="isAnimating = false"
-  >
-    Content
-  </div>
+	<div :class="{ animate: isAnimating }" @animationend="isAnimating = false">
+		Content
+	</div>
 </template>
 ```
 
@@ -209,22 +202,22 @@ function triggerAnimation() {
 
 ```javascript
 // composables/useAnimation.js
-import { ref } from 'vue'
+import { ref } from "vue";
 
 export function useAnimation(duration = 500) {
-  const isAnimating = ref(false)
+	const isAnimating = ref(false);
 
-  function trigger() {
-    isAnimating.value = true
-    setTimeout(() => {
-      isAnimating.value = false
-    }, duration)
-  }
+	function trigger() {
+		isAnimating.value = true;
+		setTimeout(() => {
+			isAnimating.value = false;
+		}, duration);
+	}
 
-  return {
-    isAnimating,
-    trigger
-  }
+	return {
+		isAnimating,
+		trigger,
+	};
 }
 ```
 
@@ -237,18 +230,12 @@ const pulse = useAnimation(500)
 </script>
 
 <template>
-  <button
-    :class="{ shake: shake.isAnimating.value }"
-    @click="shake.trigger()"
-  >
-    Shake me
-  </button>
+	<button :class="{ shake: shake.isAnimating.value }" @click="shake.trigger()">
+		Shake me
+	</button>
 
-  <button
-    :class="{ pulse: pulse.isAnimating.value }"
-    @click="pulse.trigger()"
-  >
-    Pulse me
-  </button>
+	<button :class="{ pulse: pulse.isAnimating.value }" @click="pulse.trigger()">
+		Pulse me
+	</button>
 </template>
 ```

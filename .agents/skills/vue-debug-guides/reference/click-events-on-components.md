@@ -1,4 +1,5 @@
 ---
+
 title: Click Events on Custom Components Require Emit or Fallthrough
 impact: HIGH
 impactDescription: Native click events on custom components won't work without proper emit declaration or attribute fallthrough
@@ -19,19 +20,20 @@ tags: [vue3, events, components, emit, click, migration]
 - [ ] For multi-root components, explicitly bind `$attrs` or emit events
 
 **Incorrect:**
+
 ```html
 <!-- WRONG: Expecting native click to work on custom component -->
 <template>
-  <MyButton @click="handleClick">Click me</MyButton>
-  <!-- This may not work as expected! -->
+	<MyButton @click="handleClick">Click me</MyButton>
+	<!-- This may not work as expected! -->
 </template>
 ```
 
 ```html
 <!-- WRONG: Vue 2 .native modifier doesn't exist in Vue 3 -->
 <template>
-  <MyButton @click.native="handleClick">Click me</MyButton>
-  <!-- Error in Vue 3: .native modifier removed -->
+	<MyButton @click.native="handleClick">Click me</MyButton>
+	<!-- Error in Vue 3: .native modifier removed -->
 </template>
 ```
 
@@ -39,13 +41,14 @@ tags: [vue3, events, components, emit, click, migration]
 <!-- WRONG: Multi-root component with no attr binding -->
 <!-- MyButton.vue -->
 <template>
-  <span>Icon</span>
-  <button>{{ label }}</button>
-  <!-- No root element to receive click! -->
+	<span>Icon</span>
+	<button>{{ label }}</button>
+	<!-- No root element to receive click! -->
 </template>
 ```
 
 **Correct:**
+
 ```html
 <!-- CORRECT: Child component emits the click event -->
 <!-- MyButton.vue -->
@@ -54,14 +57,14 @@ defineEmits(['click'])
 </script>
 
 <template>
-  <button @click="$emit('click', $event)">
-    <slot></slot>
-  </button>
+	<button @click="$emit('click', $event)">
+		<slot></slot>
+	</button>
 </template>
 
 <!-- Parent.vue -->
 <template>
-  <MyButton @click="handleClick">Click me</MyButton>
+	<MyButton @click="handleClick">Click me</MyButton>
 </template>
 ```
 
@@ -69,15 +72,15 @@ defineEmits(['click'])
 <!-- CORRECT: Single root element with automatic fallthrough -->
 <!-- MyButton.vue -->
 <template>
-  <button>
-    <slot></slot>
-  </button>
-  <!-- @click from parent automatically falls through to button -->
+	<button>
+		<slot></slot>
+	</button>
+	<!-- @click from parent automatically falls through to button -->
 </template>
 
 <!-- Parent.vue -->
 <template>
-  <MyButton @click="handleClick">Click me</MyButton>
+	<MyButton @click="handleClick">Click me</MyButton>
 </template>
 ```
 
@@ -123,13 +126,13 @@ defineOptions({
 
 ```javascript
 // In Vue 3, if you declare an event in emits:
-defineEmits(['click'])
+defineEmits(["click"]);
 
 // Then @click on the component ONLY listens to emitted events
 // NOT native click events
 
 // If you don't declare 'click' in emits:
-defineEmits(['custom-event'])
+defineEmits(["custom-event"]);
 
 // Then @click on single-root component will:
 // 1. Fall through to root element as native listener
@@ -153,9 +156,9 @@ function handleClick(event) {
 </script>
 
 <template>
-  <button @click="handleClick">
-    <slot></slot>
-  </button>
+	<button @click="handleClick">
+		<slot></slot>
+	</button>
 </template>
 ```
 
@@ -175,6 +178,7 @@ function handleClick(event) {
 ```
 
 ## Reference
+
 - [Vue.js Component Events](https://vuejs.org/guide/components/events.html)
 - [Vue.js Fallthrough Attributes](https://vuejs.org/guide/components/attrs.html)
 - [Vue 3 Migration - .native Modifier Removed](https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed.html)

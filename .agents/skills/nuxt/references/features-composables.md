@@ -1,4 +1,5 @@
 ---
+
 name: composables-auto-imports
 description: Auto-imported Vue APIs, Nuxt composables, and custom utilities
 ---
@@ -103,32 +104,32 @@ Use `useRouteAnnouncer` (with `<NuxtRouteAnnouncer>`) instead for automatic rout
 ```ts
 // composables/useCounter.ts
 export function useCounter(initial = 0) {
-  const count = ref(initial)
-  const increment = () => count.value++
-  const decrement = () => count.value--
-  return { count, increment, decrement }
+	const count = ref(initial);
+	const increment = () => count.value++;
+	const decrement = () => count.value--;
+	return { count, increment, decrement };
 }
 ```
 
 ```ts
 // composables/useAuth.ts
 export function useAuth() {
-  const user = useState<User | null>('user', () => null)
-  const isLoggedIn = computed(() => !!user.value)
+	const user = useState<User | null>("user", () => null);
+	const isLoggedIn = computed(() => !!user.value);
 
-  async function login(credentials: Credentials) {
-    user.value = await $fetch('/api/auth/login', {
-      method: 'POST',
-      body: credentials,
-    })
-  }
+	async function login(credentials: Credentials) {
+		user.value = await $fetch("/api/auth/login", {
+			method: "POST",
+			body: credentials,
+		});
+	}
 
-  async function logout() {
-    await $fetch('/api/auth/logout', { method: 'POST' })
-    user.value = null
-  }
+	async function logout() {
+		await $fetch("/api/auth/logout", { method: "POST" });
+		user.value = null;
+	}
 
-  return { user, isLoggedIn, login, logout }
+	return { user, isLoggedIn, login, logout };
 }
 ```
 
@@ -159,7 +160,7 @@ Re-export nested composables:
 
 ```ts
 // composables/index.ts
-export { useHelper } from './nested/helper'
+export { useHelper } from "./nested/helper";
 ```
 
 Or configure scanning:
@@ -167,13 +168,13 @@ Or configure scanning:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  imports: {
-    dirs: [
-      'composables',
-      'composables/**', // Scan all nested
-    ],
-  },
-})
+	imports: {
+		dirs: [
+			"composables",
+			"composables/**", // Scan all nested
+		],
+	},
+});
 ```
 
 ## Utilities (`app/utils/`)
@@ -181,14 +182,14 @@ export default defineNuxtConfig({
 ```ts
 // utils/format.ts
 export function formatDate(date: Date) {
-  return date.toLocaleDateString()
+	return date.toLocaleDateString();
 }
 
 export function formatCurrency(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(amount)
+	return new Intl.NumberFormat("en-US", {
+		style: "currency",
+		currency: "USD",
+	}).format(amount);
 }
 ```
 
@@ -205,21 +206,21 @@ const price = formatCurrency(99.99)
 ```ts
 // server/utils/db.ts
 export function useDb() {
-  return createDbConnection()
+	return createDbConnection();
 }
 
 // server/utils/auth.ts
 export function verifyToken(token: string) {
-  return jwt.verify(token, process.env.JWT_SECRET)
+	return jwt.verify(token, process.env.JWT_SECRET);
 }
 ```
 
 ```ts
 // server/api/users.ts
 export default defineEventHandler(() => {
-  const db = useDb() // Auto-imported
-  return db.query('SELECT * FROM users')
-})
+	const db = useDb(); // Auto-imported
+	return db.query("SELECT * FROM users");
+});
 ```
 
 Only files directly in `server/utils/` are scanned; re-export subdirectory helpers from a top-level file.
@@ -231,16 +232,16 @@ Code auto-imported in **both** the Vue app and the Nitro server (Nuxt 3.14+). On
 ```ts
 // shared/utils/capitalize.ts
 export function capitalize(input: string) {
-  return input ? input[0].toUpperCase() + input.slice(1) : ''
+	return input ? input[0].toUpperCase() + input.slice(1) : "";
 }
 ```
 
 ```ts
 // Auto-imported in app components AND server/api/*
-const title = capitalize('hello')
+const title = capitalize("hello");
 
 // Non-scanned files: import via the #shared alias
-import lower from '#shared/formatters/lower'
+import lower from "#shared/formatters/lower";
 ```
 
 ## Third-party Package Imports
@@ -248,23 +249,23 @@ import lower from '#shared/formatters/lower'
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  imports: {
-    presets: [
-      {
-        from: 'vue-i18n',
-        imports: ['useI18n'],
-      },
-      {
-        from: 'date-fns',
-        imports: ['format', 'parseISO', 'differenceInDays'],
-      },
-      {
-        from: '@vueuse/core',
-        imports: ['useMouse', 'useWindowSize'],
-      },
-    ],
-  },
-})
+	imports: {
+		presets: [
+			{
+				from: "vue-i18n",
+				imports: ["useI18n"],
+			},
+			{
+				from: "date-fns",
+				imports: ["format", "parseISO", "differenceInDays"],
+			},
+			{
+				from: "@vueuse/core",
+				imports: ["useMouse", "useWindowSize"],
+			},
+		],
+	},
+});
 ```
 
 ## Explicit Imports
@@ -283,7 +284,7 @@ Nuxt composables must be called in valid context:
 
 ```ts
 // ❌ Wrong - module level
-const config = useRuntimeConfig()
+const config = useRuntimeConfig();
 
 export function useMyComposable() {}
 ```
@@ -291,12 +292,13 @@ export function useMyComposable() {}
 ```ts
 // ✅ Correct - inside function
 export function useMyComposable() {
-  const config = useRuntimeConfig()
-  return { apiBase: config.public.apiBase }
+	const config = useRuntimeConfig();
+	return { apiBase: config.public.apiBase };
 }
 ```
 
 **Valid contexts:**
+
 - `<script setup>` block
 - `setup()` function
 - `defineNuxtPlugin()` callback
@@ -307,16 +309,16 @@ export function useMyComposable() {
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  // Disable all auto-imports
-  imports: {
-    autoImport: false,
-  },
+	// Disable all auto-imports
+	imports: {
+		autoImport: false,
+	},
 
-  // Or disable only directory scanning (keep Vue/Nuxt imports)
-  imports: {
-    scan: false,
-  },
-})
+	// Or disable only directory scanning (keep Vue/Nuxt imports)
+	imports: {
+		scan: false,
+	},
+});
 ```
 
 <!--

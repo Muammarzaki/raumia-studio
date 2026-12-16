@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useFileDialog
 
@@ -27,9 +27,7 @@ onCancel(() => {
 </script>
 
 <template>
-  <button type="button" @click="open">
-    Choose file
-  </button>
+	<button type="button" @click="open">Choose file</button>
 </template>
 ```
 
@@ -37,47 +35,47 @@ onCancel(() => {
 
 ```ts
 export interface UseFileDialogOptions extends ConfigurableDocument {
-  /**
-   * @default true
-   */
-  multiple?: MaybeRef<boolean>
-  /**
-   * @default '*'
-   */
-  accept?: MaybeRef<string>
-  /**
-   * Select the input source for the capture file.
-   * @see [HTMLInputElement Capture](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/capture)
-   */
-  capture?: MaybeRef<string>
-  /**
-   * Reset when open file dialog.
-   * @default false
-   */
-  reset?: MaybeRef<boolean>
-  /**
-   * Select directories instead of files.
-   * @see [HTMLInputElement webkitdirectory](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/webkitdirectory)
-   * @default false
-   */
-  directory?: MaybeRef<boolean>
-  /**
-   * Initial files to set.
-   * @default null
-   */
-  initialFiles?: Array<File> | FileList
-  /**
-   * The input element to use for file dialog.
-   * @default document.createElement('input')
-   */
-  input?: MaybeElementRef<HTMLInputElement>
+	/**
+	 * @default true
+	 */
+	multiple?: MaybeRef<boolean>;
+	/**
+	 * @default '*'
+	 */
+	accept?: MaybeRef<string>;
+	/**
+	 * Select the input source for the capture file.
+	 * @see [HTMLInputElement Capture](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/capture)
+	 */
+	capture?: MaybeRef<string>;
+	/**
+	 * Reset when open file dialog.
+	 * @default false
+	 */
+	reset?: MaybeRef<boolean>;
+	/**
+	 * Select directories instead of files.
+	 * @see [HTMLInputElement webkitdirectory](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/webkitdirectory)
+	 * @default false
+	 */
+	directory?: MaybeRef<boolean>;
+	/**
+	 * Initial files to set.
+	 * @default null
+	 */
+	initialFiles?: Array<File> | FileList;
+	/**
+	 * The input element to use for file dialog.
+	 * @default document.createElement('input')
+	 */
+	input?: MaybeElementRef<HTMLInputElement>;
 }
 export interface UseFileDialogReturn {
-  files: Ref<FileList | null>
-  open: (localOptions?: Partial<UseFileDialogOptions>) => void
-  reset: () => void
-  onChange: EventHookOn<FileList | null>
-  onCancel: EventHookOn
+	files: Ref<FileList | null>;
+	open: (localOptions?: Partial<UseFileDialogOptions>) => void;
+	reset: () => void;
+	onChange: EventHookOn<FileList | null>;
+	onCancel: EventHookOn;
 }
 /**
  * Open file dialog with ease.
@@ -86,6 +84,6 @@ export interface UseFileDialogReturn {
  * @param options
  */
 export declare function useFileDialog(
-  options?: UseFileDialogOptions,
-): UseFileDialogReturn
+	options?: UseFileDialogOptions,
+): UseFileDialogReturn;
 ```

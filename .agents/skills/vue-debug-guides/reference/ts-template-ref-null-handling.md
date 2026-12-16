@@ -1,4 +1,5 @@
 ---
+
 title: Template Refs Are Null Until Mounted
 impact: HIGH
 impactDescription: Accessing template ref before mount or after unmount causes runtime errors
@@ -35,7 +36,7 @@ console.log(inputRef.value.value)  // Error!
 </script>
 
 <template>
-  <input ref="inputRef" />
+	<input ref="inputRef">
 </template>
 ```
 
@@ -62,7 +63,7 @@ function focusInput() {
 </script>
 
 <template>
-  <input ref="inputRef" />
+	<input ref="inputRef">
 </template>
 ```
 
@@ -83,7 +84,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <input ref="input" />
+	<input ref="input">
 </template>
 ```
 
@@ -119,9 +120,7 @@ watch(modalRef, (newRef) => {
 </script>
 
 <template>
-  <div v-if="showModal" ref="modalRef" class="modal">
-    Modal content
-  </div>
+	<div v-if="showModal" ref="modalRef" class="modal">Modal content</div>
 </template>
 ```
 
@@ -144,7 +143,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <ChildComponent ref="childRef" />
+	<ChildComponent ref="childRef" />
 </template>
 ```
 
@@ -186,15 +185,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li
-      v-for="(item, index) in items"
-      :key="item"
-      :ref="el => { itemRefs[index] = el as HTMLLIElement }"
-    >
-      {{ item }}
-    </li>
-  </ul>
+	<ul>
+		<li
+			v-for="(item, index) in items"
+			:key="item"
+			:ref="el => { itemRefs[index] = el as HTMLLIElement }"
+		>
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
@@ -229,21 +228,22 @@ Create a reusable type guard for cleaner code:
 ```typescript
 // utils/refs.ts
 export function assertRef<T>(
-  ref: Ref<T | null>,
-  message = 'Ref is not available'
+	ref: Ref<T | null>,
+	message = "Ref is not available",
 ): asserts ref is Ref<T> {
-  if (ref.value === null) {
-    throw new Error(message)
-  }
+	if (ref.value === null) {
+		throw new Error(message);
+	}
 }
 
 // Usage in component
 function mustFocus() {
-  assertRef(inputRef, 'Input element not mounted')
-  inputRef.value.focus()  // TypeScript knows it's not null here
+	assertRef(inputRef, "Input element not mounted");
+	inputRef.value.focus(); // TypeScript knows it's not null here
 }
 ```
 
 ## Reference
+
 - [Vue.js TypeScript with Composition API - Template Refs](https://vuejs.org/guide/typescript/composition-api.html#typing-template-refs)
 - [Vue.js Template Refs](https://vuejs.org/guide/essentials/template-refs.html)

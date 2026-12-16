@@ -1,4 +1,5 @@
 ---
+
 title: KeepAlive with Nested Routes Double Mount Issue
 impact: HIGH
 impactDescription: Using KeepAlive with nested Vue Router routes can cause child components to mount twice
@@ -22,31 +23,32 @@ tags: [vue3, keepalive, vue-router, nested-routes, double-mount, bug]
 ```vue
 <!-- App.vue -->
 <template>
-  <router-view v-slot="{ Component }">
-    <KeepAlive>
-      <component :is="Component" />
-    </KeepAlive>
-  </router-view>
+	<router-view v-slot="{ Component }">
+		<KeepAlive>
+			<component :is="Component" />
+		</KeepAlive>
+	</router-view>
 </template>
 ```
 
 ```javascript
 // router.js
 const routes = [
-  {
-    path: '/parent',
-    component: Parent,
-    children: [
-      {
-        path: 'child',
-        component: Child  // This may mount TWICE!
-      }
-    ]
-  }
-]
+	{
+		path: "/parent",
+		component: Parent,
+		children: [
+			{
+				path: "child",
+				component: Child, // This may mount TWICE!
+			},
+		],
+	},
+];
 ```
 
 **Symptoms:**
+
 - `onMounted` called twice in child component
 - Duplicate API requests
 - State initialization runs twice
@@ -118,11 +120,11 @@ const cachedRoutes = computed(() => {
 </script>
 
 <template>
-  <router-view v-slot="{ Component, route: currentRoute }">
-    <KeepAlive :include="cachedRoutes">
-      <component :is="Component" :key="currentRoute.fullPath" />
-    </KeepAlive>
-  </router-view>
+	<router-view v-slot="{ Component, route: currentRoute }">
+		<KeepAlive :include="cachedRoutes">
+			<component :is="Component" :key="currentRoute.fullPath" />
+		</KeepAlive>
+	</router-view>
 </template>
 ```
 
@@ -167,31 +169,31 @@ const shouldCache = computed(() => {
 </script>
 
 <template>
-  <router-view v-slot="{ Component }">
-    <KeepAlive v-if="shouldCache">
-      <component :is="Component" />
-    </KeepAlive>
-    <component v-else :is="Component" />
-  </router-view>
+	<router-view v-slot="{ Component }">
+		<KeepAlive v-if="shouldCache">
+			<component :is="Component" />
+		</KeepAlive>
+		<component v-else :is="Component" />
+	</router-view>
 </template>
 ```
 
 ```javascript
 // router.js
 const routes = [
-  {
-    path: '/parent',
-    component: Parent,
-    meta: { keepAlive: false }, // Don't cache parent routes
-    children: [
-      {
-        path: 'child',
-        component: Child,
-        meta: { keepAlive: true } // Cache leaf routes
-      }
-    ]
-  }
-]
+	{
+		path: "/parent",
+		component: Parent,
+		meta: { keepAlive: false }, // Don't cache parent routes
+		children: [
+			{
+				path: "child",
+				component: Child,
+				meta: { keepAlive: true }, // Cache leaf routes
+			},
+		],
+	},
+];
 ```
 
 ### Option 5: Flatten Route Structure
@@ -201,11 +203,11 @@ Avoid nesting if possible:
 ```javascript
 // Instead of nested routes
 const routes = [
-  // Flat structure avoids the issue
-  { path: '/users', component: UserList },
-  { path: '/users/:id', component: UserDetail },
-  { path: '/users/:id/settings', component: UserSettings }
-]
+	// Flat structure avoids the issue
+	{ path: "/users", component: UserList },
+	{ path: "/users/:id", component: UserDetail },
+	{ path: "/users/:id/settings", component: UserSettings },
+];
 ```
 
 ## Key Points
@@ -217,6 +219,7 @@ const routes = [
 5. **Test thoroughly** - This issue may not appear immediately
 
 ## Reference
+
 - [Vue Router Issue #626: keep-alive in nested route mounted twice](https://github.com/vuejs/router/issues/626)
 - [GitHub: vue3-keep-alive-component workaround](https://github.com/emiyalee1005/vue3-keep-alive-component)
 - [Vue.js KeepAlive Documentation](https://vuejs.org/guide/built-ins/keep-alive.html)

@@ -1,4 +1,5 @@
 ---
+
 title: Variables in Script Setup Are Not Reactive by Default
 impact: HIGH
 impactDescription: Forgetting to wrap variables with ref() or reactive() causes silent reactivity failures in script setup
@@ -18,6 +19,7 @@ tags: [vue3, sfc, script-setup, reactivity, ref, composition-api]
 - [ ] Use `computed()` from Vue, not a plain function, for derived reactive state
 
 **Problematic Code:**
+
 ```vue
 <script setup>
 // BAD: These are NOT reactive!
@@ -35,17 +37,18 @@ function updateMessage() {
 </script>
 
 <template>
-  <div>
-    <!-- Will always show initial values -->
-    <p>Count: {{ count }}</p>
-    <p>Message: {{ message }}</p>
-    <button @click="increment">Increment</button>
-    <button @click="updateMessage">Update</button>
-  </div>
+	<div>
+		<!-- Will always show initial values -->
+		<p>Count: {{ count }}</p>
+		<p>Message: {{ message }}</p>
+		<button @click="increment">Increment</button>
+		<button @click="updateMessage">Update</button>
+	</div>
 </template>
 ```
 
 **Correct Code:**
+
 ```vue
 <script setup>
 import { ref, reactive, computed } from 'vue'
@@ -74,14 +77,14 @@ function updateUser() {
 </script>
 
 <template>
-  <div>
-    <!-- No .value needed in templates - Vue unwraps automatically -->
-    <p>Count: {{ count }}</p>
-    <p>Double: {{ doubleCount }}</p>
-    <p>Message: {{ message }}</p>
-    <p>User: {{ user.name }}</p>
-    <button @click="increment">Increment</button>
-  </div>
+	<div>
+		<!-- No .value needed in templates - Vue unwraps automatically -->
+		<p>Count: {{ count }}</p>
+		<p>Double: {{ doubleCount }}</p>
+		<p>Message: {{ message }}</p>
+		<p>User: {{ user.name }}</p>
+		<button @click="increment">Increment</button>
+	</div>
 </template>
 ```
 
@@ -101,8 +104,8 @@ const getTotal = () => items.value.reduce((sum, n) => sum + n, 0)
 </script>
 
 <template>
-  <!-- total never updates, getTotal works but isn't optimal -->
-  <p>Total: {{ total }}</p>
+	<!-- total never updates, getTotal works but isn't optimal -->
+	<p>Total: {{ total }}</p>
 </template>
 ```
 
@@ -117,7 +120,7 @@ const total = computed(() => items.value.reduce((sum, n) => sum + n, 0))
 </script>
 
 <template>
-  <p>Total: {{ total }}</p>  <!-- Updates when items change -->
+	<p>Total: {{ total }}</p> <!-- Updates when items change -->
 </template>
 ```
 
@@ -167,11 +170,11 @@ const user = ref({ name: 'John' })
 </script>
 
 <template>
-  <!-- All of these work - no .value needed -->
-  <p>{{ count }}</p>
-  <p>{{ user.name }}</p>
-  <input v-model="count" type="number">
-  <button @click="count++">Increment</button>
+	<!-- All of these work - no .value needed -->
+	<p>{{ count }}</p>
+	<p>{{ user.name }}</p>
+	<input v-model="count" type="number">
+	<button @click="count++">Increment</button>
 </template>
 ```
 
@@ -179,17 +182,18 @@ But in event handlers written inline, you might still need `.value`:
 
 ```vue
 <template>
-  <!-- This works (Vue handles it) -->
-  <button @click="count++">+1</button>
+	<!-- This works (Vue handles it) -->
+	<button @click="count++">+1</button>
 
-  <!-- For complex logic, .value may be needed -->
-  <button @click="() => { count.value = Math.max(0, count.value - 1) }">
-    -1 (min 0)
-  </button>
+	<!-- For complex logic, .value may be needed -->
+	<button @click="() => { count.value = Math.max(0, count.value - 1) }">
+		-1 (min 0)
+	</button>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Reactivity Fundamentals](https://vuejs.org/guide/essentials/reactivity-fundamentals.html)
 - [Vue.js ref()](https://vuejs.org/api/reactivity-core.html#ref)
 - [Vue.js reactive()](https://vuejs.org/api/reactivity-core.html#reactive)

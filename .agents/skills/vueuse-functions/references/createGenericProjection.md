@@ -1,6 +1,6 @@
 ---
-category: '@Math'
----
+
+## category: '@Math'
 
 # createGenericProjection
 
@@ -12,14 +12,16 @@ Refer to `createProjection` and `useProjection`
 
 ```ts
 export type ProjectorFunction<F, T> = (
-  input: F,
-  from: readonly [F, F],
-  to: readonly [T, T],
-) => T
-export type UseProjection<F, T> = (input: MaybeRefOrGetter<F>) => ComputedRef<T>
+	input: F,
+	from: readonly [F, F],
+	to: readonly [T, T],
+) => T;
+export type UseProjection<F, T> = (
+	input: MaybeRefOrGetter<F>,
+) => ComputedRef<T>;
 export declare function createGenericProjection<F = number, T = number>(
-  fromDomain: MaybeRefOrGetter<readonly [F, F]>,
-  toDomain: MaybeRefOrGetter<readonly [T, T]>,
-  projector: ProjectorFunction<F, T>,
-): UseProjection<F, T>
+	fromDomain: MaybeRefOrGetter<readonly [F, F]>,
+	toDomain: MaybeRefOrGetter<readonly [T, T]>,
+	projector: ProjectorFunction<F, T>,
+): UseProjection<F, T>;
 ```

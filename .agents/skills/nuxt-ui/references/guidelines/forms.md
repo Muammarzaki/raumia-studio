@@ -23,17 +23,25 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <UFormField name="email" label="Email" required>
-      <UInput v-model="state.email" type="email" placeholder="you@example.com" />
-    </UFormField>
+	<UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
+		<UFormField name="email" label="Email" required>
+			<UInput
+				v-model="state.email"
+				type="email"
+				placeholder="you@example.com"
+			/>
+		</UFormField>
 
-    <UFormField name="password" label="Password" required>
-      <UInput v-model="state.password" type="password" placeholder="Min 8 characters" />
-    </UFormField>
+		<UFormField name="password" label="Password" required>
+			<UInput
+				v-model="state.password"
+				type="password"
+				placeholder="Min 8 characters"
+			/>
+		</UFormField>
 
-    <UButton type="submit" label="Sign in" />
-  </UForm>
+		<UButton type="submit" label="Sign in" />
+	</UForm>
 </template>
 ```
 
@@ -47,14 +55,14 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ## UFormField props
 
-| Prop | Purpose |
-|---|---|
-| `name` | Links to schema field for validation errors |
-| `label` | Visible label text |
-| `description` | Help text below the input |
-| `hint` | Right-aligned hint text (e.g., "Optional") |
-| `required` | Shows required indicator |
-| `size` | Inherits to child input |
+| Prop          | Purpose                                     |
+| ------------- | ------------------------------------------- |
+| `name`        | Links to schema field for validation errors |
+| `label`       | Visible label text                          |
+| `description` | Help text below the input                   |
+| `hint`        | Right-aligned hint text (e.g., "Optional")  |
+| `required`    | Shows required indicator                    |
+| `size`        | Inherits to child input                     |
 
 ## Field layout patterns
 
@@ -143,7 +151,11 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Textarea
 
 ```vue
-<UFormField name="bio" label="Bio" description="Brief description for your profile.">
+<UFormField
+	name="bio"
+	label="Bio"
+	description="Brief description for your profile."
+>
   <UTextarea v-model="state.bio" :rows="3" autoresize :maxrows="6" />
 </UFormField>
 ```
@@ -203,9 +215,9 @@ function resetErrors() {
 </script>
 
 <template>
-  <UForm ref="form" :schema="schema" :state="state" @submit="onSubmit">
-    <!-- fields -->
-  </UForm>
+	<UForm ref="form" :schema="schema" :state="state" @submit="onSubmit">
+		<!-- fields -->
+	</UForm>
 </template>
 ```
 
@@ -216,7 +228,12 @@ By default, `validate()` throws a `FormValidationException` when validation fail
 Use `#footer="{ close }"` scoped slot for cancel/submit actions. Wrap the modal body in `UForm` with a `type="submit"` button in the footer so validation runs on submit.
 
 ```vue
-<UModal v-model:open="isOpen" title="Edit profile" description="Update your information." :ui="{ footer: 'justify-end' }">
+<UModal
+	v-model:open="isOpen"
+	title="Edit profile"
+	description="Update your information."
+	:ui="{ footer: 'justify-end' }"
+>
   <template #body>
     <UForm id="profile-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
       <UFormField name="name" label="Name">

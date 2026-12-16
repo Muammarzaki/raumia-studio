@@ -1,4 +1,5 @@
 ---
+
 title: Imported Types Have Limitations in defineProps
 impact: MEDIUM
 impactDescription: Complex imported types like conditional types can cause compiler errors in defineProps
@@ -22,17 +23,17 @@ tags: [vue3, typescript, defineProps, imported-types, vue3.3]
 ```typescript
 // types/user.ts
 export interface User {
-  id: string
-  name: string
-  email?: string
+	id: string;
+	name: string;
+	email?: string;
 }
 
 export interface ListProps<T> {
-  items: T[]
-  selectedItem?: T
+	items: T[];
+	selectedItem?: T;
 }
 
-export type Status = 'pending' | 'active' | 'completed'
+export type Status = "pending" | "active" | "completed";
 ```
 
 ```vue
@@ -61,8 +62,8 @@ defineProps<User>()
 ```typescript
 // types/conditional.ts
 export type ConditionalProps<T> = T extends string
-  ? { value: string; onChange: (v: string) => void }
-  : { value: number; onChange: (v: number) => void }
+	? { value: string; onChange: (v: string) => void }
+	: { value: number; onChange: (v: number) => void };
 ```
 
 ```vue
@@ -75,6 +76,7 @@ defineProps<ConditionalProps<string>>()
 ```
 
 **Workaround:**
+
 ```vue
 <script setup lang="ts">
 // Define the resolved type directly
@@ -105,8 +107,8 @@ defineProps<Props>()
 ```typescript
 // global.d.ts (ambient declaration without export)
 interface GlobalUser {
-  id: string
-  name: string
+	id: string;
+	name: string;
 }
 
 // No export statement - this is an ambient declaration
@@ -122,11 +124,12 @@ defineProps<{
 ```
 
 **Workaround:**
+
 ```typescript
 // types/user.ts - Use explicit export
 export interface GlobalUser {
-  id: string
-  name: string
+	id: string;
+	name: string;
 }
 ```
 
@@ -146,12 +149,12 @@ defineProps<{
 ```typescript
 // types/complex.ts
 export type DeepReadonly<T> = {
-  readonly [P in keyof T]: T[P] extends object ? DeepReadonly<T[P]> : T[P]
-}
+	readonly [P in keyof T]: T[P] extends object ? DeepReadonly<T[P]> : T[P];
+};
 
 export interface User {
-  id: string
-  profile: { name: string }
+	id: string;
+	profile: { name: string };
 }
 ```
 
@@ -167,11 +170,12 @@ defineProps<{
 ```
 
 **Workaround:**
+
 ```typescript
 // Resolve the type explicitly
 export interface ReadonlyUser {
-  readonly id: string
-  readonly profile: { readonly name: string }
+	readonly id: string;
+	readonly profile: { readonly name: string };
 }
 ```
 
@@ -179,8 +183,14 @@ export interface ReadonlyUser {
 
 ```typescript
 // types/forms.ts
-export interface TextInput { type: 'text'; value: string }
-export interface NumberInput { type: 'number'; value: number }
+export interface TextInput {
+	type: "text";
+	value: string;
+}
+export interface NumberInput {
+	type: "number";
+	value: number;
+}
 ```
 
 ```vue
@@ -195,9 +205,10 @@ defineProps<{
 ```
 
 **Workaround:**
+
 ```typescript
 // Define the union in the types file
-export type AnyInput = TextInput | NumberInput
+export type AnyInput = TextInput | NumberInput;
 ```
 
 ```vue
@@ -217,18 +228,18 @@ defineProps<{
 ```typescript
 // GOOD: Simple, explicit interface
 export interface ButtonProps {
-  variant: 'primary' | 'secondary' | 'danger'
-  size: 'sm' | 'md' | 'lg'
-  disabled?: boolean
-  loading?: boolean
+	variant: "primary" | "secondary" | "danger";
+	size: "sm" | "md" | "lg";
+	disabled?: boolean;
+	loading?: boolean;
 }
 
 // AVOID: Over-engineered generic types
 export type ButtonProps<V extends string, S extends string> = {
-  variant: V
-  size: S
-  // ...complex type gymnastics
-}
+	variant: V;
+	size: S;
+	// ...complex type gymnastics
+};
 ```
 
 ### Resolve Types Before Export
@@ -239,10 +250,10 @@ export type ButtonProps<V extends string, S extends string> = {
 
 // Export the resolved type
 export interface CreateUserProps {
-  name: string
-  email: string
-  age?: number  // Made optional
-  role?: 'admin' | 'user'  // Made optional
+	name: string;
+	email: string;
+	age?: number; // Made optional
+	role?: "admin" | "user"; // Made optional
 }
 ```
 
@@ -267,15 +278,16 @@ defineProps<ResolvedProps>()
 
 ## Version-Specific Behavior
 
-| Vue Version | Imported Types | Complex Types |
-|-------------|---------------|---------------|
-| 3.2 | Not supported | Not supported |
-| 3.3 | Supported | Limited |
-| 3.4+ | Supported | Better support |
+| Vue Version | Imported Types | Complex Types  |
+| ----------- | -------------- | -------------- |
+| 3.2         | Not supported  | Not supported  |
+| 3.3         | Supported      | Limited        |
+| 3.4+        | Supported      | Better support |
 
 Always check the Vue changelog for updates to type support in defineProps.
 
 ## Reference
+
 - [Vue.js TypeScript with Composition API](https://vuejs.org/guide/typescript/composition-api.html)
 - [GitHub Issue: defineProps with imported interfaces](https://github.com/vuejs/core/issues/8612)
 - [GitHub Issue: Union types in defineProps](https://github.com/vuejs/core/issues/5804)

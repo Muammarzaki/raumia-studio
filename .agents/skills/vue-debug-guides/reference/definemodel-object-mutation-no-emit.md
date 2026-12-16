@@ -1,4 +1,5 @@
 ---
+
 title: defineModel Object Properties Must Be Replaced, Not Mutated
 impact: HIGH
 impactDescription: Mutating object properties via defineModel doesn't emit update events, breaking parent sync
@@ -20,6 +21,7 @@ This happens because Vue only detects when the `model.value` reference itself ch
 - [ ] Consider using structuredClone for deeply nested objects
 
 **Incorrect - Mutation without event emission:**
+
 ```vue
 <script setup>
 // Child component with object v-model
@@ -39,6 +41,7 @@ function addToList() {
 ```
 
 **Correct - Replace object reference to trigger event:**
+
 ```vue
 <script setup>
 const model = defineModel<{ name: string; age: number }>()
@@ -143,6 +146,7 @@ model.value.name = 'New Name'  // Properly syncs with parent
 ```
 
 ## Reference
+
 - [Vue.js Component v-model](https://vuejs.org/guide/components/v-model.html)
 - [GitHub Discussion: defineModel with objects](https://github.com/orgs/vuejs/discussions/10538)
 - [SIMPL Engineering: Vue defineModel Pitfalls](https://engineering.simpl.de/post/vue_definemodel/)

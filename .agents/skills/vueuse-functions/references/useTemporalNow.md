@@ -1,6 +1,6 @@
 ---
-category: Time
----
+
+## category: Time
 
 # useTemporalNow
 
@@ -66,80 +66,80 @@ console.log(format()) // "12/25/2023, 3:30:00 PM"
 </script>
 
 <template>
-  <div>
-    <p>Current time: {{ format() }}</p>
-    <p>Timezone: {{ timezone }}</p>
-    <p>Calendar: {{ calendar }}</p>
-  </div>
+	<div>
+		<p>Current time: {{ format() }}</p>
+		<p>Timezone: {{ timezone }}</p>
+		<p>Calendar: {{ calendar }}</p>
+	</div>
 </template>
 ```
 
 ### Timezone Conversion
 
 ```ts
-import { useTemporalNow } from '@vueuse/core'
+import { useTemporalNow } from "@vueuse/core";
 
-const temporal = useTemporalNow({ timezone: 'America/New_York' })
+const temporal = useTemporalNow({ timezone: "America/New_York" });
 
 // Convert to different timezones
-const tokyoTime = temporal.toTimezone('Asia/Tokyo')
-const londonTime = temporal.toTimezone('Europe/London')
-const utcTime = temporal.toTimezone('UTC')
+const tokyoTime = temporal.toTimezone("Asia/Tokyo");
+const londonTime = temporal.toTimezone("Europe/London");
+const utcTime = temporal.toTimezone("UTC");
 
 // Change timezone reactively
-temporal.timezone.value = 'Europe/Berlin'
+temporal.timezone.value = "Europe/Berlin";
 ```
 
 ### Calendar Systems
 
 ```ts
-import { useTemporalNow } from '@vueuse/core'
+import { useTemporalNow } from "@vueuse/core";
 
-const temporal = useTemporalNow({ calendar: 'gregory' })
+const temporal = useTemporalNow({ calendar: "gregory" });
 
 // Convert to different calendar systems
-const islamicDate = temporal.toCalendar('islamic-umalqura')
-const hebrewDate = temporal.toCalendar('hebrew')
-const chineseDate = temporal.toCalendar('chinese')
+const islamicDate = temporal.toCalendar("islamic-umalqura");
+const hebrewDate = temporal.toCalendar("hebrew");
+const chineseDate = temporal.toCalendar("chinese");
 
 // Change calendar reactively
-temporal.calendar.value = 'islamic-umalqura'
+temporal.calendar.value = "islamic-umalqura";
 ```
 
 ### Date/Time Manipulation
 
 ```ts
-import { useTemporalNow } from '@vueuse/core'
+import { useTemporalNow } from "@vueuse/core";
 
-const { now, add, subtract, compare } = useTemporalNow()
+const { now, add, subtract, compare } = useTemporalNow();
 
 // Add/subtract durations
-const nextWeek = add('P7D') // Add 7 days
-const lastMonth = subtract('P1M') // Subtract 1 month
-const inTwoHours = add('PT2H') // Add 2 hours
+const nextWeek = add("P7D"); // Add 7 days
+const lastMonth = subtract("P1M"); // Subtract 1 month
+const inTwoHours = add("PT2H"); // Add 2 hours
 
 // Compare dates
-const futureDate = add('P1Y') // Add 1 year
-const comparison = compare(futureDate) // -1 (now is before futureDate)
+const futureDate = add("P1Y"); // Add 1 year
+const comparison = compare(futureDate); // -1 (now is before futureDate)
 ```
 
 ### Format Options
 
 ```ts
-import { useTemporalNow } from '@vueuse/core'
+import { useTemporalNow } from "@vueuse/core";
 
-const { format } = useTemporalNow()
+const { format } = useTemporalNow();
 
 // Different formatting options
-const short = format({ dateStyle: 'short' }) // "12/25/23"
-const long = format({ dateStyle: 'long' }) // "December 25, 2023"
-const time = format({ timeStyle: 'medium' }) // "3:30:00 PM"
+const short = format({ dateStyle: "short" }); // "12/25/23"
+const long = format({ dateStyle: "long" }); // "December 25, 2023"
+const time = format({ timeStyle: "medium" }); // "3:30:00 PM"
 const custom = format({
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric'
-}) // "Monday, December 25, 2023"
+	weekday: "long",
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+}); // "Monday, December 25, 2023"
 ```
 
 ### Control Auto-Update
@@ -149,20 +149,20 @@ custom `scheduler` to control how updates are driven — for example, tick on a
 fixed interval, or start paused:
 
 ```ts
-import { useTemporalNow } from '@vueuse/core'
-import { useIntervalFn } from '@vueuse/shared'
+import { useTemporalNow } from "@vueuse/core";
+import { useIntervalFn } from "@vueuse/shared";
 
 const { pause, resume, isActive } = useTemporalNow({
-  // Update every 500ms instead of on every animation frame,
-  // and don't start immediately.
-  scheduler: cb => useIntervalFn(cb, 500, { immediate: false }),
-})
+	// Update every 500ms instead of on every animation frame,
+	// and don't start immediately.
+	scheduler: (cb) => useIntervalFn(cb, 500, { immediate: false }),
+});
 
 // Manually control updates
-resume() // Start auto-update
-pause() // Stop auto-update
+resume(); // Start auto-update
+pause(); // Stop auto-update
 
-console.log(isActive.value) // true/false
+console.log(isActive.value); // true/false
 ```
 
 ## Examples
@@ -191,12 +191,12 @@ const worldTimes = computed(() =>
 </script>
 
 <template>
-  <div>
-    <h2>World Clock</h2>
-    <div v-for="{ name, time } in worldTimes" :key="name">
-      <strong>{{ name }}:</strong> {{ time }}
-    </div>
-  </div>
+	<div>
+		<h2>World Clock</h2>
+		<div v-for="{ name, time } in worldTimes" :key="name">
+			<strong>{{ name }}:</strong> {{ time }}
+		</div>
+	</div>
 </template>
 ```
 
@@ -219,18 +219,18 @@ const convertedDates = computed(() =>
 </script>
 
 <template>
-  <div>
-    <h2>Calendar Systems</h2>
-    <select v-model="calendar">
-      <option v-for="cal in calendars" :key="cal" :value="cal">
-        {{ cal }}
-      </option>
-    </select>
+	<div>
+		<h2>Calendar Systems</h2>
+		<select v-model="calendar">
+			<option v-for="cal in calendars" :key="cal" :value="cal">
+				{{ cal }}
+			</option>
+		</select>
 
-    <div v-for="{ name, date } in convertedDates" :key="name">
-      <strong>{{ name }}:</strong> {{ date }}
-    </div>
-  </div>
+		<div v-for="{ name, date } in convertedDates" :key="name">
+			<strong>{{ name }}:</strong> {{ date }}
+		</div>
+	</div>
 </template>
 ```
 
@@ -238,76 +238,76 @@ const convertedDates = computed(() =>
 
 ```ts
 export interface UseTemporalNowOptions extends ConfigurableScheduler {
-  /**
-   * Initial timezone
-   *
-   * @default 'UTC'
-   */
-  timezone?: string
-  /**
-   * Calendar system to use
-   *
-   * @default 'gregory'
-   */
-  calendar?: string
-  /**
-   * Custom `Temporal` implementation to use, e.g. the `Temporal` export from
-   * `@js-temporal/polyfill` or another polyfill, instead of relying on the
-   * global `Temporal` object.
-   *
-   * @default globalThis.Temporal
-   */
-  temporal?: typeof Temporal
+	/**
+	 * Initial timezone
+	 *
+	 * @default 'UTC'
+	 */
+	timezone?: string;
+	/**
+	 * Calendar system to use
+	 *
+	 * @default 'gregory'
+	 */
+	calendar?: string;
+	/**
+	 * Custom `Temporal` implementation to use, e.g. the `Temporal` export from
+	 * `@js-temporal/polyfill` or another polyfill, instead of relying on the
+	 * global `Temporal` object.
+	 *
+	 * @default globalThis.Temporal
+	 */
+	temporal?: typeof Temporal;
 }
 export interface UseTemporalNowReturn extends Pausable {
-  /**
-   * Current `Temporal.ZonedDateTime`
-   */
-  now: Ref<Temporal.ZonedDateTime>
-  /**
-   * Current timezone
-   */
-  timezone: Ref<string>
-  /**
-   * Current calendar
-   */
-  calendar: Ref<string>
-  /**
-   * Convert to a different timezone
-   */
-  toTimezone: (timezone: string) => Temporal.ZonedDateTime
-  /**
-   * Convert to a different calendar
-   */
-  toCalendar: (calendar: string) => Temporal.ZonedDateTime
-  /**
-   * Get the `Temporal.PlainDate` (date only)
-   */
-  toPlainDate: () => Temporal.PlainDate
-  /**
-   * Get the `Temporal.PlainTime` (time only)
-   */
-  toPlainTime: () => Temporal.PlainTime
-  /**
-   * Get the `Temporal.PlainDateTime` (local date/time)
-   */
-  toPlainDateTime: () => Temporal.PlainDateTime
-  /**
-   * Format the current date/time
-   */
-  format: (options?: Intl.DateTimeFormatOptions) => string
-  /**
-   * Add a duration
-   */
-  add: (duration: Temporal.DurationLike) => Temporal.ZonedDateTime
-  /**
-   * Subtract a duration
-   */
-  subtract: (duration: Temporal.DurationLike) => Temporal.ZonedDateTime
-  /**
-   * Compare with another date/time
-   */
-  compare: (other: Temporal.ZonedDateTime | string) => number
+	/**
+	 * Current `Temporal.ZonedDateTime`
+	 */
+	now: Ref<Temporal.ZonedDateTime>;
+	/**
+	 * Current timezone
+	 */
+	timezone: Ref<string>;
+	/**
+	 * Current calendar
+	 */
+	calendar: Ref<string>;
+	/**
+	 * Convert to a different timezone
+	 */
+	toTimezone: (timezone: string) => Temporal.ZonedDateTime;
+	/**
+	 * Convert to a different calendar
+	 */
+	toCalendar: (calendar: string) => Temporal.ZonedDateTime;
+	/**
+	 * Get the `Temporal.PlainDate` (date only)
+	 */
+	toPlainDate: () => Temporal.PlainDate;
+	/**
+	 * Get the `Temporal.PlainTime` (time only)
+	 */
+	toPlainTime: () => Temporal.PlainTime;
+	/**
+	 * Get the `Temporal.PlainDateTime` (local date/time)
+	 */
+	toPlainDateTime: () => Temporal.PlainDateTime;
+	/**
+	 * Format the current date/time
+	 */
+	format: (options?: Intl.DateTimeFormatOptions) => string;
+	/**
+	 * Add a duration
+	 */
+	add: (duration: Temporal.DurationLike) => Temporal.ZonedDateTime;
+	/**
+	 * Subtract a duration
+	 */
+	subtract: (duration: Temporal.DurationLike) => Temporal.ZonedDateTime;
+	/**
+	 * Compare with another date/time
+	 */
+	compare: (other: Temporal.ZonedDateTime | string) => number;
 }
 /**
  * Reactive Temporal API with timezone and calendar support.
@@ -316,6 +316,6 @@ export interface UseTemporalNowReturn extends Pausable {
  * @param options - Configuration options
  */
 export declare function useTemporalNow(
-  options?: UseTemporalNowOptions,
-): UseTemporalNowReturn
+	options?: UseTemporalNowOptions,
+): UseTemporalNowReturn;
 ```

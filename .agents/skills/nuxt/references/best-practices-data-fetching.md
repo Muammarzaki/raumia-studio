@@ -1,4 +1,5 @@
 ---
+
 name: data-fetching-best-practices
 description: Patterns and best practices for efficient data fetching in Nuxt
 ---
@@ -9,13 +10,13 @@ Effective data fetching patterns for SSR-friendly, performant Nuxt applications.
 
 ## Choose the Right Tool
 
-| Scenario | Use |
-|----------|-----|
-| Component initial data | `useFetch` or `useAsyncData` |
-| User interactions (clicks, forms) | `$fetch` |
-| Third-party SDK/API | `useAsyncData` with custom function |
-| Multiple parallel requests | `useAsyncData` with `Promise.all` |
-| Reusable API client with shared defaults | `createUseFetch` factory |
+| Scenario                                 | Use                                 |
+| ---------------------------------------- | ----------------------------------- |
+| Component initial data                   | `useFetch` or `useAsyncData`        |
+| User interactions (clicks, forms)        | `$fetch`                            |
+| Third-party SDK/API                      | `useAsyncData` with custom function |
+| Multiple parallel requests               | `useAsyncData` with `Promise.all`   |
+| Reusable API client with shared defaults | `createUseFetch` factory            |
 
 ## Await vs Non-Await Usage
 
@@ -45,8 +46,8 @@ const { data, status } = useFetch('/api/posts', { lazy: true })
 </script>
 
 <template>
-  <div v-if="status === 'pending'">Loading...</div>
-  <div v-else>{{ data }}</div>
+	<div v-if="status === 'pending'">Loading...</div>
+	<div v-else>{{ data }}</div>
 </template>
 ```
 
@@ -60,11 +61,11 @@ const { data, status } = useLazyFetch('/api/posts')
 
 ### When to Use Each
 
-| Pattern | Use Case |
-|---------|----------|
-| `await useFetch()` | Critical data needed for SEO/initial render |
+| Pattern                    | Use Case                                        |
+| -------------------------- | ----------------------------------------------- |
+| `await useFetch()`         | Critical data needed for SEO/initial render     |
 | `useFetch({ lazy: true })` | Non-critical data, better perceived performance |
-| `await useLazyFetch()` | Same as lazy, await only ensures initialization |
+| `await useLazyFetch()`     | Same as lazy, await only ensures initialization |
 
 ## Avoid Double Fetching
 
@@ -124,15 +125,15 @@ const { data, status, error } = await useFetch('/api/posts')
 </script>
 
 <template>
-  <div v-if="status === 'pending'">
-    <SkeletonLoader />
-  </div>
-  <div v-else-if="error">
-    <ErrorMessage :error="error" />
-  </div>
-  <div v-else>
-    <PostList :posts="data" />
-  </div>
+	<div v-if="status === 'pending'">
+		<SkeletonLoader />
+	</div>
+	<div v-else-if="error">
+		<ErrorMessage :error="error" />
+	</div>
+	<div v-else>
+		<PostList :posts="data" />
+	</div>
 </template>
 ```
 
@@ -155,13 +156,13 @@ const { data: related } = useLazyFetch(`/api/posts/${id}/related`)
 </script>
 
 <template>
-  <article>
-    <h1>{{ post?.title }}</h1>
-    <p>{{ post?.content }}</p>
-  </article>
+	<article>
+		<h1>{{ post?.title }}</h1>
+		<p>{{ post?.content }}</p>
+	</article>
 
-  <section v-if="status === 'pending'">Loading comments...</section>
-  <CommentList v-else :comments="comments" />
+	<section v-if="status === 'pending'">Loading comments...</section>
+	<CommentList v-else :comments="comments" />
 </template>
 ```
 
@@ -303,10 +304,10 @@ watch(error, (err) => {
 </script>
 
 <template>
-  <div v-if="error">
-    <p>Failed to load: {{ error.message }}</p>
-    <button @click="refresh()">Retry</button>
-  </div>
+	<div v-if="error">
+		<p>Failed to load: {{ error.message }}</p>
+		<button @click="refresh()">Retry</button>
+	</div>
 </template>
 ```
 
@@ -335,17 +336,17 @@ Instead of hand-rolling a wrapper around `useFetch` (and worrying about whether 
 ```ts
 // app/composables/useAPI.ts
 export const useAPI = createUseFetch({
-  baseURL: 'https://api.nuxt.com',
-  onRequest({ options }) {
-    const { session } = useUserSession()
-    if (session.value?.token) {
-      options.headers.set('Authorization', `Bearer ${session.value.token}`)
-    }
-  },
-  async onResponseError({ response }) {
-    if (response.status === 401) await navigateTo('/login')
-  },
-})
+	baseURL: "https://api.nuxt.com",
+	onRequest({ options }) {
+		const { session } = useUserSession();
+		if (session.value?.token) {
+			options.headers.set("Authorization", `Bearer ${session.value.token}`);
+		}
+	},
+	async onResponseError({ response }) {
+		if (response.status === 401) await navigateTo("/login");
+	},
+});
 ```
 
 ```vue
@@ -361,9 +362,9 @@ For lower-level control, create a custom `$fetch` instance in a plugin and wrap 
 ```ts
 // app/plugins/api.ts
 export default defineNuxtPlugin(() => {
-  const api = $fetch.create({ baseURL: 'https://api.nuxt.com' })
-  return { provide: { api } }
-})
+	const api = $fetch.create({ baseURL: "https://api.nuxt.com" });
+	return { provide: { api } };
+});
 ```
 
 ```vue

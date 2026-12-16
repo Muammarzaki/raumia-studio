@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useIdle
 
@@ -9,40 +9,40 @@ Tracks whether the user is being inactive.
 ## Usage
 
 ```ts
-import { useIdle } from '@vueuse/core'
+import { useIdle } from "@vueuse/core";
 
-const { idle, lastActive } = useIdle(5 * 60 * 1000) // 5 min
+const { idle, lastActive } = useIdle(5 * 60 * 1000); // 5 min
 
-console.log(idle.value) // true or false
+console.log(idle.value); // true or false
 ```
 
 Programatically resetting:
 
 ```ts
-import { useCounter, useIdle } from '@vueuse/core'
-import { watch } from 'vue'
+import { useCounter, useIdle } from "@vueuse/core";
+import { watch } from "vue";
 
-const { inc, count } = useCounter()
+const { inc, count } = useCounter();
 
-const { idle, lastActive, reset } = useIdle(5 * 60 * 1000) // 5 min
+const { idle, lastActive, reset } = useIdle(5 * 60 * 1000); // 5 min
 
 watch(idle, (idleValue) => {
-  if (idleValue) {
-    inc()
-    console.log(`Triggered ${count.value} times`)
-    reset() // restarts the idle timer. Does not change lastActive value
-    // reset(true) // also sets lastActive to now
-  }
-})
+	if (idleValue) {
+		inc();
+		console.log(`Triggered ${count.value} times`);
+		reset(); // restarts the idle timer. Does not change lastActive value
+		// reset(true) // also sets lastActive to now
+	}
+});
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <UseIdle v-slot="{ idle }" :timeout="5 * 60 * 1000">
-    Is Idle: {{ idle }}
-  </UseIdle>
+	<UseIdle v-slot="{ idle }" :timeout="5 * 60 * 1000">
+		Is Idle: {{ idle }}
+	</UseIdle>
 </template>
 ```
 
@@ -50,36 +50,37 @@ watch(idle, (idleValue) => {
 
 ```ts
 export interface UseIdleOptions
-  extends ConfigurableWindow, ConfigurableEventFilter {
-  /**
-   * Event names that listen to for detected user activity
-   *
-   * @default ['mousemove', 'mousedown', 'resize', 'keydown', 'touchstart', 'wheel']
-   */
-  events?: WindowEventName[]
-  /**
-   * Listen for document visibility change
-   *
-   * @default true
-   */
-  listenForVisibilityChange?: boolean
-  /**
-   * Initial state of the ref idle
-   *
-   * @default false
-   */
-  initialState?: boolean
+	extends ConfigurableWindow,
+		ConfigurableEventFilter {
+	/**
+	 * Event names that listen to for detected user activity
+	 *
+	 * @default ['mousemove', 'mousedown', 'resize', 'keydown', 'touchstart', 'wheel']
+	 */
+	events?: WindowEventName[];
+	/**
+	 * Listen for document visibility change
+	 *
+	 * @default true
+	 */
+	listenForVisibilityChange?: boolean;
+	/**
+	 * Initial state of the ref idle
+	 *
+	 * @default false
+	 */
+	initialState?: boolean;
 }
 export interface UseIdleReturn extends Stoppable {
-  idle: ShallowRef<boolean>
-  lastActive: ShallowRef<number>
-  /**
-   * Restart the idle timer.
-   *
-   * @param resetLastActive also set `lastActive` to now, as user activity does
-   * @default false
-   */
-  reset: (resetLastActive?: boolean) => void
+	idle: ShallowRef<boolean>;
+	lastActive: ShallowRef<number>;
+	/**
+	 * Restart the idle timer.
+	 *
+	 * @param resetLastActive also set `lastActive` to now, as user activity does
+	 * @default false
+	 */
+	reset: (resetLastActive?: boolean) => void;
 }
 /**
  * Tracks whether the user is being inactive.
@@ -89,7 +90,7 @@ export interface UseIdleReturn extends Stoppable {
  * @param options IdleOptions
  */
 export declare function useIdle(
-  timeout?: number,
-  options?: UseIdleOptions,
-): UseIdleReturn
+	timeout?: number,
+	options?: UseIdleOptions,
+): UseIdleReturn;
 ```

@@ -1,6 +1,6 @@
 ---
-category: Time
----
+
+## category: Time
 
 # useCountdown
 
@@ -9,73 +9,73 @@ Reactive countdown timer in seconds.
 ## Usage
 
 ```ts
-import { useCountdown } from '@vueuse/core'
+import { useCountdown } from "@vueuse/core";
 
-const countdownSeconds = 5
-const { remaining, start, stop, pause, resume } = useCountdown(countdownSeconds, {
-  onComplete() {
-
-  },
-  onTick(remaining) {
-    console.log(remaining)
-  }
-})
+const countdownSeconds = 5;
+const { remaining, start, stop, pause, resume } = useCountdown(
+	countdownSeconds,
+	{
+		onComplete() {},
+		onTick(remaining) {
+			console.log(remaining);
+		},
+	},
+);
 ```
 
 You can use a `ref` to change the initial countdown.
 `start()` and `resume()` also accept a new countdown value for the next countdown.
 
 ```ts
-import { useCountdown } from '@vueuse/core'
-import { shallowRef } from 'vue'
+import { useCountdown } from "@vueuse/core";
+import { shallowRef } from "vue";
 
-const countdown = shallowRef(5)
-const { start, reset } = useCountdown(countdown, {
-})
+const countdown = shallowRef(5);
+const { start, reset } = useCountdown(countdown, {});
 
 // change the countdown value
-countdown.value = 10
+countdown.value = 10;
 
 // start a new countdown with 2 seconds
-start(2)
+start(2);
 
 // reset the countdown to 4, but do not start it
-reset(4)
+reset(4);
 
 // start the countdown with the current value of `countdown`
-start()
+start();
 ```
 
 ## Type Declarations
 
 ```ts
 export interface UseCountdownOptions extends ConfigurableScheduler {
-  /**
-   * Callback function called when the countdown reaches 0.
-   */
-  onComplete?: () => void
-  /**
-   * Callback function called on each tick with the updated remaining value.
-   */
-  onTick?: (remaining: number) => void
+	/**
+	 * Callback function called when the countdown reaches 0.
+	 */
+	onComplete?: () => void;
+	/**
+	 * Callback function called on each tick with the updated remaining value.
+	 */
+	onTick?: (remaining: number) => void;
 }
 export interface UseCountdownReturn extends Pausable {
-  /**
-   * Current countdown value.
-   */
-  remaining: ShallowRef<number>
-  /**
-   * Resets the countdown and repeatsLeft to their initial values.
-   */
-  reset: (countdown?: MaybeRefOrGetter<number>) => void
-  /**
-   * Stops the countdown and resets its state.
-   */
-  stop: () => void
-  /**
-   * Reset the countdown and start it again.
-   */
-  start: (countdown?: MaybeRefOrGetter<number>) => void
+	/**
+	 * Current countdown value.
+	 */
+	remaining: ShallowRef<number>;
+	/**
+	 * Resets the countdown and repeatsLeft to their initial values.
+	 */
+	reset: (countdown?: MaybeRefOrGetter<number>) => void;
+	/**
+	 * Stops the countdown and resets its state.
+	 */
+	stop: () => void;
+	/**
+	 * Reset the countdown and start it again.
+	 */
+	start: (countdown?: MaybeRefOrGetter<number>) => void;
 }
 /**
  * Reactive countdown timer in seconds.
@@ -86,7 +86,7 @@ export interface UseCountdownReturn extends Pausable {
  * @see https://vueuse.org/useCountdown
  */
 export declare function useCountdown(
-  initialCountdown: MaybeRefOrGetter<number>,
-  options?: UseCountdownOptions,
-): UseCountdownReturn
+	initialCountdown: MaybeRefOrGetter<number>,
+	options?: UseCountdownOptions,
+): UseCountdownReturn;
 ```

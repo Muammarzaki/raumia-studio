@@ -1,6 +1,6 @@
 ---
-category: '@Integrations'
----
+
+## category: '@Integrations'
 
 # useSortable
 
@@ -34,11 +34,11 @@ useSortable(el, list)
 </script>
 
 <template>
-  <div ref="el">
-    <div v-for="item in list" :key="item.id">
-      {{ item.name }}
-    </div>
-  </div>
+	<div ref="el">
+		<div v-for="item in list" :key="item.id">
+			{{ item.name }}
+		</div>
+	</div>
 </template>
 ```
 
@@ -66,12 +66,12 @@ option('animation', animation)
 </script>
 
 <template>
-  <div ref="el">
-    <div v-for="item in list" :key="item.id">
-      <span>{{ item.name }}</span>
-      <span class="handle">*</span>
-    </div>
-  </div>
+	<div ref="el">
+		<div v-for="item in list" :key="item.id">
+			<span>{{ item.name }}</span>
+			<span class="handle">*</span>
+		</div>
+	</div>
 </template>
 ```
 
@@ -88,11 +88,11 @@ useSortable('#dv', list)
 </script>
 
 <template>
-  <div id="dv">
-    <div v-for="item in list" :key="item.id">
-      <span>{{ item.name }}</span>
-    </div>
-  </div>
+	<div id="dv">
+		<div v-for="item in list" :key="item.id">
+			<span>{{ item.name }}</span>
+		</div>
+	</div>
 </template>
 ```
 
@@ -111,11 +111,11 @@ const list = shallowRef([
 </script>
 
 <template>
-  <UseSortable v-model="list" as="ol" :options="{ animation: 150 }">
-    <li v-for="item in list" :key="item.id">
-      {{ item.name }}
-    </li>
-  </UseSortable>
+	<UseSortable v-model="list" as="ol" :options="{ animation: 150 }">
+		<li v-for="item in list" :key="item.id">
+			{{ item.name }}
+		</li>
+	</UseSortable>
 </template>
 ```
 
@@ -123,17 +123,13 @@ You can also access the helper functions like `start`, `stop`, and `option` from
 
 ```vue
 <template>
-  <UseSortable v-slot="{ stop, start }" v-model="list">
-    <button @click="stop()">
-      Stop Sorting
-    </button>
-    <button @click="start()">
-      Start Sorting
-    </button>
-    <div v-for="item in list" :key="item.id">
-      {{ item.name }}
-    </div>
-  </UseSortable>
+	<UseSortable v-slot="{ stop, start }" v-model="list">
+		<button @click="stop()">Stop Sorting</button>
+		<button @click="start()">Start Sorting</button>
+		<div v-for="item in list" :key="item.id">
+			{{ item.name }}
+		</div>
+	</UseSortable>
 </template>
 ```
 
@@ -146,17 +142,17 @@ You can also access the helper functions like `start`, `stop`, and `option` from
 | `option` | Get or set Sortable options at runtime                           |
 
 ```ts
-const { start, stop, option } = useSortable(el, list)
+const { start, stop, option } = useSortable(el, list);
 
 // Stop sorting
-stop()
+stop();
 
 // Start sorting again
-start()
+start();
 
 // Get/set options
-option('animation', 200) // set
-const animation = option('animation') // get
+option("animation", 200); // set
+const animation = option("animation"); // get
 ```
 
 ### Watch Element Changes
@@ -164,11 +160,11 @@ const animation = option('animation') // get
 Use the `watchElement` option to automatically reinitialize Sortable when the element changes (useful with `v-if`).
 
 ```ts
-import { useSortable } from '@vueuse/integrations/useSortable'
+import { useSortable } from "@vueuse/integrations/useSortable";
 
 useSortable(el, list, {
-  watchElement: true, // auto-reinitialize when element changes
-})
+	watchElement: true, // auto-reinitialize when element changes
+});
 ```
 
 ### Custom Update Handler
@@ -176,19 +172,22 @@ useSortable(el, list, {
 If you want to handle the `onUpdate` yourself, you can pass in `onUpdate` parameters, and we also exposed a function to move the item position.
 
 ```ts
-import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
+import {
+	moveArrayElement,
+	useSortable,
+} from "@vueuse/integrations/useSortable";
 
 useSortable(el, list, {
-  onUpdate: (e) => {
-    // do something
-    moveArrayElement(list, e.oldIndex, e.newIndex, e)
-    // nextTick required here as moveArrayElement is executed in a microtask
-    // so we need to wait until the next tick until that is finished.
-    nextTick(() => {
-      /* do something */
-    })
-  }
-})
+	onUpdate: (e) => {
+		// do something
+		moveArrayElement(list, e.oldIndex, e.newIndex, e);
+		// nextTick required here as moveArrayElement is executed in a microtask
+		// so we need to wait until the next tick until that is finished.
+		nextTick(() => {
+			/* do something */
+		});
+	},
+});
 ```
 
 ### Helper Functions
@@ -205,50 +204,50 @@ The following helper functions are also exported:
 
 ```ts
 export interface UseSortableReturn {
-  /**
-   * start sortable instance
-   */
-  start: () => void
-  /**
-   * destroy sortable instance
-   */
-  stop: () => void
-  /**
-   * Options getter/setter
-   * @param name a Sortable.Options property.
-   * @param value a value.
-   */
-  option: (<K extends keyof Sortable.Options>(
-    name: K,
-    value: Sortable.Options[K],
-  ) => void) &
-    (<K extends keyof Sortable.Options>(name: K) => Sortable.Options[K])
+	/**
+	 * start sortable instance
+	 */
+	start: () => void;
+	/**
+	 * destroy sortable instance
+	 */
+	stop: () => void;
+	/**
+	 * Options getter/setter
+	 * @param name a Sortable.Options property.
+	 * @param value a value.
+	 */
+	option: (<K extends keyof Sortable.Options>(
+		name: K,
+		value: Sortable.Options[K],
+	) => void) &
+		(<K extends keyof Sortable.Options>(name: K) => Sortable.Options[K]);
 }
 export interface UseSortableOptions extends Options, ConfigurableDocument {
-  /**
-   * Watch the element reference for changes and automatically reinitialize Sortable
-   * when the element changes.
-   *
-   * When `false` (default), Sortable is only initialized once on mount.
-   * You must manually call `start()` if the element reference changes.
-   *
-   * When `true`, automatically watches the element reference and reinitializes
-   * Sortable whenever it changes (e.g., conditional rendering with v-if).
-   *
-   * @default false
-   */
-  watchElement?: boolean
+	/**
+	 * Watch the element reference for changes and automatically reinitialize Sortable
+	 * when the element changes.
+	 *
+	 * When `false` (default), Sortable is only initialized once on mount.
+	 * You must manually call `start()` if the element reference changes.
+	 *
+	 * When `true`, automatically watches the element reference and reinitializes
+	 * Sortable whenever it changes (e.g., conditional rendering with v-if).
+	 *
+	 * @default false
+	 */
+	watchElement?: boolean;
 }
 export declare function useSortable<T>(
-  selector: string,
-  list: MaybeRef<T[]>,
-  options?: UseSortableOptions,
-): UseSortableReturn
+	selector: string,
+	list: MaybeRef<T[]>,
+	options?: UseSortableOptions,
+): UseSortableReturn;
 export declare function useSortable<T>(
-  el: MaybeRefOrGetter<MaybeElement>,
-  list: MaybeRef<T[]>,
-  options?: UseSortableOptions,
-): UseSortableReturn
+	el: MaybeRefOrGetter<MaybeElement>,
+	list: MaybeRef<T[]>,
+	options?: UseSortableOptions,
+): UseSortableReturn;
 /**
  * Inserts a element into the DOM at a given index.
  * @param parentElement
@@ -257,20 +256,20 @@ export declare function useSortable<T>(
  * @see https://github.com/Alfred-Skyblue/vue-draggable-plus/blob/a3829222095e1949bf2c9a20979d7b5930e66f14/src/utils/index.ts#L81C1-L94C2
  */
 export declare function insertNodeAt(
-  parentElement: Element,
-  element: Element,
-  index: number,
-): void
+	parentElement: Element,
+	element: Element,
+	index: number,
+): void;
 /**
  * Removes a node from the DOM.
  * @param {Node} node
  * @see https://github.com/Alfred-Skyblue/vue-draggable-plus/blob/a3829222095e1949bf2c9a20979d7b5930e66f14/src/utils/index.ts#L96C1-L102C2
  */
-export declare function removeNode(node: Node): void
+export declare function removeNode(node: Node): void;
 export declare function moveArrayElement<T>(
-  list: MaybeRef<T[]>,
-  from: number,
-  to: number,
-  e?: Sortable.SortableEvent | null,
-): void
+	list: MaybeRef<T[]>,
+	from: number,
+	to: number,
+	e?: Sortable.SortableEvent | null,
+): void;
 ```

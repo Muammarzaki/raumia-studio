@@ -1,6 +1,6 @@
 ---
-category: Animation
----
+
+## category: Animation
 
 # useTimeoutFn
 
@@ -9,33 +9,33 @@ Wrapper for `setTimeout` with controls.
 ## Usage
 
 ```ts
-import { useTimeoutFn } from '@vueuse/core'
+import { useTimeoutFn } from "@vueuse/core";
 
 const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 3000)
+	/* ... */
+}, 3000);
 ```
 
 ## Type Declarations
 
 ```ts
 export interface UseTimeoutFnOptions {
-  /**
-   * Start the timer immediately
-   *
-   * @default true
-   */
-  immediate?: boolean
-  /**
-   * Execute the callback immediately after calling `start`
-   *
-   * @default false
-   */
-  immediateCallback?: boolean
+	/**
+	 * Start the timer immediately
+	 *
+	 * @default true
+	 */
+	immediate?: boolean;
+	/**
+	 * Execute the callback immediately after calling `start`
+	 *
+	 * @default false
+	 */
+	immediateCallback?: boolean;
 }
 export type UseTimeoutFnReturn<CallbackFn extends AnyFn> = Stoppable<
-  Parameters<CallbackFn> | []
->
+	Parameters<CallbackFn> | []
+>;
 /**
  * Wrapper for `setTimeout` with controls.
  *
@@ -44,8 +44,8 @@ export type UseTimeoutFnReturn<CallbackFn extends AnyFn> = Stoppable<
  * @param options
  */
 export declare function useTimeoutFn<CallbackFn extends AnyFn>(
-  cb: CallbackFn,
-  interval: MaybeRefOrGetter<number>,
-  options?: UseTimeoutFnOptions,
-): UseTimeoutFnReturn<CallbackFn>
+	cb: CallbackFn,
+	interval: MaybeRefOrGetter<number>,
+	options?: UseTimeoutFnOptions,
+): UseTimeoutFnReturn<CallbackFn>;
 ```

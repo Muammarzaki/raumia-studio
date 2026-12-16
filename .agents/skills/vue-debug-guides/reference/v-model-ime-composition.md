@@ -1,4 +1,5 @@
 ---
+
 title: v-model Does Not Update During IME Composition
 impact: MEDIUM
 impactDescription: v-model won't capture intermediate input for Chinese, Japanese, Korean and other IME languages
@@ -20,6 +21,7 @@ IME (Input Method Editor) allows users to compose complex characters by typing m
 - [ ] Document expected behavior for international users
 
 **Problem - v-model waits for composition:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -39,6 +41,7 @@ const charCount = ref(0)
 ```
 
 **Solution - Manual event binding for real-time updates:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -52,25 +55,19 @@ function handleInput(event) {
 </script>
 
 <template>
-  <!-- CORRECT: Manual binding captures all input, including IME composition -->
-  <input
-    :value="searchQuery"
-    @input="handleInput"
-    placeholder="Live search..."
-  >
-  <p>{{ searchQuery.length }} characters</p>
+	<!-- CORRECT: Manual binding captures all input, including IME composition -->
+	<input :value="searchQuery" @input="handleInput" placeholder="Live search...">
+	<p>{{ searchQuery.length }} characters</p>
 </template>
 ```
 
 ```html
 <!-- Shorter inline version -->
-<input
-  :value="searchQuery"
-  @input="event => searchQuery = event.target.value"
->
+<input :value="searchQuery" @input="event => searchQuery = event.target.value">
 ```
 
 **When v-model behavior IS correct:**
+
 ```html
 <!-- For form submission, waiting for composition IS usually better -->
 <!-- User expects to confirm their character selection before it's "official" -->
@@ -80,4 +77,5 @@ function handleInput(event) {
 ```
 
 ## Reference
+
 - [Vue.js Form Input Bindings](https://vuejs.org/guide/essentials/forms.html)

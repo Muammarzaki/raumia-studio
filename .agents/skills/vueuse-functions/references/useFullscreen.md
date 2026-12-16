@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useFullscreen
 
@@ -9,9 +9,9 @@ Reactive [Fullscreen API](https://developer.mozilla.org/en-US/docs/Web/API/Fulls
 ## Usage
 
 ```ts
-import { useFullscreen } from '@vueuse/core'
+import { useFullscreen } from "@vueuse/core";
 
-const { isFullscreen, enter, exit, toggle } = useFullscreen()
+const { isFullscreen, enter, exit, toggle } = useFullscreen();
 ```
 
 Fullscreen specified element. Some platforms (like iOS's Safari) only allow fullscreen on video elements.
@@ -26,7 +26,7 @@ const { isFullscreen, enter, exit, toggle } = useFullscreen(el)
 </script>
 
 <template>
-  <video ref="el" />
+	<video ref="el" />
 </template>
 ```
 
@@ -34,12 +34,10 @@ const { isFullscreen, enter, exit, toggle } = useFullscreen(el)
 
 ```vue
 <template>
-  <UseFullscreen v-slot="{ toggle }">
-    <video />
-    <button @click="toggle">
-      Go Fullscreen
-    </button>
-  </UseFullscreen>
+	<UseFullscreen v-slot="{ toggle }">
+		<video />
+		<button @click="toggle">Go Fullscreen</button>
+	</UseFullscreen>
 </template>
 ```
 
@@ -47,18 +45,18 @@ const { isFullscreen, enter, exit, toggle } = useFullscreen(el)
 
 ```ts
 export interface UseFullscreenOptions extends ConfigurableDocument {
-  /**
-   * Automatically exit fullscreen when component is unmounted
-   *
-   * @default false
-   */
-  autoExit?: boolean
+	/**
+	 * Automatically exit fullscreen when component is unmounted
+	 *
+	 * @default false
+	 */
+	autoExit?: boolean;
 }
 export interface UseFullscreenReturn extends Supportable {
-  isFullscreen: ShallowRef<boolean>
-  enter: () => Promise<void>
-  exit: () => Promise<void>
-  toggle: () => Promise<void>
+	isFullscreen: ShallowRef<boolean>;
+	enter: () => Promise<void>;
+	exit: () => Promise<void>;
+	toggle: () => Promise<void>;
 }
 /**
  * Reactive Fullscreen API.
@@ -68,7 +66,7 @@ export interface UseFullscreenReturn extends Supportable {
  * @param options
  */
 export declare function useFullscreen(
-  target?: MaybeElementRef,
-  options?: UseFullscreenOptions,
-): UseFullscreenReturn
+	target?: MaybeElementRef,
+	options?: UseFullscreenOptions,
+): UseFullscreenReturn;
 ```

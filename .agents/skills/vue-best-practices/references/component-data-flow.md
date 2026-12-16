@@ -1,4 +1,5 @@
 ---
+
 title: Component Data Flow Best Practices
 impact: HIGH
 impactDescription: Clear data flow between components prevents state bugs, stale UI, and brittle coupling
@@ -30,6 +31,7 @@ The main principle of data flow in Vue.js is **Props Down / Events Up**. This is
 Props are inputs. Do not mutate them in the child.
 
 **BAD:**
+
 ```vue
 <script setup>
 const props = defineProps({ count: Number })
@@ -51,6 +53,7 @@ For Vue 3.5+: destructure directly from `defineProps()` in `<script setup>` and 
 Pass destructured props to `watch` or composables through getters to preserve reactivity.
 
 **BAD:**
+
 ```vue
 <script setup lang="ts">
 import { watch } from 'vue'
@@ -65,6 +68,7 @@ watch(count, (value) => console.log(value))
 ```
 
 **GOOD:**
+
 ```vue
 <script setup lang="ts">
 import { computed, watch } from 'vue'
@@ -82,6 +86,7 @@ watch(() => count, (value) => console.log(value))
 ## Prefer props/emit over component refs
 
 **BAD:**
+
 ```vue
 <script setup>
 import { ref } from 'vue'
@@ -97,12 +102,13 @@ function submitForm() {
 </script>
 
 <template>
-  <UserForm ref="formRef" />
-  <button @click="submitForm">Submit</button>
+	<UserForm ref="formRef" />
+	<button @click="submitForm">Submit</button>
 </template>
 ```
 
 **GOOD:**
+
 ```vue
 <script setup>
 import UserForm from './UserForm.vue'
@@ -113,7 +119,7 @@ function handleSubmit(formData) {
 </script>
 
 <template>
-  <UserForm @submit="handleSubmit" />
+	<UserForm @submit="handleSubmit" />
 </template>
 ```
 
@@ -122,6 +128,7 @@ function handleSubmit(formData) {
 Prefer props/emits by default. When a parent must call an exposed child method, type the ref explicitly and expose only the intended API from the child with `defineExpose`.
 
 **BAD:**
+
 ```vue
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
@@ -135,11 +142,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <DialogPanel ref="panelRef" />
+	<DialogPanel ref="panelRef" />
 </template>
 ```
 
 **GOOD:**
+
 ```vue
 <!-- DialogPanel.vue -->
 <script setup lang="ts">
@@ -167,7 +175,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <DialogPanel ref="panelRef" />
+	<DialogPanel ref="panelRef" />
 </template>
 ```
 
@@ -176,12 +184,14 @@ onMounted(() => {
 Component events do not bubble. Re-emit events that belong to the wrapper's public contract. If most of its API only relays child state and events, reassess the boundary or use scoped context for genuinely shared dependencies.
 
 **BAD:**
+
 ```vue
 <!-- Parent expects "saved" from grandchild, but it won't bubble -->
 <Child @saved="onSaved" />
 ```
 
 **GOOD:**
+
 ```vue
 <!-- Child.vue -->
 <script setup>
@@ -193,18 +203,19 @@ function onGrandchildSaved(payload) {
 </script>
 
 <template>
-  <Grandchild @saved="onGrandchildSaved" />
+	<Grandchild @saved="onGrandchildSaved" />
 </template>
 ```
 
 **Event naming:** use kebab-case in templates and camelCase in script:
+
 ```vue
 <script setup>
 const emit = defineEmits(['updateUser'])
 </script>
 
 <template>
-  <ProfileForm @update-user="emit('updateUser', $event)" />
+	<ProfileForm @update-user="emit('updateUser', $event)" />
 </template>
 ```
 
@@ -213,28 +224,31 @@ const emit = defineEmits(['updateUser'])
 Use `defineModel` by default for component bindings and emit updates on input. Only use the `modelValue` + `update:modelValue` pattern if you are on Vue < 3.4.
 
 **BAD:**
+
 ```vue
 <script setup>
 const props = defineProps({ value: String })
 </script>
 
 <template>
-  <input :value="props.value" @input="$emit('input', $event.target.value)" />
+	<input :value="props.value" @input="$emit('input', $event.target.value)">
 </template>
 ```
 
 **GOOD (Vue 3.4+):**
+
 ```vue
 <script setup>
 const model = defineModel({ type: String })
 </script>
 
 <template>
-  <input v-model="model" />
+	<input v-model="model">
 </template>
 ```
 
 **GOOD (Vue < 3.4):**
+
 ```vue
 <script setup>
 const props = defineProps({ modelValue: String })
@@ -242,10 +256,10 @@ const emit = defineEmits(['update:modelValue'])
 </script>
 
 <template>
-  <input
-    :value="props.modelValue"
-    @input="emit('update:modelValue', $event.target.value)"
-  />
+	<input
+		:value="props.modelValue"
+		@input="emit('update:modelValue', $event.target.value)"
+	>
 </template>
 ```
 
@@ -261,12 +275,18 @@ When intermediate components mainly relay a descendant's private interactions, i
 - Merge a wrapper when it adds no useful UI, policy, or encapsulation. Do not merge substantial distinct responsibilities solely to avoid forwarding.
 
 **BAD:**
+
 ```vue
 <!-- Ancestors know the private pointer interaction of an item. -->
-<ItemList :dragging-id="draggingId" @pointer-move="moveItem" @pointer-up="finishDrag" />
+<ItemList
+	:dragging-id="draggingId"
+	@pointer-move="moveItem"
+	@pointer-up="finishDrag"
+/>
 ```
 
 **GOOD:**
+
 ```vue
 <!-- The owning interaction translates DOM events into a feature operation. -->
 <ItemList :items="items" @reorder="reorderItems" />
@@ -284,42 +304,47 @@ Prefer props/emits for direct, explicit contracts. Use provide/inject when relat
 - Call provider/consumer helpers during setup. Report a missing required provider clearly; defaults are appropriate only for intentionally optional dependencies.
 
 **BAD:**
+
 ```ts
 // Provider
-provide('selection', reactive({ selectedId: null }))
+provide("selection", reactive({ selectedId: null }));
 
 // Consumer
-const selection = inject('selection')
-selection.selectedId = 'item-1'
+const selection = inject("selection");
+selection.selectedId = "item-1";
 ```
 
 **GOOD:**
+
 ```ts
 // selection-context.ts
-import { inject, provide, readonly, shallowRef } from 'vue'
-import type { InjectionKey, Ref } from 'vue'
+import { inject, provide, readonly, shallowRef } from "vue";
+import type { InjectionKey, Ref } from "vue";
 
 interface SelectionContext {
-  selectedId: Readonly<Ref<string | null>>
-  select: (id: string | null) => void
+	selectedId: Readonly<Ref<string | null>>;
+	select: (id: string | null) => void;
 }
 
-const selectionKey: InjectionKey<SelectionContext> = Symbol('selection')
+const selectionKey: InjectionKey<SelectionContext> = Symbol("selection");
 
 export function provideSelection() {
-  const selectedId = shallowRef<string | null>(null)
-  const context: SelectionContext = {
-    selectedId: readonly(selectedId),
-    select: (id) => { selectedId.value = id },
-  }
-  provide(selectionKey, context)
-  return context
+	const selectedId = shallowRef<string | null>(null);
+	const context: SelectionContext = {
+		selectedId: readonly(selectedId),
+		select: (id) => {
+			selectedId.value = id;
+		},
+	};
+	provide(selectionKey, context);
+	return context;
 }
 
 export function useSelectionContext(): SelectionContext {
-  const context = inject(selectionKey)
-  if (!context) throw new Error('useSelectionContext requires a selection provider')
-  return context
+	const context = inject(selectionKey);
+	if (!context)
+		throw new Error("useSelectionContext requires a selection provider");
+	return context;
 }
 ```
 
@@ -334,9 +359,9 @@ const { selectedId, select } = useSelectionContext()
 </script>
 
 <template>
-  <button type="button" :aria-pressed="selectedId === id" @click="select(id)">
-    Select
-  </button>
+	<button type="button" :aria-pressed="selectedId === id" @click="select(id)">
+		Select
+	</button>
 </template>
 ```
 
@@ -345,6 +370,7 @@ const { selectedId, select } = useSelectionContext()
 Type component boundaries with `defineProps` and `defineEmits` so mismatched inputs and event payloads fail at compile time.
 
 **BAD:**
+
 ```vue
 <script setup lang="ts">
 const props = defineProps({ userId: String })
@@ -355,6 +381,7 @@ emit('save', 123)
 ```
 
 **GOOD:**
+
 ```vue
 <script setup lang="ts">
 const props = defineProps<{ userId: string }>()
@@ -368,6 +395,6 @@ function saveDraft() {
 </script>
 
 <template>
-  <button type="button" @click="saveDraft">Save draft</button>
+	<button type="button" @click="saveDraft">Save draft</button>
 </template>
 ```

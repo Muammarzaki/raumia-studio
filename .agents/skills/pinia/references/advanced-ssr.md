@@ -1,4 +1,5 @@
 ---
+
 name: server-side-rendering
 description: SSR setup, state hydration, and avoiding cross-request state pollution
 ---
@@ -23,19 +24,19 @@ const main = useMainStore()
 Pass the `pinia` instance explicitly:
 
 ```ts
-const pinia = createPinia()
-const app = createApp(App)
-app.use(router)
-app.use(pinia)
+const pinia = createPinia();
+const app = createApp(App);
+app.use(router);
+app.use(pinia);
 
 router.beforeEach((to) => {
-  // ✅ Pass pinia for correct SSR context
-  const main = useMainStore(pinia)
+	// ✅ Pass pinia for correct SSR context
+	const main = useMainStore(pinia);
 
-  if (to.meta.requiresAuth && !main.isLoggedIn) {
-    return '/login'
-  }
-})
+	if (to.meta.requiresAuth && !main.isLoggedIn) {
+		return "/login";
+	}
+});
 ```
 
 ## serverPrefetch()
@@ -44,11 +45,11 @@ Access pinia via `this.$pinia`:
 
 ```ts
 export default {
-  serverPrefetch() {
-    const store = useStore(this.$pinia)
-    return store.fetchData()
-  },
-}
+	serverPrefetch() {
+		const store = useStore(this.$pinia);
+		return store.fetchData();
+	},
+};
 ```
 
 ## onServerPrefetch()
@@ -74,16 +75,16 @@ Serialize state on server and hydrate on client.
 Use [devalue](https://github.com/Rich-Harris/devalue) for XSS-safe serialization:
 
 ```ts
-import devalue from 'devalue'
-import { createPinia } from 'pinia'
+import devalue from "devalue";
+import { createPinia } from "pinia";
 
-const pinia = createPinia()
-const app = createApp(App)
-app.use(router)
-app.use(pinia)
+const pinia = createPinia();
+const app = createApp(App);
+app.use(router);
+app.use(pinia);
 
 // After rendering, state is available
-const serializedState = devalue(pinia.state.value)
+const serializedState = devalue(pinia.state.value);
 // Inject into HTML as global variable
 ```
 
@@ -92,13 +93,13 @@ const serializedState = devalue(pinia.state.value)
 Hydrate before any `useStore()` call:
 
 ```ts
-const pinia = createPinia()
-const app = createApp(App)
-app.use(pinia)
+const pinia = createPinia();
+const app = createApp(App);
+app.use(pinia);
 
 // Hydrate from serialized state (e.g., from window.__pinia)
-if (typeof window !== 'undefined') {
-  pinia.state.value = JSON.parse(window.__pinia)
+if (typeof window !== "undefined") {
+	pinia.state.value = JSON.parse(window.__pinia);
 }
 ```
 

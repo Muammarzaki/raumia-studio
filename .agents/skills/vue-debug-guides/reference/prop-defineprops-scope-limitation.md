@@ -1,4 +1,5 @@
 ---
+
 title: defineProps Cannot Access Variables from script setup
 impact: MEDIUM
 impactDescription: Variables declared in script setup are not accessible inside defineProps arguments
@@ -20,6 +21,7 @@ This commonly surprises developers trying to use imported constants or computed 
 - [ ] For dynamic validation, use watchers instead of prop validators
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref } from 'vue'
@@ -44,6 +46,7 @@ defineProps({
 ```
 
 **Correct:**
+
 ```vue
 <script>
 // Define constants in regular <script> block (module scope)
@@ -70,9 +73,9 @@ defineProps({
 
 ```javascript
 // validation.js
-export const VALID_SIZES = ['sm', 'md', 'lg']
-export const VALID_COLORS = ['red', 'blue', 'green']
-export const sizeValidator = (v) => VALID_SIZES.includes(v)
+export const VALID_SIZES = ["sm", "md", "lg"];
+export const VALID_COLORS = ["red", "blue", "green"];
+export const sizeValidator = (v) => VALID_SIZES.includes(v);
 ```
 
 ```vue
@@ -124,9 +127,9 @@ const props = defineProps({
 ```typescript
 // types.ts
 export interface UserProps {
-  name: string
-  email: string
-  age?: number
+	name: string;
+	email: string;
+	age?: number;
 }
 ```
 
@@ -145,17 +148,18 @@ Vue's compiler transforms `<script setup>` code. The `defineProps()` call is ext
 
 ```javascript
 // Your code:
-const MY_CONST = 'value'
-defineProps({ prop: { default: MY_CONST } })
+const MY_CONST = "value";
+defineProps({ prop: { default: MY_CONST } });
 
 // Compiled (simplified):
 export default {
-  props: { prop: { default: MY_CONST } },  // MY_CONST doesn't exist here!
-  setup() {
-    const MY_CONST = 'value'  // Defined too late
-  }
-}
+	props: { prop: { default: MY_CONST } }, // MY_CONST doesn't exist here!
+	setup() {
+		const MY_CONST = "value"; // Defined too late
+	},
+};
 ```
 
 ## Reference
+
 - [Vue.js Script Setup - defineProps](https://vuejs.org/api/sfc-script-setup.html#defineprops-defineemits)

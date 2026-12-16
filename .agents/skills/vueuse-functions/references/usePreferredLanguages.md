@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # usePreferredLanguages
 
@@ -9,18 +9,18 @@ Reactive [Navigator Languages](https://developer.mozilla.org/en-US/docs/Web/API/
 ## Usage
 
 ```ts
-import { usePreferredLanguages } from '@vueuse/core'
+import { usePreferredLanguages } from "@vueuse/core";
 
-const languages = usePreferredLanguages()
+const languages = usePreferredLanguages();
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <UsePreferredLanguages v-slot="{ languages }">
-    Preferred Languages: {{ languages }}
-  </UsePreferredLanguages>
+	<UsePreferredLanguages v-slot="{ languages }">
+		Preferred Languages: {{ languages }}
+	</UsePreferredLanguages>
 </template>
 ```
 
@@ -36,6 +36,6 @@ const languages = usePreferredLanguages()
  * @__NO_SIDE_EFFECTS__
  */
 export declare function usePreferredLanguages(
-  options?: ConfigurableWindow,
-): ShallowRef<readonly string[]>
+	options?: ConfigurableWindow,
+): ShallowRef<readonly string[]>;
 ```

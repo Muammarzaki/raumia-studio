@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useTextareaAutosize
 
@@ -21,12 +21,12 @@ const { textarea, input } = useTextareaAutosize()
 </script>
 
 <template>
-  <textarea
-    ref="textarea"
-    v-model="input"
-    class="resize-none"
-    placeholder="What's on your mind?"
-  />
+	<textarea
+		ref="textarea"
+		v-model="input"
+		class="resize-none"
+		placeholder="What's on your mind?"
+	/>
 </template>
 ```
 
@@ -36,12 +36,12 @@ It's recommended to reset the scrollbar styles for the textarea element to avoid
 
 ```css
 textarea {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }
 
 textarea::-webkit-scrollbar {
-  display: none;
+	display: none;
 }
 ```
 
@@ -59,13 +59,13 @@ const { textarea, input } = useTextareaAutosize({ styleProp: 'minHeight' })
 </script>
 
 <template>
-  <textarea
-    ref="textarea"
-    v-model="input"
-    class="resize-none"
-    placeholder="What's on your mind?"
-    rows="3"
-  />
+	<textarea
+		ref="textarea"
+		v-model="input"
+		class="resize-none"
+		placeholder="What's on your mind?"
+		rows="3"
+	/>
 </template>
 ```
 
@@ -84,13 +84,13 @@ const { textarea, input } = useTextareaAutosize({
 </script>
 
 <template>
-  <textarea
-    ref="textarea"
-    v-model="input"
-    class="resize-none"
-    placeholder="What's on your mind?"
-    rows="3"
-  />
+	<textarea
+		ref="textarea"
+		v-model="input"
+		class="resize-none"
+		placeholder="What's on your mind?"
+		rows="3"
+	/>
 </template>
 ```
 
@@ -98,30 +98,30 @@ const { textarea, input } = useTextareaAutosize({
 
 ```ts
 export interface UseTextareaAutosizeOptions extends ConfigurableWindow {
-  /** Textarea element to autosize. */
-  element?: MaybeRef<HTMLTextAreaElement | undefined | null>
-  /** Textarea content. */
-  input?: MaybeRef<string>
-  /** Maximum autosized height in pixels. */
-  maxHeight?: number
-  /** Watch sources that should trigger a textarea resize. */
-  watch?: WatchSource | MultiWatchSources
-  /** Function called when the textarea size changes. */
-  onResize?: () => void
-  /** Specify style target to apply the height based on textarea content. If not provided it will use textarea it self.  */
-  styleTarget?: MaybeRef<HTMLElement | undefined>
-  /** Specify the style property that will be used to manipulate height. Can be `height | minHeight`. Default value is `height`. */
-  styleProp?: "height" | "minHeight"
+	/** Textarea element to autosize. */
+	element?: MaybeRef<HTMLTextAreaElement | undefined | null>;
+	/** Textarea content. */
+	input?: MaybeRef<string>;
+	/** Maximum autosized height in pixels. */
+	maxHeight?: number;
+	/** Watch sources that should trigger a textarea resize. */
+	watch?: WatchSource | MultiWatchSources;
+	/** Function called when the textarea size changes. */
+	onResize?: () => void;
+	/** Specify style target to apply the height based on textarea content. If not provided it will use textarea it self.  */
+	styleTarget?: MaybeRef<HTMLElement | undefined>;
+	/** Specify the style property that will be used to manipulate height. Can be `height | minHeight`. Default value is `height`. */
+	styleProp?: "height" | "minHeight";
 }
 export interface UseTextareaAutosizeReturn {
-  textarea: Ref<HTMLTextAreaElement | undefined | null>
-  input: Ref<string>
-  triggerResize: () => void
+	textarea: Ref<HTMLTextAreaElement | undefined | null>;
+	input: Ref<string>;
+	triggerResize: () => void;
 }
 /**
  * @deprecated Use CSS `field-sizing: content` instead when supported by target browsers.
  */
 export declare function useTextareaAutosize(
-  options?: UseTextareaAutosizeOptions,
-): UseTextareaAutosizeReturn
+	options?: UseTextareaAutosizeOptions,
+): UseTextareaAutosizeReturn;
 ```

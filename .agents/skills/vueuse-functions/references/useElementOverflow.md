@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useElementOverflow
 
@@ -18,12 +18,10 @@ const { isXOverflowed } = useElementOverflow(el)
 </script>
 
 <template>
-  <div ref="el" style="width: 100px;overflow: hidden;">
-    <button v-if="isXOverflowed">
-      show more
-    </button>
-    <span v-else>some words may be too long to show here</span>
-  </div>
+	<div ref="el" style="width: 100px;overflow: hidden;">
+		<button v-if="isXOverflowed">show more</button>
+		<span v-else>some words may be too long to show here</span>
+	</div>
 </template>
 ```
 
@@ -35,12 +33,13 @@ import { UseElementOverflow } from '@vueuse/components'
 </script>
 
 <template>
-  <UseElementOverflow v-slot="{ isXOverflowed }" style="width: 100px;overflow: hidden;">
-    <button v-if="isXOverflowed">
-      show more
-    </button>
-    <span v-else>some words may be too long to show here</span>
-  </UseElementOverflow>
+	<UseElementOverflow
+		v-slot="{ isXOverflowed }"
+		style="width: 100px;overflow: hidden;"
+	>
+		<button v-if="isXOverflowed">show more</button>
+		<span v-else>some words may be too long to show here</span>
+	</UseElementOverflow>
 </template>
 ```
 
@@ -67,12 +66,13 @@ export default {
 </script>
 
 <template>
-  <div v-element-overflow="onXOverflowChanged" style="width: 100px;overflow: hidden;">
-    <button v-if="isXOverflowed">
-      show more
-    </button>
-    <span v-else>some words may be too long to show here</span>
-  </div>
+	<div
+		v-element-overflow="onXOverflowChanged"
+		style="width: 100px;overflow: hidden;"
+	>
+		<button v-if="isXOverflowed">show more</button>
+		<span v-else>some words may be too long to show here</span>
+	</div>
 </template>
 ```
 
@@ -80,16 +80,16 @@ export default {
 
 ```ts
 export interface UseElementOverflowOptions extends ConfigurableWindow {
-  /**
-   * Use MutationObserver to observe the target and its children.
-   *
-   * @default false
-   */
-  observeMutation?: boolean | MutationObserverInit
-  /**
-   * Callback when observer triggered.
-   */
-  onUpdated?: ResizeObserverCallback | MutationCallback
+	/**
+	 * Use MutationObserver to observe the target and its children.
+	 *
+	 * @default false
+	 */
+	observeMutation?: boolean | MutationObserverInit;
+	/**
+	 * Callback when observer triggered.
+	 */
+	onUpdated?: ResizeObserverCallback | MutationCallback;
 }
 /**
  * react a dom's overflow state
@@ -98,13 +98,13 @@ export interface UseElementOverflowOptions extends ConfigurableWindow {
  * @param option
  */
 export declare function useElementOverflow(
-  target: MaybeComputedElementRef,
-  option?: UseElementOverflowOptions,
+	target: MaybeComputedElementRef,
+	option?: UseElementOverflowOptions,
 ): {
-  isXOverflowed: Readonly<ShallowRef<boolean, boolean>>
-  isYOverflowed: Readonly<ShallowRef<boolean, boolean>>
-  stop: () => void
-  update: () => void
-}
-export type UseElementOverflowReturn = ReturnType<typeof useElementOverflow>
+	isXOverflowed: Readonly<ShallowRef<boolean, boolean>>;
+	isYOverflowed: Readonly<ShallowRef<boolean, boolean>>;
+	stop: () => void;
+	update: () => void;
+};
+export type UseElementOverflowReturn = ReturnType<typeof useElementOverflow>;
 ```

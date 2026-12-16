@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useWindowFocus
 
@@ -16,7 +16,7 @@ const focused = useWindowFocus()
 </script>
 
 <template>
-  <div>{{ focused }}</div>
+	<div>{{ focused }}</div>
 </template>
 ```
 
@@ -24,9 +24,9 @@ const focused = useWindowFocus()
 
 ```vue
 <template>
-  <UseWindowFocus v-slot="{ focused }">
-    Document Focus: {{ focused }}
-  </UseWindowFocus>
+	<UseWindowFocus v-slot="{ focused }">
+		Document Focus: {{ focused }}
+	</UseWindowFocus>
 </template>
 ```
 
@@ -41,6 +41,6 @@ const focused = useWindowFocus()
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useWindowFocus(
-  options?: ConfigurableWindow,
-): ShallowRef<boolean>
+	options?: ConfigurableWindow,
+): ShallowRef<boolean>;
 ```

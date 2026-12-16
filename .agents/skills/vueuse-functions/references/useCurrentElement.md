@@ -1,6 +1,6 @@
 ---
-category: Component
----
+
+## category: Component
 
 # useCurrentElement
 
@@ -9,9 +9,9 @@ Get the DOM element of current component as a ref.
 ## Usage
 
 ```ts
-import { useCurrentElement } from '@vueuse/core'
+import { useCurrentElement } from "@vueuse/core";
 
-const el = useCurrentElement() // ComputedRef<Element>
+const el = useCurrentElement(); // ComputedRef<Element>
 ```
 
 Or pass a specific vue component
@@ -27,10 +27,10 @@ const el = useCurrentElement(componentRef) // ComputedRef<Element>
 </script>
 
 <template>
-  <div>
-    <OtherVueComponent ref="componentRef" />
-    <p>Hello world</p>
-  </div>
+	<div>
+		<OtherVueComponent ref="componentRef" />
+		<p>Hello world</p>
+	</div>
 </template>
 ```
 
@@ -50,12 +50,12 @@ It's recommend to only use this function for components with **a single root ele
 
 ```ts
 export declare function useCurrentElement<
-  T extends MaybeElement = MaybeElement,
-  R extends VueInstance = VueInstance,
-  E extends MaybeElement = MaybeElement extends T
-    ? IsAny<R["$el"]> extends false
-      ? R["$el"]
-      : T
-    : T,
->(rootComponent?: MaybeElementRef<R>): ComputedRefWithControl<E>
+	T extends MaybeElement = MaybeElement,
+	R extends VueInstance = VueInstance,
+	E extends MaybeElement = MaybeElement extends T
+		? IsAny<R["$el"]> extends false
+			? R["$el"]
+			: T
+		: T,
+>(rootComponent?: MaybeElementRef<R>): ComputedRefWithControl<E>;
 ```

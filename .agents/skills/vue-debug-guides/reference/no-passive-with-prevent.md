@@ -1,4 +1,5 @@
 ---
+
 title: Never Use .passive and .prevent Together
 impact: HIGH
 impactDescription: Conflicting modifiers cause .prevent to be ignored and trigger browser warnings
@@ -18,50 +19,52 @@ tags: [vue3, events, modifiers, scroll, touch, performance]
 - [ ] If you need conditional prevention, handle it in JavaScript without `.passive`
 
 **Incorrect:**
+
 ```html
 <!-- WRONG: Conflicting modifiers -->
 <template>
-  <div @scroll.passive.prevent="handleScroll">
-    <!-- .prevent will be IGNORED -->
-    <!-- Browser shows warning -->
-  </div>
+	<div @scroll.passive.prevent="handleScroll">
+		<!-- .prevent will be IGNORED -->
+		<!-- Browser shows warning -->
+	</div>
 </template>
 ```
 
 ```html
 <!-- WRONG: On touch events -->
 <template>
-  <div @touchstart.passive.prevent="handleTouch">
-    <!-- Cannot prevent default - passive already promised not to -->
-  </div>
+	<div @touchstart.passive.prevent="handleTouch">
+		<!-- Cannot prevent default - passive already promised not to -->
+	</div>
 </template>
 ```
 
 ```html
 <!-- WRONG: On wheel events -->
 <template>
-  <div @wheel.passive.prevent="handleWheel">
-    <!-- Broken: will scroll anyway despite .prevent -->
-  </div>
+	<div @wheel.passive.prevent="handleWheel">
+		<!-- Broken: will scroll anyway despite .prevent -->
+	</div>
 </template>
 ```
 
 **Correct:**
+
 ```html
 <!-- CORRECT: Use .passive for performance (no prevention needed) -->
 <template>
-  <div @scroll.passive="handleScroll">
-    <!-- Good for scroll tracking without blocking -->
-  </div>
+	<div @scroll.passive="handleScroll">
+		<!-- Good for scroll tracking without blocking -->
+	</div>
 </template>
 ```
 
 ```html
 <!-- CORRECT: Use .prevent when you need to prevent default -->
 <template>
-  <form @submit.prevent="handleSubmit">
-    <!-- Correctly prevents form submission -->
-  </form>
+	<form @submit.prevent="handleSubmit">
+		<!-- Correctly prevents form submission -->
+	</form>
 </template>
 ```
 
@@ -77,9 +80,9 @@ function handleTouchMove(event) {
 </script>
 
 <template>
-  <div @touchmove="handleTouchMove">
-    <!-- Handle prevention conditionally in JS -->
-  </div>
+	<div @touchmove="handleTouchMove">
+		<!-- Handle prevention conditionally in JS -->
+	</div>
 </template>
 ```
 
@@ -95,7 +98,7 @@ function handleTouchMove(event) {
 // 3. Reduce jank and stuttering
 
 // Equivalent to:
-element.addEventListener('scroll', handler, { passive: true })
+element.addEventListener("scroll", handler, { passive: true });
 ```
 
 ## When to Use .passive
@@ -131,11 +134,13 @@ element.addEventListener('scroll', handler, { passive: true })
 ## Browser Warning
 
 When you combine `.passive` and `.prevent`, the browser console shows:
+
 ```
 [Intervention] Unable to preventDefault inside passive event listener
 due to target being treated as passive.
 ```
 
 ## Reference
+
 - [Vue.js Event Handling - Event Modifiers](https://vuejs.org/guide/essentials/event-handling.html#event-modifiers)
 - [MDN - Improving scroll performance with passive listeners](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#improving_scrolling_performance_with_passive_listeners)

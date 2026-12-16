@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useMutationObserver
 
@@ -25,9 +25,7 @@ useMutationObserver(el, (mutations) => {
 </script>
 
 <template>
-  <div ref="el">
-    Hello VueUse
-  </div>
+	<div ref="el">Hello VueUse</div>
 </template>
 ```
 
@@ -35,10 +33,11 @@ useMutationObserver(el, (mutations) => {
 
 ```ts
 export interface UseMutationObserverOptions
-  extends MutationObserverInit, ConfigurableWindow {}
+	extends MutationObserverInit,
+		ConfigurableWindow {}
 export interface UseMutationObserverReturn extends Supportable {
-  stop: () => void
-  takeRecords: () => MutationRecord[] | undefined
+	stop: () => void;
+	takeRecords: () => MutationRecord[] | undefined;
 }
 /**
  * Watch for changes being made to the DOM tree.
@@ -50,8 +49,8 @@ export interface UseMutationObserverReturn extends Supportable {
  * @param options
  */
 export declare function useMutationObserver(
-  target: MaybeComputedElementRefOrArray,
-  callback: MutationCallback,
-  options?: UseMutationObserverOptions,
-): UseMutationObserverReturn
+	target: MaybeComputedElementRefOrArray,
+	callback: MutationCallback,
+	options?: UseMutationObserverOptions,
+): UseMutationObserverReturn;
 ```

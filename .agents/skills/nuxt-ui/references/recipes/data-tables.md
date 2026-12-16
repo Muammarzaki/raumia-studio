@@ -26,7 +26,7 @@ const columns: TableColumn<typeof data.value[number]>[] = [{
 </script>
 
 <template>
-  <UTable :data="data" :columns="columns" />
+	<UTable :data="data" :columns="columns" />
 </template>
 ```
 
@@ -62,39 +62,50 @@ const filteredRows = computed(() => {
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Users" />
+	<UDashboardPanel>
+		<template #header>
+			<UDashboardNavbar title="Users" />
 
-      <UDashboardToolbar>
-        <template #left>
-          <UInput v-model="search" icon="i-lucide-search" placeholder="Search users..." />
-        </template>
-        <template #right>
-          <USelect v-model="roleFilter" :items="['All', 'Admin', 'Editor', 'Viewer']" />
-        </template>
-      </UDashboardToolbar>
-    </template>
+			<UDashboardToolbar>
+				<template #left>
+					<UInput
+						v-model="search"
+						icon="i-lucide-search"
+						placeholder="Search users..."
+					/>
+				</template>
+				<template #right>
+					<USelect
+						v-model="roleFilter"
+						:items="['All', 'Admin', 'Editor', 'Viewer']"
+					/>
+				</template>
+			</UDashboardToolbar>
+		</template>
 
-    <template #body>
-      <UTable :data="filteredRows" :columns="columns">
-        <template #status-cell="{ row }">
-          <UBadge :color="row.original.status === 'Active' ? 'success' : 'neutral'" :label="row.original.status" variant="subtle" />
-        </template>
+		<template #body>
+			<UTable :data="filteredRows" :columns="columns">
+				<template #status-cell="{ row }">
+					<UBadge
+						:color="row.original.status === 'Active' ? 'success' : 'neutral'"
+						:label="row.original.status"
+						variant="subtle"
+					/>
+				</template>
 
-        <template #actions-cell="{ row }">
-          <UDropdownMenu
-            :items="[
+				<template #actions-cell="{ row }">
+					<UDropdownMenu
+						:items="[
               [{ label: 'Edit', icon: 'i-lucide-pencil', onSelect: () => edit(row.original) }],
               [{ label: 'Delete', icon: 'i-lucide-trash', color: 'error', onSelect: () => remove(row.original) }]
             ]"
-          >
-            <UButton icon="i-lucide-ellipsis" color="neutral" variant="ghost" />
-          </UDropdownMenu>
-        </template>
-      </UTable>
-    </template>
-  </UDashboardPanel>
+					>
+						<UButton icon="i-lucide-ellipsis" color="neutral" variant="ghost" />
+					</UDropdownMenu>
+				</template>
+			</UTable>
+		</template>
+	</UDashboardPanel>
 </template>
 ```
 
@@ -109,12 +120,19 @@ const rowSelection = ref<Record<string, boolean>>({})
 </script>
 
 <template>
-  <UTable ref="table" v-model:row-selection="rowSelection" :data="data" :columns="columns" :get-row-id="row => row.id" />
+	<UTable
+		ref="table"
+		v-model:row-selection="rowSelection"
+		:data="data"
+		:columns="columns"
+		:get-row-id="row => row.id"
+	/>
 
-  <div class="px-4 py-3.5 text-sm text-muted">
-    {{ table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0 }} of
-    {{ table?.tableApi?.getFilteredRowModel().rows.length || 0 }} row(s) selected.
-  </div>
+	<div class="px-4 py-3.5 text-sm text-muted">
+		{{ table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0 }} of
+		{{ table?.tableApi?.getFilteredRowModel().rows.length || 0 }} row(s)
+		selected.
+	</div>
 </template>
 ```
 
@@ -123,25 +141,32 @@ This example assumes each record has a unique string `id`. With server-side pagi
 Add a checkbox column using the `h` function. Use tri-state `modelValue` (`true`, `false`, or `'indeterminate'`) for the "select all" header:
 
 ```ts
-import { h } from 'vue'
+import { h } from "vue";
 
-const UCheckbox = resolveComponent('UCheckbox')
+const UCheckbox = resolveComponent("UCheckbox");
 
-const columns: TableColumn[] = [{
-  id: 'select',
-  header: ({ table }) => h(UCheckbox, {
-    'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
-    'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
-    'aria-label': 'Select all'
-  }),
-  cell: ({ row }) => h(UCheckbox, {
-    'modelValue': row.getIsSelected(),
-    'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
-    'aria-label': 'Select row'
-  })
-},
-// ... other columns
-]
+const columns: TableColumn[] = [
+	{
+		id: "select",
+		header: ({ table }) =>
+			h(UCheckbox, {
+				modelValue: table.getIsSomePageRowsSelected()
+					? "indeterminate"
+					: table.getIsAllPageRowsSelected(),
+				"onUpdate:modelValue": (value: boolean | "indeterminate") =>
+					table.toggleAllPageRowsSelected(!!value),
+				"aria-label": "Select all",
+			}),
+		cell: ({ row }) =>
+			h(UCheckbox, {
+				modelValue: row.getIsSelected(),
+				"onUpdate:modelValue": (value: boolean | "indeterminate") =>
+					row.toggleSelected(!!value),
+				"aria-label": "Select row",
+			}),
+	},
+	// ... other columns
+];
 ```
 
 ## With pagination
@@ -161,22 +186,22 @@ const pagination = ref({
 </script>
 
 <template>
-  <UTable
-    ref="table"
-    v-model:pagination="pagination"
-    :data="data"
-    :columns="columns"
-    :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
-  />
+	<UTable
+		ref="table"
+		v-model:pagination="pagination"
+		:data="data"
+		:columns="columns"
+		:pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
+	/>
 
-  <div class="flex justify-end p-4">
-    <UPagination
-      :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
-      :items-per-page="table?.tableApi?.getState().pagination.pageSize"
-      :total="table?.tableApi?.getFilteredRowModel().rows.length"
-      @update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
-    />
-  </div>
+	<div class="flex justify-end p-4">
+		<UPagination
+			:page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
+			:items-per-page="table?.tableApi?.getState().pagination.pageSize"
+			:total="table?.tableApi?.getFilteredRowModel().rows.length"
+			@update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
+		/>
+	</div>
 </template>
 ```
 
@@ -190,7 +215,11 @@ const { data, status } = useLazyFetch('/api/users', { server: false })
 </script>
 
 <template>
-  <UTable :data="data" :columns="columns" :loading="status === 'pending' || status === 'idle'" />
+	<UTable
+		:data="data"
+		:columns="columns"
+		:loading="status === 'pending' || status === 'idle'"
+	/>
 </template>
 ```
 
@@ -208,11 +237,19 @@ const { data, status } = await useAsyncData(
 </script>
 
 <template>
-  <UTable :data="data?.items" :columns="columns" :loading="status === 'pending'" />
+	<UTable
+		:data="data?.items"
+		:columns="columns"
+		:loading="status === 'pending'"
+	/>
 
-  <div class="flex justify-end p-4">
-    <UPagination v-model:page="page" :total="data?.total" :items-per-page="data?.pageSize" />
-  </div>
+	<div class="flex justify-end p-4">
+		<UPagination
+			v-model:page="page"
+			:total="data?.total"
+			:items-per-page="data?.pageSize"
+		/>
+	</div>
 </template>
 ```
 
@@ -230,7 +267,7 @@ function renameRow(id: string, name: string) {
 </script>
 
 <template>
-  <UTable :data="rows" :watch-options="{ deep: false }" />
+	<UTable :data="rows" :watch-options="{ deep: false }" />
 </template>
 ```
 

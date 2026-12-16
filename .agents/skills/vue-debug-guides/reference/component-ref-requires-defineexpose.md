@@ -1,4 +1,5 @@
 ---
+
 title: Component Refs Require defineExpose with Script Setup
 impact: HIGH
 impactDescription: Parent components cannot access child ref properties unless explicitly exposed
@@ -21,6 +22,7 @@ This catches many developers off-guard when migrating from Options API, where `t
 - [ ] Call defineExpose before any await operation (see async caveat)
 
 **Incorrect:**
+
 ```vue
 <!-- ChildComponent.vue -->
 <script setup>
@@ -41,7 +43,7 @@ function reset() {
 </script>
 
 <template>
-  <div>{{ count }}</div>
+	<div>{{ count }}</div>
 </template>
 ```
 
@@ -61,11 +63,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <ChildComponent ref="childRef" />
+	<ChildComponent ref="childRef" />
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <!-- ChildComponent.vue -->
 <script setup>
@@ -92,7 +95,7 @@ defineExpose({
 </script>
 
 <template>
-  <div>{{ count }}</div>
+	<div>{{ count }}</div>
 </template>
 ```
 
@@ -115,7 +118,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <ChildComponent ref="childRef" />
+	<ChildComponent ref="childRef" />
 </template>
 ```
 
@@ -136,25 +139,29 @@ defineExpose({
 </script>
 
 <template>
-  <input ref="inputEl" v-bind="$attrs" />
+	<input ref="inputEl" v-bind="$attrs">
 </template>
 ```
 
 ```javascript
 // Options API equivalent using expose option
 export default {
-  expose: ['count', 'increment', 'reset'],
-  data() {
-    return {
-      count: 0,
-      internalState: 'private'
-    }
-  },
-  methods: {
-    increment() { this.count++ },
-    reset() { this.count = 0 }
-  }
-}
+	expose: ["count", "increment", "reset"],
+	data() {
+		return {
+			count: 0,
+			internalState: "private",
+		};
+	},
+	methods: {
+		increment() {
+			this.count++;
+		},
+		reset() {
+			this.count = 0;
+		},
+	},
+};
 ```
 
 ## Best Practice Reminder
@@ -172,5 +179,6 @@ const emit = defineEmits(['update:modelValue'])
 ```
 
 ## Reference
+
 - [Vue.js Component Refs](https://vuejs.org/guide/essentials/template-refs.html#ref-on-component)
 - [Script Setup - defineExpose](https://vuejs.org/api/sfc-script-setup.html#defineexpose)

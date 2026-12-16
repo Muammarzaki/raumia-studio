@@ -1,4 +1,5 @@
 ---
+
 title: SFC Script Block Must Use Default Export Only
 impact: HIGH
 impactDescription: Named exports in SFC script blocks will fail silently or cause build errors - Vue expects exactly one default export
@@ -18,6 +19,7 @@ tags: [vue3, sfc, export, script-block, composition-api]
 - [ ] If you need to export types, use a separate `<script>` block alongside `<script setup>`
 
 **Problematic Code:**
+
 ```vue
 <!-- MyComponent.vue -->
 <script>
@@ -34,11 +36,12 @@ export function helper() { }
 </script>
 
 <template>
-  <div>{{ count }}</div>
+	<div>{{ count }}</div>
 </template>
 ```
 
 **Correct Code:**
+
 ```vue
 <!-- MyComponent.vue - Options API -->
 <script>
@@ -51,7 +54,7 @@ export default {
 </script>
 
 <template>
-  <div>{{ count }}</div>
+	<div>{{ count }}</div>
 </template>
 ```
 
@@ -65,7 +68,7 @@ const count = ref(0)
 </script>
 
 <template>
-  <div>{{ count }}</div>
+	<div>{{ count }}</div>
 </template>
 ```
 
@@ -92,9 +95,9 @@ const users = ref<User[]>([])
 </script>
 
 <template>
-  <ul>
-    <li v-for="user in users" :key="user.id">{{ user.name }}</li>
-  </ul>
+	<ul>
+		<li v-for="user in users" :key="user.id">{{ user.name }}</li>
+	</ul>
 </template>
 ```
 
@@ -104,16 +107,16 @@ Don't put shared code in component script blocks. Create separate files:
 
 ```typescript
 // utils/constants.ts
-export const ITEMS_PER_PAGE = 20
-export const API_BASE_URL = '/api/v1'
+export const ITEMS_PER_PAGE = 20;
+export const API_BASE_URL = "/api/v1";
 
 // utils/helpers.ts
 export function formatDate(date: Date): string {
-  return date.toLocaleDateString()
+	return date.toLocaleDateString();
 }
 
 export function formatCurrency(amount: number): string {
-  return `$${amount.toFixed(2)}`
+	return `$${amount.toFixed(2)}`;
 }
 ```
 
@@ -139,7 +142,7 @@ Vue's SFC compiler and build tools expect:
 
 ```javascript
 // How Vue tooling processes SFCs internally
-import MyComponent from './MyComponent.vue'
+import MyComponent from "./MyComponent.vue";
 // ^ Always expects the default export to be the component
 ```
 
@@ -162,11 +165,11 @@ Instead, use composables:
 ```typescript
 // composables/useSharedLogic.ts
 export function useSharedLogic() {
-  // Shared reactive logic
-  const state = ref(0)
-  const increment = () => state.value++
+	// Shared reactive logic
+	const state = ref(0);
+	const increment = () => state.value++;
 
-  return { state, increment }
+	return { state, increment };
 }
 ```
 
@@ -180,5 +183,6 @@ const { state, increment } = useSharedLogic()
 ```
 
 ## Reference
+
 - [Vue.js SFC Specification](https://vuejs.org/api/sfc-spec.html)
 - [Vue.js Composition API - Composables](https://vuejs.org/guide/reusability/composables.html)

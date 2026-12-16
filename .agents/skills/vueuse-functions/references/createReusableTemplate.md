@@ -1,4 +1,5 @@
 ---
+
 category: Component
 outline: deep
 ---
@@ -13,12 +14,12 @@ It's common to have the need to reuse some part of the template. For example:
 
 ```vue
 <template>
-  <dialog v-if="showInDialog">
-    <!-- something complex -->
-  </dialog>
-  <div v-else>
-    <!-- something complex -->
-  </div>
+	<dialog v-if="showInDialog">
+		<!-- something complex -->
+	</dialog>
+	<div v-else>
+		<!-- something complex -->
+	</div>
 </template>
 ```
 
@@ -38,16 +39,16 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
 </script>
 
 <template>
-  <DefineTemplate>
-    <!-- something complex -->
-  </DefineTemplate>
+	<DefineTemplate>
+		<!-- something complex -->
+	</DefineTemplate>
 
-  <dialog v-if="showInDialog">
-    <ReuseTemplate />
-  </dialog>
-  <div v-else>
-    <ReuseTemplate />
-  </div>
+	<dialog v-if="showInDialog">
+		<ReuseTemplate />
+	</dialog>
+	<div v-else>
+		<ReuseTemplate />
+	</div>
 </template>
 ```
 
@@ -80,11 +81,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <DefineTemplate v-slot="{ data, msg, anything }">
-    <div>{{ data }} passed from usage</div>
-  </DefineTemplate>
+	<DefineTemplate v-slot="{ data, msg, anything }">
+		<div>{{ data }} passed from usage</div>
+	</DefineTemplate>
 
-  <ReuseTemplate :data="data" msg="The first usage" />
+	<ReuseTemplate :data="data" msg="The first usage" />
 </template>
 ```
 
@@ -103,13 +104,13 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
 </script>
 
 <template>
-  <DefineTemplate v-slot="{ data, msg, anything }">
-    <div>{{ data }} passed from usage</div>
-  </DefineTemplate>
+	<DefineTemplate v-slot="{ data, msg, anything }">
+		<div>{{ data }} passed from usage</div>
+	</DefineTemplate>
 
-  <ReuseTemplate :data="data" msg="The first usage" />
-  <ReuseTemplate :data="anotherData" msg="The second usage" />
-  <ReuseTemplate v-bind="{ data: something, msg: 'The third' }" />
+	<ReuseTemplate :data="data" msg="The first usage" />
+	<ReuseTemplate :data="anotherData" msg="The second usage" />
+	<ReuseTemplate v-bind="{ data: something, msg: 'The third' }" />
 </template>
 ```
 
@@ -129,15 +130,15 @@ const [DefineBar, ReuseBar] = createReusableTemplate<{ items: string[] }>()
 </script>
 
 <template>
-  <DefineFoo v-slot="{ msg }">
-    <!-- `msg` is typed as `string` -->
-    <div>Hello {{ msg.toUpperCase() }}</div>
-  </DefineFoo>
+	<DefineFoo v-slot="{ msg }">
+		<!-- `msg` is typed as `string` -->
+		<div>Hello {{ msg.toUpperCase() }}</div>
+	</DefineFoo>
 
-  <ReuseFoo msg="World" />
+	<ReuseFoo msg="World" />
 
-  <!-- @ts-expect-error Type Error! -->
-  <ReuseFoo :msg="1" />
+	<!-- @ts-expect-error Type Error! -->
+	<ReuseFoo :msg="1" />
 </template>
 ```
 
@@ -153,11 +154,11 @@ const { define: DefineFoo, reuse: ReuseFoo } = createReusableTemplate<{
 </script>
 
 <template>
-  <DefineFoo v-slot="{ msg }">
-    <div>Hello {{ msg.toUpperCase() }}</div>
-  </DefineFoo>
+	<DefineFoo v-slot="{ msg }">
+		<div>Hello {{ msg.toUpperCase() }}</div>
+	</DefineFoo>
 
-  <ReuseFoo msg="World" />
+	<ReuseFoo msg="World" />
 </template>
 ```
 
@@ -169,11 +170,11 @@ const TemplateFoo = createReusableTemplate<{ msg: string }>()
 </script>
 
 <template>
-  <TemplateFoo.define v-slot="{ msg }">
-    <div>Hello {{ msg.toUpperCase() }}</div>
-  </TemplateFoo.define>
+	<TemplateFoo.define v-slot="{ msg }">
+		<div>Hello {{ msg.toUpperCase() }}</div>
+	</TemplateFoo.define>
 
-  <TemplateFoo.reuse msg="World" />
+	<TemplateFoo.reuse msg="World" />
 </template>
 ```
 
@@ -186,24 +187,24 @@ Passing boolean props without `v-bind` is not supported. See the [Caveats](#bool
 By default, all props and attributes passed to `<ReuseTemplate>` will be passed to the template. If you don't want certain props to be passed to the DOM, you need to define the runtime props:
 
 ```ts
-import { createReusableTemplate } from '@vueuse/core'
+import { createReusableTemplate } from "@vueuse/core";
 
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
-  props: {
-    msg: String,
-    enable: Boolean,
-  }
-})
+	props: {
+		msg: String,
+		enable: Boolean,
+	},
+});
 ```
 
 If you don't want to pass any props to the template, you can pass the `inheritAttrs` option:
 
 ```ts
-import { createReusableTemplate } from '@vueuse/core'
+import { createReusableTemplate } from "@vueuse/core";
 
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
-  inheritAttrs: false,
-})
+	inheritAttrs: false,
+});
 ```
 
 ### Passing Slots
@@ -218,19 +219,19 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
 </script>
 
 <template>
-  <DefineTemplate v-slot="{ $slots, otherProp }">
-    <div some-layout>
-      <!-- To render the slot -->
-      <component :is="$slots.default" />
-    </div>
-  </DefineTemplate>
+	<DefineTemplate v-slot="{ $slots, otherProp }">
+		<div some-layout>
+			<!-- To render the slot -->
+			<component :is="$slots.default" />
+		</div>
+	</DefineTemplate>
 
-  <ReuseTemplate>
-    <div>Some content</div>
-  </ReuseTemplate>
-  <ReuseTemplate>
-    <div>Another content</div>
-  </ReuseTemplate>
+	<ReuseTemplate>
+		<div>Some content</div>
+	</ReuseTemplate>
+	<ReuseTemplate>
+		<div>Another content</div>
+	</ReuseTemplate>
 </template>
 ```
 
@@ -250,21 +251,21 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 </script>
 
 <template>
-  <DefineTemplate v-slot="{ value }">
-    {{ typeof value }}: {{ value }}
-  </DefineTemplate>
+	<DefineTemplate v-slot="{ value }">
+		{{ typeof value }}: {{ value }}
+	</DefineTemplate>
 
-  <ReuseTemplate :value="true" />
-  <!-- boolean: true -->
+	<ReuseTemplate :value="true" />
+	<!-- boolean: true -->
 
-  <ReuseTemplate :value="false" />
-  <!-- boolean: false -->
+	<ReuseTemplate :value="false" />
+	<!-- boolean: false -->
 
-  <ReuseTemplate value />
-  <!-- string: -->
+	<ReuseTemplate value />
+	<!-- string: -->
 
-  <ReuseTemplate />
-  <!-- undefined: -->
+	<ReuseTemplate />
+	<!-- undefined: -->
 </template>
 ```
 
@@ -285,63 +286,63 @@ Alternative Approaches:
 
 ```ts
 type ObjectLiteralWithPotentialObjectLiterals = Record<
-  string,
-  Record<string, any> | undefined
->
+	string,
+	Record<string, any> | undefined
+>;
 type GenerateSlotsFromSlotMap<
-  T extends ObjectLiteralWithPotentialObjectLiterals,
+	T extends ObjectLiteralWithPotentialObjectLiterals,
 > = {
-  [K in keyof T]: Slot<T[K]>
-}
+	[K in keyof T]: Slot<T[K]>;
+};
 export type DefineTemplateComponent<
-  Bindings extends Record<string, any>,
-  MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
+	Bindings extends Record<string, any>,
+	MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
 > = DefineComponent & {
-  new (): {
-    $slots: {
-      default: (
-        _: Bindings & {
-          $slots: GenerateSlotsFromSlotMap<MapSlotNameToSlotProps>
-        },
-      ) => any
-    }
-  }
-}
+	new (): {
+		$slots: {
+			default: (
+				_: Bindings & {
+					$slots: GenerateSlotsFromSlotMap<MapSlotNameToSlotProps>;
+				},
+			) => any;
+		};
+	};
+};
 export type ReuseTemplateComponent<
-  Bindings extends Record<string, any>,
-  MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
+	Bindings extends Record<string, any>,
+	MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
 > = DefineComponent<Bindings> & {
-  new (): {
-    $slots: GenerateSlotsFromSlotMap<MapSlotNameToSlotProps>
-  }
-}
+	new (): {
+		$slots: GenerateSlotsFromSlotMap<MapSlotNameToSlotProps>;
+	};
+};
 export type ReusableTemplatePair<
-  Bindings extends Record<string, any>,
-  MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
+	Bindings extends Record<string, any>,
+	MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals,
 > = [
-  DefineTemplateComponent<Bindings, MapSlotNameToSlotProps>,
-  ReuseTemplateComponent<Bindings, MapSlotNameToSlotProps>,
+	DefineTemplateComponent<Bindings, MapSlotNameToSlotProps>,
+	ReuseTemplateComponent<Bindings, MapSlotNameToSlotProps>,
 ] & {
-  define: DefineTemplateComponent<Bindings, MapSlotNameToSlotProps>
-  reuse: ReuseTemplateComponent<Bindings, MapSlotNameToSlotProps>
-}
+	define: DefineTemplateComponent<Bindings, MapSlotNameToSlotProps>;
+	reuse: ReuseTemplateComponent<Bindings, MapSlotNameToSlotProps>;
+};
 export interface CreateReusableTemplateOptions<
-  Props extends Record<string, any>,
+	Props extends Record<string, any>,
 > {
-  /**
-   * Inherit attrs from reuse component.
-   *
-   * @default true
-   */
-  inheritAttrs?: boolean
-  /**
-   * Name for the reuse component (useful for devtools).
-   */
-  name?: string
-  /**
-   * Props definition for reuse component.
-   */
-  props?: ComponentObjectPropsOptions<Props>
+	/**
+	 * Inherit attrs from reuse component.
+	 *
+	 * @default true
+	 */
+	inheritAttrs?: boolean;
+	/**
+	 * Name for the reuse component (useful for devtools).
+	 */
+	name?: string;
+	/**
+	 * Props definition for reuse component.
+	 */
+	props?: ComponentObjectPropsOptions<Props>;
 }
 /**
  * This function creates `define` and `reuse` components in pair,
@@ -352,10 +353,10 @@ export interface CreateReusableTemplateOptions<
  * @__NO_SIDE_EFFECTS__
  */
 export declare function createReusableTemplate<
-  Bindings extends Record<string, any>,
-  MapSlotNameToSlotProps extends ObjectLiteralWithPotentialObjectLiterals =
-    Record<"default", undefined>,
+	Bindings extends Record<string, any>,
+	MapSlotNameToSlotProps extends
+		ObjectLiteralWithPotentialObjectLiterals = Record<"default", undefined>,
 >(
-  options?: CreateReusableTemplateOptions<Bindings>,
-): ReusableTemplatePair<Bindings, MapSlotNameToSlotProps>
+	options?: CreateReusableTemplateOptions<Bindings>,
+): ReusableTemplatePair<Bindings, MapSlotNameToSlotProps>;
 ```

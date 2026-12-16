@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useParentElement
 
@@ -39,9 +39,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
-    <p ref="tooltip" />
-  </div>
+	<div>
+		<p ref="tooltip" />
+	</div>
 </template>
 ```
 
@@ -49,6 +49,6 @@ onMounted(() => {
 
 ```ts
 export declare function useParentElement(
-  element?: MaybeRefOrGetter<HTMLElement | SVGElement | null | undefined>,
-): Readonly<ShallowRef<HTMLElement | SVGElement | null | undefined>>
+	element?: MaybeRefOrGetter<HTMLElement | SVGElement | null | undefined>,
+): Readonly<ShallowRef<HTMLElement | SVGElement | null | undefined>>;
 ```

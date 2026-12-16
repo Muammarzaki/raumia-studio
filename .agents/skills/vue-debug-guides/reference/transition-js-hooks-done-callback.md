@@ -1,4 +1,5 @@
 ---
+
 title: JavaScript Transition Hooks Require done() Callback with css="false"
 impact: HIGH
 impactDescription: Without calling done(), JavaScript-only transitions complete immediately, skipping the animation entirely
@@ -20,6 +21,7 @@ This is especially important when using animation libraries like GSAP, Anime.js,
 - [ ] Use `:css="false"` to prevent CSS rules from interfering with JS animations
 
 **Problematic Code:**
+
 ```vue
 <script setup>
 import gsap from 'gsap'
@@ -45,14 +47,15 @@ function onLeave(el) {
 </script>
 
 <template>
-  <!-- BAD: No done() callback - animation is skipped! -->
-  <Transition :css="false" @enter="onEnter" @leave="onLeave">
-    <div v-if="show" class="box">Content</div>
-  </Transition>
+	<!-- BAD: No done() callback - animation is skipped! -->
+	<Transition :css="false" @enter="onEnter" @leave="onLeave">
+		<div v-if="show" class="box">Content</div>
+	</Transition>
 </template>
 ```
 
 **Correct Code:**
+
 ```vue
 <script setup>
 import gsap from 'gsap'
@@ -77,10 +80,10 @@ function onLeave(el, done) {
 </script>
 
 <template>
-  <!-- GOOD: done() callback signals animation completion -->
-  <Transition :css="false" @enter="onEnter" @leave="onLeave">
-    <div v-if="show" class="box">Content</div>
-  </Transition>
+	<!-- GOOD: done() callback signals animation completion -->
+	<Transition :css="false" @enter="onEnter" @leave="onLeave">
+		<div v-if="show" class="box">Content</div>
+	</Transition>
 </template>
 ```
 
@@ -92,16 +95,16 @@ function onLeave(el, done) {
 
 ```vue
 <template>
-  <!-- Without :css="false", Vue adds v-enter-active etc. classes -->
-  <!-- These can interfere with your JS animation timing -->
-  <Transition @enter="onEnter" @leave="onLeave">
-    <div v-if="show">May have CSS conflicts</div>
-  </Transition>
+	<!-- Without :css="false", Vue adds v-enter-active etc. classes -->
+	<!-- These can interfere with your JS animation timing -->
+	<Transition @enter="onEnter" @leave="onLeave">
+		<div v-if="show">May have CSS conflicts</div>
+	</Transition>
 
-  <!-- With :css="false", no classes added - full JS control -->
-  <Transition :css="false" @enter="onEnter" @leave="onLeave">
-    <div v-if="show">Pure JS animation</div>
-  </Transition>
+	<!-- With :css="false", no classes added - full JS control -->
+	<Transition :css="false" @enter="onEnter" @leave="onLeave">
+		<div v-if="show">Pure JS animation</div>
+	</Transition>
 </template>
 ```
 
@@ -173,19 +176,19 @@ function onLeaveCancelled() {
 </script>
 
 <template>
-  <Transition
-    :css="false"
-    @before-enter="onBeforeEnter"
-    @enter="onEnter"
-    @after-enter="onAfterEnter"
-    @enter-cancelled="onEnterCancelled"
-    @before-leave="onBeforeLeave"
-    @leave="onLeave"
-    @after-leave="onAfterLeave"
-    @leave-cancelled="onLeaveCancelled"
-  >
-    <div v-if="show" class="animated-box">Content</div>
-  </Transition>
+	<Transition
+		:css="false"
+		@before-enter="onBeforeEnter"
+		@enter="onEnter"
+		@after-enter="onAfterEnter"
+		@enter-cancelled="onEnterCancelled"
+		@before-leave="onBeforeLeave"
+		@leave="onLeave"
+		@after-leave="onAfterLeave"
+		@leave-cancelled="onLeaveCancelled"
+	>
+		<div v-if="show" class="animated-box">Content</div>
+	</Transition>
 </template>
 ```
 
@@ -224,28 +227,30 @@ function onLeave(el, done) {
 ```javascript
 // WRONG: Calling done() immediately instead of after animation
 function onEnter(el, done) {
-  gsap.from(el, { opacity: 0, duration: 0.5 })
-  done() // Called immediately - animation skipped!
+	gsap.from(el, { opacity: 0, duration: 0.5 });
+	done(); // Called immediately - animation skipped!
 }
 
 // WRONG: Forgetting done() parameter
-function onEnter(el) {  // No 'done' parameter
-  gsap.from(el, {
-    opacity: 0,
-    onComplete: done  // Error: done is not defined!
-  })
+function onEnter(el) {
+	// No 'done' parameter
+	gsap.from(el, {
+		opacity: 0,
+		onComplete: done, // Error: done is not defined!
+	});
 }
 
 // CORRECT: Pass done to animation callback
 function onEnter(el, done) {
-  gsap.from(el, {
-    opacity: 0,
-    duration: 0.5,
-    onComplete: done  // Called after 0.5s
-  })
+	gsap.from(el, {
+		opacity: 0,
+		duration: 0.5,
+		onComplete: done, // Called after 0.5s
+	});
 }
 ```
 
 ## Reference
+
 - [Vue.js Transition - JavaScript Hooks](https://vuejs.org/guide/built-ins/transition.html#javascript-hooks)
 - [GSAP with Vue](https://gsap.com/resources/vue/)

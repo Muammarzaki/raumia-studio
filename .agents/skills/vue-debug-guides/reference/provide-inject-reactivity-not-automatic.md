@@ -1,4 +1,5 @@
 ---
+
 title: Provide/Inject Values Are Not Reactive by Default
 impact: HIGH
 impactDescription: Provided primitive values lose reactivity, causing injecting components to not update when the source value changes
@@ -20,6 +21,7 @@ tags: [vue3, provide-inject, reactivity, composition-api, options-api]
 ## The Gotcha: Primitives Lose Reactivity
 
 **Wrong - Primitive loses reactivity:**
+
 ```vue
 <!-- Provider.vue -->
 <script setup>
@@ -45,12 +47,13 @@ const count = inject('count') // Gets 0, forever static
 </script>
 
 <template>
-  <!-- This will always show 0 -->
-  <div>Count: {{ count }}</div>
+	<!-- This will always show 0 -->
+	<div>Count: {{ count }}</div>
 </template>
 ```
 
 **Correct - Provide the ref itself:**
+
 ```vue
 <!-- Provider.vue -->
 <script setup>
@@ -77,8 +80,8 @@ const count = inject('count')
 </script>
 
 <template>
-  <!-- Access .value in script, auto-unwrapped in template -->
-  <div>Count: {{ count }}</div>
+	<!-- Access .value in script, auto-unwrapped in template -->
+	<div>Count: {{ count }}</div>
 </template>
 ```
 
@@ -87,39 +90,41 @@ const count = inject('count')
 In Options API, the `provide` option with plain properties is NOT reactive:
 
 **Wrong - Options API without computed:**
+
 ```js
 export default {
-  data() {
-    return {
-      message: 'Hello'
-    }
-  },
-  // WRONG: This is NOT reactive
-  provide() {
-    return {
-      message: this.message // Provides 'Hello' as a static string
-    }
-  }
-}
+	data() {
+		return {
+			message: "Hello",
+		};
+	},
+	// WRONG: This is NOT reactive
+	provide() {
+		return {
+			message: this.message, // Provides 'Hello' as a static string
+		};
+	},
+};
 ```
 
 **Correct - Use computed() in Options API:**
+
 ```js
-import { computed } from 'vue'
+import { computed } from "vue";
 
 export default {
-  data() {
-    return {
-      message: 'Hello'
-    }
-  },
-  provide() {
-    return {
-      // CORRECT: Wrap in computed for reactivity
-      message: computed(() => this.message)
-    }
-  }
-}
+	data() {
+		return {
+			message: "Hello",
+		};
+	},
+	provide() {
+		return {
+			// CORRECT: Wrap in computed for reactivity
+			message: computed(() => this.message),
+		};
+	},
+};
 ```
 
 ## Understanding Ref Behavior in Inject
@@ -152,8 +157,8 @@ function updateName(newName) {
 </script>
 
 <template>
-  <!-- In template, auto-unwrapped at top level -->
-  <div>{{ user.name }}</div>
+	<!-- In template, auto-unwrapped at top level -->
+	<div>{{ user.name }}</div>
 </template>
 ```
 
@@ -188,6 +193,7 @@ const state = inject('state')
 ## Common Mistake: Destructuring Breaks Reactivity
 
 **Wrong - Destructuring provided reactive state:**
+
 ```vue
 <script setup>
 import { inject } from 'vue'
@@ -199,6 +205,7 @@ const { count, message } = inject('state')
 ```
 
 **Correct - Keep the reference intact:**
+
 ```vue
 <script setup>
 import { inject, toRefs } from 'vue'
@@ -221,6 +228,7 @@ If your injected value isn't updating:
 4. Use Vue DevTools to inspect the provided values
 
 ## Reference
+
 - [Vue.js Provide/Inject - Working with Reactivity](https://vuejs.org/guide/components/provide-inject.html#working-with-reactivity)
 - [How to make provide/inject reactive - LogRocket Blog](https://blog.logrocket.com/how-to-make-provide-inject-reactive/)
 - [GitHub Issue: Inject/Provide is not reactive](https://github.com/vuejs/vue/issues/7017)

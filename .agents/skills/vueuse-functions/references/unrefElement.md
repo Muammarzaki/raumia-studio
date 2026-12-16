@@ -1,6 +1,6 @@
 ---
-category: Component
----
+
+## category: Component
 
 # unrefElement
 
@@ -23,34 +23,35 @@ onMounted(() => {
 </script>
 
 <template>
-  <div ref="div" />
-  <HelloWorld ref="hello" />
+	<div ref="div" />
+	<HelloWorld ref="hello" />
 </template>
 ```
 
 ## Type Declarations
 
 ```ts
-export type VueInstance = ComponentPublicInstance
-export type MaybeElementRef<T extends MaybeElement = MaybeElement> = MaybeRef<T>
+export type VueInstance = ComponentPublicInstance;
+export type MaybeElementRef<T extends MaybeElement = MaybeElement> =
+	MaybeRef<T>;
 export type MaybeComputedElementRef<T extends MaybeElement = MaybeElement> =
-  MaybeRefOrGetter<T>
+	MaybeRefOrGetter<T>;
 export type MaybeElement =
-  HTMLElement | SVGElement | VueInstance | undefined | null
+	HTMLElement | SVGElement | VueInstance | undefined | null;
 export type MaybeComputedElementRefOrArray<
-  T extends MaybeElement = MaybeElement,
+	T extends MaybeElement = MaybeElement,
 > =
-  | MaybeComputedElementRef<T>
-  | MaybeComputedElementRef<T>[]
-  | MaybeRefOrGetter<T[] | null>
+	| MaybeComputedElementRef<T>
+	| MaybeComputedElementRef<T>[]
+	| MaybeRefOrGetter<T[] | null>;
 export type UnRefElementReturn<T extends MaybeElement = MaybeElement> =
-  T extends VueInstance ? Exclude<MaybeElement, VueInstance> : T | undefined
+	T extends VueInstance ? Exclude<MaybeElement, VueInstance> : T | undefined;
 /**
  * Get the dom element of a ref of element or Vue component instance
  *
  * @param elRef
  */
 export declare function unrefElement<T extends MaybeElement>(
-  elRef: MaybeComputedElementRef<T>,
-): UnRefElementReturn<T>
+	elRef: MaybeComputedElementRef<T>,
+): UnRefElementReturn<T>;
 ```

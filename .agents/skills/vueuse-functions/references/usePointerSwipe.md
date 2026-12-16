@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # usePointerSwipe
 
@@ -18,9 +18,7 @@ const { isSwiping, direction } = usePointerSwipe(el)
 </script>
 
 <template>
-  <div ref="el">
-    Swipe here
-  </div>
+	<div ref="el">Swipe here</div>
 </template>
 ```
 
@@ -28,43 +26,43 @@ const { isSwiping, direction } = usePointerSwipe(el)
 
 ```ts
 export interface UsePointerSwipeOptions {
-  /**
-   * @default 50
-   */
-  threshold?: number
-  /**
-   * Callback on swipe start.
-   */
-  onSwipeStart?: (e: PointerEvent) => void
-  /**
-   * Callback on swipe move.
-   */
-  onSwipe?: (e: PointerEvent) => void
-  /**
-   * Callback on swipe end.
-   */
-  onSwipeEnd?: (e: PointerEvent, direction: UseSwipeDirection) => void
-  /**
-   * Pointer types to listen to.
-   *
-   * @default ['mouse', 'touch', 'pen']
-   */
-  pointerTypes?: PointerType[]
-  /**
-   * Disable text selection on swipe.
-   *
-   * @default false
-   */
-  disableTextSelect?: boolean
+	/**
+	 * @default 50
+	 */
+	threshold?: number;
+	/**
+	 * Callback on swipe start.
+	 */
+	onSwipeStart?: (e: PointerEvent) => void;
+	/**
+	 * Callback on swipe move.
+	 */
+	onSwipe?: (e: PointerEvent) => void;
+	/**
+	 * Callback on swipe end.
+	 */
+	onSwipeEnd?: (e: PointerEvent, direction: UseSwipeDirection) => void;
+	/**
+	 * Pointer types to listen to.
+	 *
+	 * @default ['mouse', 'touch', 'pen']
+	 */
+	pointerTypes?: PointerType[];
+	/**
+	 * Disable text selection on swipe.
+	 *
+	 * @default false
+	 */
+	disableTextSelect?: boolean;
 }
 export interface UsePointerSwipeReturn {
-  readonly isSwiping: ShallowRef<boolean>
-  direction: Readonly<ShallowRef<UseSwipeDirection>>
-  readonly posStart: DeepReadonly<Position>
-  readonly posEnd: DeepReadonly<Position>
-  distanceX: Readonly<ComputedRef<number>>
-  distanceY: Readonly<ComputedRef<number>>
-  stop: () => void
+	readonly isSwiping: ShallowRef<boolean>;
+	direction: Readonly<ShallowRef<UseSwipeDirection>>;
+	readonly posStart: DeepReadonly<Position>;
+	readonly posEnd: DeepReadonly<Position>;
+	distanceX: Readonly<ComputedRef<number>>;
+	distanceY: Readonly<ComputedRef<number>>;
+	stop: () => void;
 }
 /**
  * Reactive swipe detection based on PointerEvents.
@@ -74,7 +72,7 @@ export interface UsePointerSwipeReturn {
  * @param options
  */
 export declare function usePointerSwipe(
-  target: MaybeRefOrGetter<HTMLElement | null | undefined>,
-  options?: UsePointerSwipeOptions,
-): UsePointerSwipeReturn
+	target: MaybeRefOrGetter<HTMLElement | null | undefined>,
+	options?: UsePointerSwipeOptions,
+): UsePointerSwipeReturn;
 ```

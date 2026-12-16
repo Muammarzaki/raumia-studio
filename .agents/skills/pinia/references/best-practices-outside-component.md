@@ -1,4 +1,5 @@
 ---
+
 name: using-stores-outside-components
 description: Correctly using stores in navigation guards, plugins, and other non-component contexts
 ---
@@ -12,20 +13,20 @@ Stores need the `pinia` instance, which is automatically injected in components.
 Call stores **after** pinia is installed:
 
 ```ts
-import { useUserStore } from '@/stores/user'
-import { createPinia } from 'pinia'
-import { createApp } from 'vue'
-import App from './App.vue'
+import { useUserStore } from "@/stores/user";
+import { createPinia } from "pinia";
+import { createApp } from "vue";
+import App from "./App.vue";
 
 // ❌ Fails - pinia not created yet
-const userStore = useUserStore()
+const userStore = useUserStore();
 
-const pinia = createPinia()
-const app = createApp(App)
-app.use(pinia)
+const pinia = createPinia();
+const app = createApp(App);
+app.use(pinia);
 
 // ✅ Works - pinia is active
-const userStore = useUserStore()
+const userStore = useUserStore();
 ```
 
 ## Navigation Guards
@@ -33,28 +34,32 @@ const userStore = useUserStore()
 **Wrong:** Call at module level
 
 ```ts
-import { createRouter } from 'vue-router'
-const router = createRouter({ /* ... */ })
+import { createRouter } from "vue-router";
+const router = createRouter({
+	/* ... */
+});
 
 // ❌ May fail depending on import order
-const store = useUserStore()
+const store = useUserStore();
 
 router.beforeEach((to) => {
-  if (store.isLoggedIn) { /* ... */ }
-})
+	if (store.isLoggedIn) {
+		/* ... */
+	}
+});
 ```
 
 **Correct:** Call inside the guard
 
 ```ts
 router.beforeEach((to) => {
-  // ✅ Called after pinia is installed
-  const store = useUserStore()
+	// ✅ Called after pinia is installed
+	const store = useUserStore();
 
-  if (to.meta.requiresAuth && !store.isLoggedIn) {
-    return '/login'
-  }
-})
+	if (to.meta.requiresAuth && !store.isLoggedIn) {
+		return "/login";
+	}
+});
 ```
 
 ## SSR Applications
@@ -62,19 +67,19 @@ router.beforeEach((to) => {
 Always pass the `pinia` instance to `useStore()`:
 
 ```ts
-const pinia = createPinia()
-const app = createApp(App)
-app.use(router)
-app.use(pinia)
+const pinia = createPinia();
+const app = createApp(App);
+app.use(router);
+app.use(pinia);
 
 router.beforeEach((to) => {
-  // ✅ Pass pinia instance
-  const main = useMainStore(pinia)
+	// ✅ Pass pinia instance
+	const main = useMainStore(pinia);
 
-  if (to.meta.requiresAuth && !main.isLoggedIn) {
-    return '/login'
-  }
-})
+	if (to.meta.requiresAuth && !main.isLoggedIn) {
+		return "/login";
+	}
+});
 ```
 
 ## serverPrefetch()
@@ -83,11 +88,11 @@ Access pinia via `this.$pinia`:
 
 ```ts
 export default {
-  serverPrefetch() {
-    const store = useStore(this.$pinia)
-    return store.fetchData()
-  },
-}
+	serverPrefetch() {
+		const store = useStore(this.$pinia);
+		return store.fetchData();
+	},
+};
 ```
 
 ## onServerPrefetch()

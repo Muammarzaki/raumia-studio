@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # onStartTyping
 
@@ -22,37 +22,39 @@ onStartTyping(() => {
 </script>
 
 <template>
-  <input ref="input" type="text" placeholder="Start typing to focus">
+	<input ref="input" type="text" placeholder="Start typing to focus">
 </template>
 ```
 
 ## Custom Valid Key
 
 ```ts
-import { onStartTyping } from '@vueuse/core'
+import { onStartTyping } from "@vueuse/core";
 
 onStartTyping(handleKey, {
-  // only allow numbers
-  isTypedCharValid: e => /^\d$/.test(e.key)
-})
+	// only allow numbers
+	isTypedCharValid: (e) => /^\d$/.test(e.key),
+});
 ```
 
 ## Custom Editable Element
 
 ```ts
-import { isFocusedElementEditable as defaultEditable, onStartTyping } from '@vueuse/core'
+import {
+	isFocusedElementEditable as defaultEditable,
+	onStartTyping,
+} from "@vueuse/core";
 
 onStartTyping(handleKey, {
-  isFocusedElementEditable: () => {
-    const { activeElement } = document
+	isFocusedElementEditable: () => {
+		const { activeElement } = document;
 
-    // Exclude elements with id 'targetInput'
-    if (activeElement?.id === 'targetInput')
-      return true
+		// Exclude elements with id 'targetInput'
+		if (activeElement?.id === "targetInput") return true;
 
-    return defaultEditable()
-  }
-})
+		return defaultEditable();
+	},
+});
 ```
 
 ## How It Works
@@ -70,16 +72,16 @@ Both `isFocusedElementEditable` and `isTypedCharValid` are also exported as util
 ## Type Declarations
 
 ```ts
-export declare function isFocusedElementEditable(): boolean
+export declare function isFocusedElementEditable(): boolean;
 export declare function isTypedCharValid({
-  keyCode,
-  metaKey,
-  ctrlKey,
-  altKey,
-}: KeyboardEvent): boolean
+	keyCode,
+	metaKey,
+	ctrlKey,
+	altKey,
+}: KeyboardEvent): boolean;
 export interface OnStartTypingOptions extends ConfigurableDocument {
-  isTypedCharValid?: (event: KeyboardEvent) => boolean
-  isFocusedElementEditable?: () => boolean
+	isTypedCharValid?: (event: KeyboardEvent) => boolean;
+	isFocusedElementEditable?: () => boolean;
 }
 /**
  * Fires when users start typing on non-editable elements.
@@ -89,7 +91,7 @@ export interface OnStartTypingOptions extends ConfigurableDocument {
  * @param options
  */
 export declare function onStartTyping(
-  callback: (event: KeyboardEvent) => void,
-  options?: OnStartTypingOptions,
-): void
+	callback: (event: KeyboardEvent) => void,
+	options?: OnStartTypingOptions,
+): void;
 ```

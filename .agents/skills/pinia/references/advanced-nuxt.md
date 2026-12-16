@@ -1,4 +1,5 @@
 ---
+
 name: nuxt-integration
 description: Using Pinia with Nuxt - auto-imports, SSR, and best practices
 ---
@@ -16,6 +17,7 @@ npx nuxi@latest module add pinia
 This installs both `@pinia/nuxt` and `pinia`. If `pinia` isn't installed, add it manually along with `@vue/devtools-api`, which since Pinia v4 is a **required peer dependency** used by the devtools integration: `npm i pinia @vue/devtools-api`.
 
 > **npm users:** If you get `ERESOLVE unable to resolve dependency tree`, add to `package.json`:
+>
 > ```json
 > "overrides": { "vue": "latest" }
 > ```
@@ -25,13 +27,14 @@ This installs both `@pinia/nuxt` and `pinia`. If `pinia` isn't installed, add it
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt'],
-})
+	modules: ["@pinia/nuxt"],
+});
 ```
 
 ## Auto Imports
 
 These are automatically available:
+
 - `usePinia()` - get pinia instance
 - `defineStore()` - define stores
 - `storeToRefs()` - extract reactive refs
@@ -44,11 +47,11 @@ These are automatically available:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt'],
-  pinia: {
-    storesDirs: ['./stores/**', './custom-folder/stores/**'],
-  },
-})
+	modules: ["@pinia/nuxt"],
+	pinia: {
+		storesDirs: ["./stores/**", "./custom-folder/stores/**"],
+	},
+});
 ```
 
 ## Fetching Data in Pages
@@ -82,13 +85,13 @@ In navigation guards, middlewares, or other stores, pass the `pinia` instance:
 ```ts
 // middleware/auth.ts
 export default defineNuxtRouteMiddleware((to) => {
-  const nuxtApp = useNuxtApp()
-  const store = useStore(nuxtApp.$pinia)
+	const nuxtApp = useNuxtApp();
+	const store = useStore(nuxtApp.$pinia);
 
-  if (to.meta.requiresAuth && !store.isLoggedIn) {
-    return navigateTo('/login')
-  }
-})
+	if (to.meta.requiresAuth && !store.isLoggedIn) {
+		return navigateTo("/login");
+	}
+});
 ```
 
 Most of the time, you don't need this - just use stores in components or other injection-aware contexts.
@@ -99,18 +102,18 @@ Create a Nuxt plugin:
 
 ```ts
 // plugins/myPiniaPlugin.ts
-import { PiniaPluginContext } from 'pinia'
+import { PiniaPluginContext } from "pinia";
 
 function MyPiniaPlugin({ store }: PiniaPluginContext) {
-  store.$subscribe((mutation) => {
-    console.log(`[🍍 ${mutation.storeId}]: ${mutation.type}`)
-  })
-  return { creationTime: new Date() }
+	store.$subscribe((mutation) => {
+		console.log(`[🍍 ${mutation.storeId}]: ${mutation.type}`);
+	});
+	return { creationTime: new Date() };
 }
 
 export default defineNuxtPlugin(({ $pinia }) => {
-  $pinia.use(MyPiniaPlugin)
-})
+	$pinia.use(MyPiniaPlugin);
+});
 ```
 
 <!--

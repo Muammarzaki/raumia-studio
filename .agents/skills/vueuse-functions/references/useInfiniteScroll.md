@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useInfiniteScroll
 
@@ -39,14 +39,12 @@ function resetList() {
 </script>
 
 <template>
-  <div ref="el">
-    <div v-for="item in data">
-      {{ item }}
-    </div>
-  </div>
-  <button @click="resetList()">
-    Reset
-  </button>
+	<div ref="el">
+		<div v-for="item in data">
+			{{ item }}
+		</div>
+	</div>
+	<button @click="resetList()">Reset</button>
 </template>
 ```
 
@@ -86,18 +84,18 @@ function canLoadMore() {
 </script>
 
 <template>
-  <div v-infinite-scroll="onLoadMore">
-    <div v-for="item in data" :key="item">
-      {{ item }}
-    </div>
-  </div>
+	<div v-infinite-scroll="onLoadMore">
+		<div v-for="item in data" :key="item">
+			{{ item }}
+		</div>
+	</div>
 
-  <!-- with options -->
-  <div v-infinite-scroll="[onLoadMore, { distance: 10, canLoadMore }]">
-    <div v-for="item in data" :key="item">
-      {{ item }}
-    </div>
-  </div>
+	<!-- with options -->
+	<div v-infinite-scroll="[onLoadMore, { distance: 10, canLoadMore }]">
+		<div v-for="item in data" :key="item">
+			{{ item }}
+		</div>
+	</div>
 </template>
 ```
 
@@ -105,38 +103,38 @@ function canLoadMore() {
 
 ```ts
 type InfiniteScrollElement =
-  HTMLElement | SVGElement | Window | Document | null | undefined
+	HTMLElement | SVGElement | Window | Document | null | undefined;
 export interface UseInfiniteScrollOptions<
-  T extends InfiniteScrollElement = InfiniteScrollElement,
+	T extends InfiniteScrollElement = InfiniteScrollElement,
 > extends UseScrollOptions {
-  /**
-   * The minimum distance between the bottom of the element and the bottom of the viewport
-   *
-   * @default 0
-   */
-  distance?: number
-  /**
-   * The direction in which to listen the scroll.
-   *
-   * @default 'bottom'
-   */
-  direction?: "top" | "bottom" | "left" | "right"
-  /**
-   * The interval time between two load more (to avoid too many invokes).
-   *
-   * @default 100
-   */
-  interval?: number
-  /**
-   * A function that determines whether more content can be loaded for a specific element.
-   * Should return `true` if loading more content is allowed for the given element,
-   * and `false` otherwise.
-   */
-  canLoadMore?: (el: T) => boolean
+	/**
+	 * The minimum distance between the bottom of the element and the bottom of the viewport
+	 *
+	 * @default 0
+	 */
+	distance?: number;
+	/**
+	 * The direction in which to listen the scroll.
+	 *
+	 * @default 'bottom'
+	 */
+	direction?: "top" | "bottom" | "left" | "right";
+	/**
+	 * The interval time between two load more (to avoid too many invokes).
+	 *
+	 * @default 100
+	 */
+	interval?: number;
+	/**
+	 * A function that determines whether more content can be loaded for a specific element.
+	 * Should return `true` if loading more content is allowed for the given element,
+	 * and `false` otherwise.
+	 */
+	canLoadMore?: (el: T) => boolean;
 }
 export interface UseInfiniteScrollReturn {
-  isLoading: ComputedRef<boolean>
-  reset: () => void
+	isLoading: ComputedRef<boolean>;
+	reset: () => void;
 }
 /**
  * Reactive infinite scroll.
@@ -144,8 +142,8 @@ export interface UseInfiniteScrollReturn {
  * @see https://vueuse.org/useInfiniteScroll
  */
 export declare function useInfiniteScroll<T extends InfiniteScrollElement>(
-  element: MaybeRefOrGetter<T>,
-  onLoadMore: (state: UnwrapNestedRefs<UseScrollReturn>) => Awaitable<void>,
-  options?: UseInfiniteScrollOptions<T>,
-): UseInfiniteScrollReturn
+	element: MaybeRefOrGetter<T>,
+	onLoadMore: (state: UnwrapNestedRefs<UseScrollReturn>) => Awaitable<void>,
+	options?: UseInfiniteScrollOptions<T>,
+): UseInfiniteScrollReturn;
 ```

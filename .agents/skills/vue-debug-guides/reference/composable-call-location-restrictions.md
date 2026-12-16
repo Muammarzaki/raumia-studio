@@ -1,4 +1,5 @@
 ---
+
 title: Call Composables Only in Setup Context Synchronously
 impact: HIGH
 impactDescription: Composables called outside setup context or asynchronously fail to register lifecycle hooks and may cause memory leaks
@@ -21,6 +22,7 @@ This is critical because composables often register `onMounted` and `onUnmounted
 - [ ] Exception: Composables CAN be called in lifecycle hooks like `onMounted`
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { useFetch } from './composables/useFetch'
@@ -48,6 +50,7 @@ for (const url of urls) {
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -124,18 +127,23 @@ When you call a composable, Vue needs to know which component instance to associ
 ```javascript
 // Inside a composable
 export function useFetch(url) {
-  const data = ref(null)
+	const data = ref(null);
 
-  // These need the current component instance!
-  onMounted(() => { /* ... */ })
-  onUnmounted(() => { /* cleanup */ })
+	// These need the current component instance!
+	onMounted(() => {
+		/* ... */
+	});
+	onUnmounted(() => {
+		/* cleanup */
+	});
 
-  // If called outside setup context, Vue can't find the instance
-  // and these hooks are silently ignored
-  return { data }
+	// If called outside setup context, Vue can't find the instance
+	// and these hooks are silently ignored
+	return { data };
 }
 ```
 
 ## Reference
+
 - [Vue.js Composables - Usage Restrictions](https://vuejs.org/guide/reusability/composables.html#usage-restrictions)
 - [Vue.js Composition API - Setup Context](https://vuejs.org/api/composition-api-setup.html)

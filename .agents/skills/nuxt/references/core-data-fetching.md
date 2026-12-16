@@ -1,4 +1,5 @@
 ---
+
 name: data-fetching
 description: useFetch, useAsyncData, and $fetch for SSR-friendly data fetching
 ---
@@ -33,41 +34,41 @@ const { data, status, error, refresh, clear } = await useFetch('/api/posts')
 </script>
 
 <template>
-  <div v-if="status === 'pending'">Loading...</div>
-  <div v-else-if="error">Error: {{ error.message }}</div>
-  <div v-else>
-    <article v-for="post in data" :key="post.id">
-      {{ post.title }}
-    </article>
-  </div>
+	<div v-if="status === 'pending'">Loading...</div>
+	<div v-else-if="error">Error: {{ error.message }}</div>
+	<div v-else>
+		<article v-for="post in data" :key="post.id">
+			{{ post.title }}
+		</article>
+	</div>
 </template>
 ```
 
 ### With Options
 
 ```ts
-const { data } = await useFetch('/api/posts', {
-  // Query parameters
-  query: { page: 1, limit: 10 },
-  // Request body (for POST/PUT)
-  body: { title: 'New Post' },
-  // HTTP method
-  method: 'POST',
-  // Only pick specific fields
-  pick: ['id', 'title'],
-  // Transform response
-  transform: (posts) => posts.map(p => ({ ...p, slug: slugify(p.title) })),
-  // Custom key for caching
-  key: 'posts-list',
-  // Don't fetch on server
-  server: false,
-  // Don't block navigation
-  lazy: true,
-  // Don't fetch immediately
-  immediate: false,
-  // Default value
-  default: () => [],
-})
+const { data } = await useFetch("/api/posts", {
+	// Query parameters
+	query: { page: 1, limit: 10 },
+	// Request body (for POST/PUT)
+	body: { title: "New Post" },
+	// HTTP method
+	method: "POST",
+	// Only pick specific fields
+	pick: ["id", "title"],
+	// Transform response
+	transform: (posts) => posts.map((p) => ({ ...p, slug: slugify(p.title) })),
+	// Custom key for caching
+	key: "posts-list",
+	// Don't fetch on server
+	server: false,
+	// Don't block navigation
+	lazy: true,
+	// Don't fetch immediately
+	immediate: false,
+	// Default value
+	default: () => [],
+});
 ```
 
 ### Reactive Parameters
@@ -124,12 +125,12 @@ Factory macros that produce a fully typed custom composable with pre-defined opt
 ```ts
 // app/composables/useAPI.ts
 export const useAPI = createUseFetch({
-  baseURL: 'https://api.nuxt.com',
-  // shared interceptors, headers, etc.
-  onResponseError({ response }) {
-    if (response.status === 401) navigateTo('/login')
-  },
-})
+	baseURL: "https://api.nuxt.com",
+	// shared interceptors, headers, etc.
+	onResponseError({ response }) {
+		if (response.status === 401) navigateTo("/login");
+	},
+});
 ```
 
 ```vue
@@ -145,22 +146,22 @@ const { data: other } = await useAPI('/modules', { baseURL: 'https://other.com' 
 
 ```ts
 // Plain object → options act as DEFAULTS (caller can override)
-export const useAPI = createUseFetch({ baseURL: '/api', lazy: true })
+export const useAPI = createUseFetch({ baseURL: "/api", lazy: true });
 
 // Function → options OVERRIDE caller's (enforce auth/baseURL)
-export const useAPI = createUseFetch(callerOptions => ({
-  baseURL: 'https://api.nuxt.com', // always enforced
-}))
+export const useAPI = createUseFetch((callerOptions) => ({
+	baseURL: "https://api.nuxt.com", // always enforced
+}));
 ```
 
 Use the **function form** when you need `useNuxtApp()` (called in setup context, not module scope):
 
 ```ts
 // app/composables/useAPI.ts
-export const useAPI = createUseFetch(callerOptions => ({
-  $fetch: useNuxtApp().$api as typeof $fetch,
-  ...callerOptions,
-}))
+export const useAPI = createUseFetch((callerOptions) => ({
+	$fetch: useNuxtApp().$api as typeof $fetch,
+	...callerOptions,
+}));
 ```
 
 `createUseAsyncData` works identically for wrapping arbitrary async functions:
@@ -168,10 +169,10 @@ export const useAPI = createUseFetch(callerOptions => ({
 ```ts
 // app/composables/useCachedData.ts
 export const useCachedData = createUseAsyncData({
-  getCachedData(key, nuxtApp) {
-    return nuxtApp.payload.data[key] ?? nuxtApp.static.data[key]
-  },
-})
+	getCachedData(key, nuxtApp) {
+		return nuxtApp.payload.data[key] ?? nuxtApp.static.data[key];
+	},
+});
 ```
 
 ### Addons
@@ -180,15 +181,17 @@ Both factories accept `addons: [...]` built with `defineUseFetchAddon` / `define
 
 ```ts
 const polling = defineUseAsyncDataAddon({
-  setup: (options: UseAsyncDataAddonOptions<{ pollEvery?: number }>) => {
-    if (import.meta.server || !options.pollEvery) { return }
-    return (asyncData) => {
-      const id = setInterval(() => asyncData.refresh(), options.pollEvery)
-      onScopeDispose(() => clearInterval(id))
-    }
-  },
-})
-export const usePolledAsyncData = createUseAsyncData({ addons: [polling] })
+	setup: (options: UseAsyncDataAddonOptions<{ pollEvery?: number }>) => {
+		if (import.meta.server || !options.pollEvery) {
+			return;
+		}
+		return (asyncData) => {
+			const id = setInterval(() => asyncData.refresh(), options.pollEvery);
+			onScopeDispose(() => clearInterval(id));
+		};
+	},
+});
+export const usePolledAsyncData = createUseAsyncData({ addons: [polling] });
 // await usePolledAsyncData('key', () => $fetch('/api/x'), { pollEvery: 30_000 })
 ```
 
@@ -204,18 +207,18 @@ Related: `onNuxtReady(cb, { timeout, signal })` runs a client-only callback when
 
 ```ts
 // server/api/todos.get.ts
-export default defineEventHandler(() => [{ id: '1', title: 'Buy milk' }])
+export default defineEventHandler(() => [{ id: "1", title: "Buy milk" }]);
 ```
 
 ```ts
-const todos = await $fetch('/api/todos')
+const todos = await $fetch("/api/todos");
 //    ^? { id: string, title: string }[]
 ```
 
 If a handler validates its request, the `body`/`query`/`headers` are enforced on the call, and a method the route doesn't handle is rejected:
 
 ```ts
-await $fetch('/api/todos', { method: 'POST', body: { title: 42 } })
+await $fetch("/api/todos", { method: "POST", body: { title: 42 } });
 //                                                  ^ not assignable to string
 ```
 
@@ -229,14 +232,14 @@ Key points:
 
 ```ts
 // shared/server-routes.d.ts
-import type { Endpoint } from 'nuxt/app'
+import type { Endpoint } from "nuxt/app";
 
-declare module '@nuxt/schema' {
-  interface ServerRoutes {
-    '/api/hello': {
-      [Endpoint]: { GET: { response: { message: string } } }
-    }
-  }
+declare module "@nuxt/schema" {
+	interface ServerRoutes {
+		"/api/hello": {
+			[Endpoint]: { GET: { response: { message: string } } };
+		};
+	}
 }
 ```
 
@@ -261,15 +264,15 @@ async function submitForm() {
 
 All composables return:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `data` | `Ref<T>` | Fetched data (`undefined` until resolved) |
-| `error` | `Ref<Error>` | Error if request failed |
-| `status` | `Ref<'idle' \| 'pending' \| 'success' \| 'error'>` | Request status |
-| `pending` | `Ref<boolean>` | Whether a request is in progress |
-| `refresh` | `() => Promise` | Refetch data |
-| `execute` | `() => Promise` | Alias for refresh |
-| `clear` | `() => void` | Reset to default/idle and cancel pending requests |
+| Property  | Type                                               | Description                                       |
+| --------- | -------------------------------------------------- | ------------------------------------------------- |
+| `data`    | `Ref<T>`                                           | Fetched data (`undefined` until resolved)         |
+| `error`   | `Ref<Error>`                                       | Error if request failed                           |
+| `status`  | `Ref<'idle' \| 'pending' \| 'success' \| 'error'>` | Request status                                    |
+| `pending` | `Ref<boolean>`                                     | Whether a request is in progress                  |
+| `refresh` | `() => Promise`                                    | Refetch data                                      |
+| `execute` | `() => Promise`                                    | Alias for refresh                                 |
+| `clear`   | `() => void`                                       | Reset to default/idle and cancel pending requests |
 
 > Prefer `status` over `pending` for fine-grained state. `useFetch` no longer accepts a top-level `timeout` option (still available on `useAsyncData`); use a `cache` option (`'default'`, `'no-store'`, `false`, etc.) for Fetch cache control.
 
@@ -323,34 +326,34 @@ Refresh cached data globally:
 
 ```ts
 // Refresh specific key
-await refreshNuxtData('current-user')
+await refreshNuxtData("current-user");
 
 // Refresh all data
-await refreshNuxtData()
+await refreshNuxtData();
 
 // Clear cached data
-clearNuxtData('current-user')
+clearNuxtData("current-user");
 ```
 
 ## Interceptors
 
 ```ts
-const { data } = await useFetch('/api/auth', {
-  onRequest({ options }) {
-    options.headers.set('Authorization', `Bearer ${token}`)
-  },
-  onRequestError({ error }) {
-    console.error('Request failed:', error)
-  },
-  onResponse({ response }) {
-    // Process response
-  },
-  onResponseError({ response }) {
-    if (response.status === 401) {
-      navigateTo('/login')
-    }
-  },
-})
+const { data } = await useFetch("/api/auth", {
+	onRequest({ options }) {
+		options.headers.set("Authorization", `Bearer ${token}`);
+	},
+	onRequestError({ error }) {
+		console.error("Request failed:", error);
+	},
+	onResponse({ response }) {
+		// Process response
+	},
+	onResponseError({ response }) {
+		if (response.status === 401) {
+			navigateTo("/login");
+		}
+	},
+});
 ```
 
 ## Passing Headers (SSR)

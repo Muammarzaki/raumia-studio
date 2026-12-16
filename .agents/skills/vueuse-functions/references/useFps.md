@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useFps
 
@@ -9,20 +9,20 @@ Reactive FPS (frames per second).
 ## Usage
 
 ```ts
-import { useFps } from '@vueuse/core'
+import { useFps } from "@vueuse/core";
 
-const fps = useFps()
+const fps = useFps();
 ```
 
 ## Type Declarations
 
 ```ts
 export interface UseFpsOptions {
-  /**
-   * Calculate the FPS on every x frames.
-   * @default 10
-   */
-  every?: number
+	/**
+	 * Calculate the FPS on every x frames.
+	 * @default 10
+	 */
+	every?: number;
 }
-export declare function useFps(options?: UseFpsOptions): ShallowRef<number>
+export declare function useFps(options?: UseFpsOptions): ShallowRef<number>;
 ```

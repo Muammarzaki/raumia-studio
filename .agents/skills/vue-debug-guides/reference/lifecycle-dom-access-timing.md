@@ -1,4 +1,5 @@
 ---
+
 title: Access DOM Only After Mounted Hook
 impact: HIGH
 impactDescription: Accessing DOM elements before mounted causes undefined errors and silent failures
@@ -21,29 +22,30 @@ The component's DOM is only available starting from the `mounted` hook (Options 
 - [ ] Use `$nextTick` if you need DOM after reactive data changes
 
 **Incorrect:**
+
 ```javascript
 // WRONG: Accessing DOM in created hook
 export default {
-  created() {
-    // DOM doesn't exist yet!
-    console.log(this.$el) // undefined
-    this.$el.querySelector('.chart') // Error: Cannot read property 'querySelector' of undefined
+	created() {
+		// DOM doesn't exist yet!
+		console.log(this.$el); // undefined
+		this.$el.querySelector(".chart"); // Error: Cannot read property 'querySelector' of undefined
 
-    // Third-party library initialization fails
-    new Chart(document.getElementById('myChart')) // Element doesn't exist yet
-  }
-}
+		// Third-party library initialization fails
+		new Chart(document.getElementById("myChart")); // Element doesn't exist yet
+	},
+};
 ```
 
 ```javascript
 // WRONG: Accessing DOM in beforeMount
 export default {
-  beforeMount() {
-    // Still too early - template is compiled but not mounted
-    console.log(this.$el) // undefined in Vue 3
-    this.$refs.myInput.focus() // Error: Cannot read property 'focus' of undefined
-  }
-}
+	beforeMount() {
+		// Still too early - template is compiled but not mounted
+		console.log(this.$el); // undefined in Vue 3
+		this.$refs.myInput.focus(); // Error: Cannot read property 'focus' of undefined
+	},
+};
 ```
 
 ```vue
@@ -58,31 +60,32 @@ myInput.value.focus() // Error: Cannot read property 'focus' of null
 </script>
 
 <template>
-  <input ref="myInput" />
+	<input ref="myInput">
 </template>
 ```
 
 **Correct:**
+
 ```javascript
 // CORRECT: Use created for data, mounted for DOM
 export default {
-  data() {
-    return { chartData: null }
-  },
-  async created() {
-    // Data fetching is fine in created
-    this.chartData = await fetchChartData()
-  },
-  mounted() {
-    // Now the DOM exists and is safe to access
-    console.log(this.$el) // <div>...</div>
+	data() {
+		return { chartData: null };
+	},
+	async created() {
+		// Data fetching is fine in created
+		this.chartData = await fetchChartData();
+	},
+	mounted() {
+		// Now the DOM exists and is safe to access
+		console.log(this.$el); // <div>...</div>
 
-    // Initialize DOM-dependent libraries
-    this.chart = new Chart(this.$refs.chartCanvas, {
-      data: this.chartData
-    })
-  }
-}
+		// Initialize DOM-dependent libraries
+		this.chart = new Chart(this.$refs.chartCanvas, {
+			data: this.chartData,
+		});
+	},
+};
 ```
 
 ```vue
@@ -99,25 +102,25 @@ onMounted(() => {
 </script>
 
 <template>
-  <input ref="myInput" />
+	<input ref="myInput">
 </template>
 ```
 
 ```javascript
 // CORRECT: Using $nextTick for DOM access after data changes
 export default {
-  methods: {
-    async addItem() {
-      this.items.push(newItem)
+	methods: {
+		async addItem() {
+			this.items.push(newItem);
 
-      // Wait for Vue to update the DOM
-      await this.$nextTick()
+			// Wait for Vue to update the DOM
+			await this.$nextTick();
 
-      // Now the new element exists in DOM
-      this.$refs.list.lastElementChild.scrollIntoView()
-    }
-  }
-}
+			// Now the new element exists in DOM
+			this.$refs.list.lastElementChild.scrollIntoView();
+		},
+	},
+};
 ```
 
 ## Vue 3 Composition API Pattern
@@ -151,7 +154,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <input ref="my-input" />
+	<input ref="my-input">
 </template>
 ```
 
@@ -176,9 +179,9 @@ async function addItem(item) {
 </script>
 
 <template>
-  <ul ref="listRef">
-    <li v-for="item in items" :key="item.id">{{ item.name }}</li>
-  </ul>
+	<ul ref="listRef">
+		<li v-for="item in items" :key="item.id">{{ item.name }}</li>
+	</ul>
 </template>
 ```
 
@@ -187,30 +190,31 @@ async function addItem(item) {
 ```javascript
 // CORRECT: Initialize in mounted
 export default {
-  mounted() {
-    // Chart.js
-    this.chart = new Chart(this.$refs.canvas, config)
+	mounted() {
+		// Chart.js
+		this.chart = new Chart(this.$refs.canvas, config);
 
-    // Leaflet maps
-    this.map = L.map(this.$refs.mapContainer).setView([51.505, -0.09], 13)
+		// Leaflet maps
+		this.map = L.map(this.$refs.mapContainer).setView([51.505, -0.09], 13);
 
-    // Monaco Editor
-    this.editor = monaco.editor.create(this.$refs.editorContainer, options)
+		// Monaco Editor
+		this.editor = monaco.editor.create(this.$refs.editorContainer, options);
 
-    // Video.js
-    this.player = videojs(this.$refs.videoElement)
-  },
-  beforeUnmount() {
-    // Don't forget cleanup!
-    this.chart?.destroy()
-    this.map?.remove()
-    this.editor?.dispose()
-    this.player?.dispose()
-  }
-}
+		// Video.js
+		this.player = videojs(this.$refs.videoElement);
+	},
+	beforeUnmount() {
+		// Don't forget cleanup!
+		this.chart?.destroy();
+		this.map?.remove();
+		this.editor?.dispose();
+		this.player?.dispose();
+	},
+};
 ```
 
 ## Reference
+
 - [Vue.js Lifecycle Hooks](https://vuejs.org/guide/essentials/lifecycle.html)
 - [Vue.js Template Refs](https://vuejs.org/guide/essentials/template-refs.html)
 - [Vue.js nextTick](https://vuejs.org/api/general.html#nexttick)

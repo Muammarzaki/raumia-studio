@@ -1,4 +1,5 @@
 ---
+
 category: Sensors
 related: useUserMedia
 ---
@@ -27,7 +28,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <video ref="video" />
+	<video ref="video" />
 </template>
 ```
 
@@ -35,25 +36,25 @@ watchEffect(() => {
 
 ```ts
 export interface UseDisplayMediaOptions extends ConfigurableNavigator {
-  /**
-   * If the stream is enabled
-   * @default false
-   */
-  enabled?: MaybeRef<boolean>
-  /**
-   * If the stream video media constraints
-   */
-  video?: boolean | MediaTrackConstraints | undefined
-  /**
-   * If the stream audio media constraints
-   */
-  audio?: boolean | MediaTrackConstraints | undefined
+	/**
+	 * If the stream is enabled
+	 * @default false
+	 */
+	enabled?: MaybeRef<boolean>;
+	/**
+	 * If the stream video media constraints
+	 */
+	video?: boolean | MediaTrackConstraints | undefined;
+	/**
+	 * If the stream audio media constraints
+	 */
+	audio?: boolean | MediaTrackConstraints | undefined;
 }
 export interface UseDisplayMediaReturn extends Supportable {
-  stream: ShallowRef<MediaStream | undefined>
-  start: () => Promise<MediaStream | undefined>
-  stop: () => void
-  enabled: ShallowRef<boolean>
+	stream: ShallowRef<MediaStream | undefined>;
+	start: () => Promise<MediaStream | undefined>;
+	stop: () => void;
+	enabled: ShallowRef<boolean>;
 }
 /**
  * Reactive `mediaDevices.getDisplayMedia` streaming
@@ -62,6 +63,6 @@ export interface UseDisplayMediaReturn extends Supportable {
  * @param options
  */
 export declare function useDisplayMedia(
-  options?: UseDisplayMediaOptions,
-): UseDisplayMediaReturn
+	options?: UseDisplayMediaOptions,
+): UseDisplayMediaReturn;
 ```

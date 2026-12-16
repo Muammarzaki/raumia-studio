@@ -56,18 +56,18 @@ defineOptions({
 </script>
 
 <template>
-  <div class="input-wrapper">
-    <label>{{ label }}</label>
-    <input type="text" v-bind="$attrs" />
-  </div>
+	<div class="input-wrapper">
+		<label>{{ label }}</label>
+		<input type="text" v-bind="$attrs">
+	</div>
 </template>
 
 <!-- Parent usage -->
 <BaseInput
-  id="email"
-  placeholder="Enter email"
-  aria-describedby="email-help"
-  @focus="handleFocus"
+	id="email"
+	placeholder="Enter email"
+	aria-describedby="email-help"
+	@focus="handleFocus"
 />
 
 <!--
@@ -144,11 +144,11 @@ const inputAttrs = computed(() => {
 </script>
 
 <template>
-  <div class="form-field" :class="{ 'has-error': error }">
-    <label v-if="label">{{ label }}</label>
-    <input v-bind="inputAttrs" />
-    <span v-if="error" class="error">{{ error }}</span>
-  </div>
+	<div class="form-field" :class="{ 'has-error': error }">
+		<label v-if="label">{{ label }}</label>
+		<input v-bind="inputAttrs">
+		<span v-if="error" class="error">{{ error }}</span>
+	</div>
 </template>
 ```
 
@@ -170,11 +170,11 @@ defineOptions({
 </script>
 
 <template>
-  <button class="icon-button" v-bind="$attrs">
-    <span v-if="icon && iconPosition === 'left'" class="icon">{{ icon }}</span>
-    <slot />
-    <span v-if="icon && iconPosition === 'right'" class="icon">{{ icon }}</span>
-  </button>
+	<button class="icon-button" v-bind="$attrs">
+		<span v-if="icon && iconPosition === 'left'" class="icon">{{ icon }}</span>
+		<slot />
+		<span v-if="icon && iconPosition === 'right'" class="icon">{{ icon }}</span>
+	</button>
 </template>
 ```
 
@@ -193,18 +193,18 @@ defineOptions({
 </script>
 
 <template>
-  <a
-    v-if="external"
-    :href="to"
-    target="_blank"
-    rel="noopener noreferrer"
-    v-bind="$attrs"
-  >
-    <slot />
-  </a>
-  <router-link v-else :to="to" v-bind="$attrs">
-    <slot />
-  </router-link>
+	<a
+		v-if="external"
+		:href="to"
+		target="_blank"
+		rel="noopener noreferrer"
+		v-bind="$attrs"
+	>
+		<slot />
+	</a>
+	<router-link v-else :to="to" v-bind="$attrs">
+		<slot />
+	</router-link>
 </template>
 ```
 
@@ -217,9 +217,9 @@ defineOptions({
 ```vue
 <!-- SimpleCard.vue - No need for inheritAttrs: false -->
 <template>
-  <article class="card">
-    <slot />
-  </article>
+	<article class="card">
+		<slot />
+	</article>
 </template>
 <!-- Passing class, id, or data-* to the root article is fine -->
 ```

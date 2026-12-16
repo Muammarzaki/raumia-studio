@@ -1,4 +1,5 @@
 ---
+
 name: advanced-patterns
 description: Vue 3 built-in components (Transition, Teleport, Suspense, KeepAlive) and advanced directives
 ---
@@ -11,9 +12,9 @@ Animate enter/leave of a single element or component.
 
 ```vue
 <template>
-  <Transition name="fade">
-    <div v-if="show">Content</div>
-  </Transition>
+	<Transition name="fade">
+		<div v-if="show">Content</div>
+	</Transition>
 </template>
 
 <style>
@@ -28,14 +29,14 @@ Animate enter/leave of a single element or component.
 
 ### CSS Classes
 
-| Class | When |
-|-------|------|
-| `{name}-enter-from` | Start state for enter |
+| Class                 | When                                          |
+| --------------------- | --------------------------------------------- |
+| `{name}-enter-from`   | Start state for enter                         |
 | `{name}-enter-active` | Active state for enter (add transitions here) |
-| `{name}-enter-to` | End state for enter |
-| `{name}-leave-from` | Start state for leave |
-| `{name}-leave-active` | Active state for leave |
-| `{name}-leave-to` | End state for leave |
+| `{name}-enter-to`     | End state for enter                           |
+| `{name}-leave-from`   | Start state for leave                         |
+| `{name}-leave-active` | Active state for leave                        |
+| `{name}-leave-to`     | End state for leave                           |
 
 ### Transition Modes
 
@@ -50,11 +51,11 @@ Animate enter/leave of a single element or component.
 
 ```vue
 <Transition
-  @before-enter="onBeforeEnter"
-  @enter="onEnter"
-  @after-enter="onAfterEnter"
-  @leave="onLeave"
-  :css="false"
+	@before-enter="onBeforeEnter"
+	@enter="onEnter"
+	@after-enter="onAfterEnter"
+	@leave="onLeave"
+	:css="false"
 >
   <div v-if="show">Content</div>
 </Transition>
@@ -81,11 +82,11 @@ Animate list items. Each child must have a unique `key`.
 
 ```vue
 <template>
-  <TransitionGroup name="list" tag="ul">
-    <li v-for="item in items" :key="item.id">
-      {{ item.text }}
-    </li>
-  </TransitionGroup>
+	<TransitionGroup name="list" tag="ul">
+		<li v-for="item in items" :key="item.id">
+			{{ item.text }}
+		</li>
+	</TransitionGroup>
 </template>
 
 <style>
@@ -109,13 +110,11 @@ Render content to a different DOM location.
 
 ```vue
 <template>
-  <button @click="open = true">Open Modal</button>
+	<button @click="open = true">Open Modal</button>
 
-  <Teleport to="body">
-    <div v-if="open" class="modal">
-      Modal content rendered at body
-    </div>
-  </Teleport>
+	<Teleport to="body">
+		<div v-if="open" class="modal">Modal content rendered at body</div>
+	</Teleport>
 </template>
 ```
 
@@ -141,20 +140,21 @@ Handle async dependencies with loading states. **Experimental feature.**
 
 ```vue
 <template>
-  <Suspense>
-    <template #default>
-      <AsyncComponent />
-    </template>
-    <template #fallback>
-      <div>Loading...</div>
-    </template>
-  </Suspense>
+	<Suspense>
+		<template #default>
+			<AsyncComponent />
+		</template>
+		<template #fallback>
+			<div>Loading...</div>
+		</template>
+	</Suspense>
 </template>
 ```
 
 ### Async Dependencies
 
 Suspense waits for:
+
 - Components with `async setup()`
 - Components using top-level `await` in `<script setup>`
 - Async components created with `defineAsyncComponent`
@@ -169,11 +169,7 @@ const data = await fetch('/api/data').then(r => r.json())
 ### Events
 
 ```vue
-<Suspense
-  @pending="onPending"
-  @resolve="onResolve"
-  @fallback="onFallback"
->
+<Suspense @pending="onPending" @resolve="onResolve" @fallback="onFallback">
   ...
 </Suspense>
 ```
@@ -184,9 +180,9 @@ Cache component instances when toggled.
 
 ```vue
 <template>
-  <KeepAlive>
-    <component :is="currentTab" />
-  </KeepAlive>
+	<KeepAlive>
+		<component :is="currentTab" />
+	</KeepAlive>
 </template>
 ```
 
@@ -208,17 +204,17 @@ Cache component instances when toggled.
 ### Lifecycle Hooks
 
 ```ts
-import { onActivated, onDeactivated } from 'vue'
+import { onActivated, onDeactivated } from "vue";
 
 onActivated(() => {
-  // Called when component is inserted from cache
-  fetchLatestData()
-})
+	// Called when component is inserted from cache
+	fetchLatestData();
+});
 
 onDeactivated(() => {
-  // Called when component is removed to cache
-  pauseTimers()
-})
+	// Called when component is removed to cache
+	pauseTimers();
+});
 ```
 
 ## v-memo
@@ -227,14 +223,15 @@ Skip re-renders when dependencies unchanged. Use for performance optimization.
 
 ```vue
 <template>
-  <div v-for="item in list" :key="item.id" v-memo="[item.selected]">
-    <!-- Only re-renders when item.selected changes -->
-    <ExpensiveComponent :item="item" />
-  </div>
+	<div v-for="item in list" :key="item.id" v-memo="[item.selected]">
+		<!-- Only re-renders when item.selected changes -->
+		<ExpensiveComponent :item="item" />
+	</div>
 </template>
 ```
 
 Equivalent to `v-once` when empty:
+
 ```vue
 <div v-memo="[]">Never updates</div>
 ```
@@ -254,23 +251,23 @@ Create reusable DOM manipulations.
 ```ts
 // Directive definition
 const vFocus: Directive<HTMLElement> = {
-  mounted: (el) => el.focus()
-}
+	mounted: (el) => el.focus(),
+};
 
 // Full hooks
 const vColor: Directive<HTMLElement, string> = {
-  created(el, binding, vnode, prevVnode) {},
-  beforeMount(el, binding) {},
-  mounted(el, binding) {
-    el.style.color = binding.value
-  },
-  beforeUpdate(el, binding) {},
-  updated(el, binding) {
-    el.style.color = binding.value
-  },
-  beforeUnmount(el, binding) {},
-  unmounted(el, binding) {}
-}
+	created(el, binding, vnode, prevVnode) {},
+	beforeMount(el, binding) {},
+	mounted(el, binding) {
+		el.style.color = binding.value;
+	},
+	beforeUpdate(el, binding) {},
+	updated(el, binding) {
+		el.style.color = binding.value;
+	},
+	beforeUnmount(el, binding) {},
+	unmounted(el, binding) {},
+};
 ```
 
 ### Directive Arguments & Modifiers
@@ -297,20 +294,20 @@ const vColor: Directive<HTMLElement, string> = {
 
 ```ts
 // main.ts
-app.directive('focus', {
-  mounted: (el) => el.focus()
-})
+app.directive("focus", {
+	mounted: (el) => el.focus(),
+});
 ```
 
 Type global directives by extending the `GlobalDirectives` interface (not `ComponentCustomProperties`):
 
 ```ts
-import type { Directive } from 'vue'
+import type { Directive } from "vue";
 
-declare module 'vue' {
-  interface GlobalDirectives {
-    vFocus: Directive<HTMLElement>
-  }
+declare module "vue" {
+	interface GlobalDirectives {
+		vFocus: Directive<HTMLElement>;
+	}
 }
 ```
 
@@ -319,12 +316,18 @@ declare module 'vue' {
 Async components can delay hydration with a strategy:
 
 ```ts
-import { defineAsyncComponent, hydrateOnVisible, hydrateOnIdle, hydrateOnInteraction, hydrateOnMediaQuery } from 'vue'
+import {
+	defineAsyncComponent,
+	hydrateOnVisible,
+	hydrateOnIdle,
+	hydrateOnInteraction,
+	hydrateOnMediaQuery,
+} from "vue";
 
 const Comments = defineAsyncComponent({
-  loader: () => import('./Comments.vue'),
-  hydrate: hydrateOnVisible(),   // or hydrateOnIdle(), hydrateOnInteraction('click'), hydrateOnMediaQuery('(max-width: 500px)')
-})
+	loader: () => import("./Comments.vue"),
+	hydrate: hydrateOnVisible(), // or hydrateOnIdle(), hydrateOnInteraction('click'), hydrateOnMediaQuery('(max-width: 500px)')
+});
 ```
 
 ## Vapor Mode (Vue 3.6 RC, experimental)

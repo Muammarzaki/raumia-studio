@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useClipboard
 
@@ -19,17 +19,15 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
 </script>
 
 <template>
-  <div v-if="isSupported">
-    <button @click="copy(source)">
-      <!-- by default, `copied` will be reset in 1.5s -->
-      <span v-if="!copied">Copy</span>
-      <span v-else>Copied!</span>
-    </button>
-    <p>Current copied: <code>{{ text || 'none' }}</code></p>
-  </div>
-  <p v-else>
-    Your browser does not support Clipboard API
-  </p>
+	<div v-if="isSupported">
+		<button @click="copy(source)">
+			<!-- by default, `copied` will be reset in 1.5s -->
+			<span v-if="!copied">Copy</span>
+			<span v-else>Copied!</span>
+		</button>
+		<p>Current copied: <code>{{ text || 'none' }}</code></p>
+	</div>
+	<p v-else>Your browser does not support Clipboard API</p>
 </template>
 ```
 
@@ -56,18 +54,18 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
 Set `legacy: true` to keep the ability to copy if [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) is not available. It will handle copy with [execCommand](https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand) as fallback.
 
 ```ts
-const { copy, isSupported } = useClipboard({ legacy: true })
+const { copy, isSupported } = useClipboard({ legacy: true });
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <UseClipboard v-slot="{ copy, copied }" source="copy me">
-    <button @click="copy()">
-      {{ copied ? 'Copied' : 'Copy' }}
-    </button>
-  </UseClipboard>
+	<UseClipboard v-slot="{ copy, copied }" source="copy me">
+		<button @click="copy()">
+			{{ copied ? 'Copied' : 'Copy' }}
+		</button>
+	</UseClipboard>
 </template>
 ```
 
@@ -75,37 +73,37 @@ const { copy, isSupported } = useClipboard({ legacy: true })
 
 ```ts
 export interface UseClipboardOptions<Source> extends ConfigurableNavigator {
-  /**
-   * Enabled reading for clipboard
-   *
-   * @default false
-   */
-  read?: boolean
-  /**
-   * Copy source
-   */
-  source?: Source
-  /**
-   * Milliseconds to reset state of `copied` ref
-   *
-   * @default 1500
-   */
-  copiedDuring?: number
-  /**
-   * Whether fallback to document.execCommand('copy') if clipboard is undefined.
-   *
-   * @default false
-   */
-  legacy?: boolean
+	/**
+	 * Enabled reading for clipboard
+	 *
+	 * @default false
+	 */
+	read?: boolean;
+	/**
+	 * Copy source
+	 */
+	source?: Source;
+	/**
+	 * Milliseconds to reset state of `copied` ref
+	 *
+	 * @default 1500
+	 */
+	copiedDuring?: number;
+	/**
+	 * Whether fallback to document.execCommand('copy') if clipboard is undefined.
+	 *
+	 * @default false
+	 */
+	legacy?: boolean;
 }
-type ClipboardValue = string | (() => Promise<string | undefined>)
+type ClipboardValue = string | (() => Promise<string | undefined>);
 export interface UseClipboardReturn<Optional> extends Supportable {
-  text: Readonly<ShallowRef<string>>
-  copied: Readonly<ShallowRef<boolean>>
-  copyPending: Readonly<ShallowRef<boolean>>
-  copy: Optional extends true
-    ? (text?: ClipboardValue) => Promise<void>
-    : (text: ClipboardValue) => Promise<void>
+	text: Readonly<ShallowRef<string>>;
+	copied: Readonly<ShallowRef<boolean>>;
+	copyPending: Readonly<ShallowRef<boolean>>;
+	copy: Optional extends true
+		? (text?: ClipboardValue) => Promise<void>
+		: (text: ClipboardValue) => Promise<void>;
 }
 /**
  * Reactive Clipboard API.
@@ -116,9 +114,9 @@ export interface UseClipboardReturn<Optional> extends Supportable {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useClipboard(
-  options?: UseClipboardOptions<undefined>,
-): UseClipboardReturn<false>
+	options?: UseClipboardOptions<undefined>,
+): UseClipboardReturn<false>;
 export declare function useClipboard(
-  options: UseClipboardOptions<MaybeRefOrGetter<string>>,
-): UseClipboardReturn<true>
+	options: UseClipboardOptions<MaybeRefOrGetter<string>>,
+): UseClipboardReturn<true>;
 ```

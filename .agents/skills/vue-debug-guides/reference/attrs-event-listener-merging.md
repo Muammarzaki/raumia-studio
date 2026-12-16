@@ -26,9 +26,9 @@ function internalClick() {
 </script>
 
 <template>
-  <button @click="internalClick">
-    <slot />
-  </button>
+	<button @click="internalClick">
+		<slot />
+	</button>
 </template>
 
 <!-- Parent.vue -->
@@ -41,7 +41,7 @@ function parentClick() {
 </script>
 
 <template>
-  <BaseButton @click="parentClick">Submit</BaseButton>
+	<BaseButton @click="parentClick">Submit</BaseButton>
 </template>
 
 <!--
@@ -75,9 +75,9 @@ function handleClick(event) {
 </script>
 
 <template>
-  <button @click="handleClick">
-    <slot />
-  </button>
+	<button @click="handleClick">
+		<slot />
+	</button>
 </template>
 ```
 
@@ -102,15 +102,15 @@ function internalClick() {
 </script>
 
 <template>
-  <button @click="internalClick">
-    <slot />
-  </button>
+	<button @click="internalClick">
+		<slot />
+	</button>
 </template>
 
 <!-- Parent.vue - Use the custom event instead -->
 <template>
-  <!-- Use @action, not @click, to avoid double handling -->
-  <BaseButton @action="handleAction">Submit</BaseButton>
+	<!-- Use @action, not @click, to avoid double handling -->
+	<BaseButton @action="handleAction">Submit</BaseButton>
 </template>
 ```
 
@@ -132,9 +132,9 @@ function handleClick(event) {
 </script>
 
 <template>
-  <button @click="handleClick">
-    <slot />
-  </button>
+	<button @click="handleClick">
+		<slot />
+	</button>
 </template>
 ```
 
@@ -156,18 +156,15 @@ function trackFocus() {
 </script>
 
 <template>
-  <button
-    @click="trackClick"
-    @focus="trackFocus"
-  >
-    <slot />
-  </button>
+	<button @click="trackClick" @focus="trackFocus">
+		<slot />
+	</button>
 </template>
 
 <!-- Parent.vue -->
 <template>
-  <!-- Both analytics AND form submission happen -->
-  <EnhancedButton @click="submitForm">Submit</EnhancedButton>
+	<!-- Both analytics AND form submission happen -->
+	<EnhancedButton @click="submitForm">Submit</EnhancedButton>
 </template>
 ```
 
@@ -182,7 +179,7 @@ function componentHandler() {
 </script>
 
 <template>
-  <button @click="componentHandler">Click</button>
+	<button @click="componentHandler">Click</button>
 </template>
 
 <!-- Parent passes @click -->

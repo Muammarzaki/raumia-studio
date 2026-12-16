@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useVibrate
 
@@ -22,44 +22,45 @@ number of milliseconds to vibrate, or an array of integers describing
 a pattern of vibrations and pauses.
 
 ```ts
-import { useVibrate } from '@vueuse/core'
+import { useVibrate } from "@vueuse/core";
 
 // This vibrates the device for 300 ms
 // then pauses for 100 ms before vibrating the device again for another 300 ms:
-const { vibrate, stop, isSupported } = useVibrate({ pattern: [300, 100, 300] })
+const { vibrate, stop, isSupported } = useVibrate({ pattern: [300, 100, 300] });
 
 // Start the vibration, it will automatically stop when the pattern is complete:
-vibrate()
+vibrate();
 
 // But if you want to stop it, you can:
-stop()
+stop();
 ```
 
 ## Type Declarations
 
 ```ts
 export interface UseVibrateOptions
-  extends ConfigurableNavigator, ConfigurableScheduler {
-  /**
-   *
-   * Vibration Pattern
-   *
-   * An array of values describes alternating periods in which the
-   * device is vibrating and not vibrating. Each value in the array
-   * is converted to an integer, then interpreted alternately as
-   * the number of milliseconds the device should vibrate and the
-   * number of milliseconds it should not be vibrating
-   *
-   * @default []
-   *
-   */
-  pattern?: MaybeRefOrGetter<Arrayable<number>>
+	extends ConfigurableNavigator,
+		ConfigurableScheduler {
+	/**
+	 *
+	 * Vibration Pattern
+	 *
+	 * An array of values describes alternating periods in which the
+	 * device is vibrating and not vibrating. Each value in the array
+	 * is converted to an integer, then interpreted alternately as
+	 * the number of milliseconds the device should vibrate and the
+	 * number of milliseconds it should not be vibrating
+	 *
+	 * @default []
+	 *
+	 */
+	pattern?: MaybeRefOrGetter<Arrayable<number>>;
 }
 export interface UseVibrateReturn extends Supportable {
-  pattern: MaybeRefOrGetter<Arrayable<number>>
-  intervalControls?: Pausable
-  vibrate: (pattern?: Arrayable<number>) => void
-  stop: () => void
+	pattern: MaybeRefOrGetter<Arrayable<number>>;
+	intervalControls?: Pausable;
+	vibrate: (pattern?: Arrayable<number>) => void;
+	stop: () => void;
 }
 /**
  * Reactive vibrate
@@ -71,6 +72,6 @@ export interface UseVibrateReturn extends Supportable {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useVibrate(
-  options?: UseVibrateOptions,
-): UseVibrateReturn
+	options?: UseVibrateOptions,
+): UseVibrateReturn;
 ```

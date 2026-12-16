@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useElementSize
 
@@ -18,10 +18,10 @@ const { width, height } = useElementSize(el)
 </script>
 
 <template>
-  <div ref="el">
-    Height: {{ height }}
-    Width: {{ width }}
-  </div>
+	<div ref="el">
+		Height: {{ height }}
+		Width: {{ width }}
+	</div>
 </template>
 ```
 
@@ -29,9 +29,9 @@ const { width, height } = useElementSize(el)
 
 ```vue
 <template>
-  <UseElementSize v-slot="{ width, height }">
-    Width: {{ width }} Height: {{ height }}
-  </UseElementSize>
+	<UseElementSize v-slot="{ width, height }">
+		Width: {{ width }} Height: {{ height }}
+	</UseElementSize>
 </template>
 ```
 
@@ -47,9 +47,11 @@ function onResize({ width, height }: { width: number, height: number }) {
 </script>
 
 <template>
-  <textarea v-element-size="onResize" />
-  <!-- with options -->
-  <textarea v-element-size="[onResize, { width: 100, height: 100 }, { box: 'content-box' }]" />
+	<textarea v-element-size="onResize" />
+	<!-- with options -->
+	<textarea
+		v-element-size="[onResize, { width: 100, height: 100 }, { box: 'content-box' }]"
+	/>
 </template>
 ```
 
@@ -57,14 +59,14 @@ function onResize({ width, height }: { width: number, height: number }) {
 
 ```ts
 export interface ElementSize {
-  width: number
-  height: number
+	width: number;
+	height: number;
 }
 export interface UseElementSizeOptions extends UseResizeObserverOptions {}
 export interface UseElementSizeReturn {
-  width: ShallowRef<number>
-  height: ShallowRef<number>
-  stop: () => void
+	width: ShallowRef<number>;
+	height: ShallowRef<number>;
+	stop: () => void;
 }
 /**
  * Reactive size of an HTML element.
@@ -72,8 +74,8 @@ export interface UseElementSizeReturn {
  * @see https://vueuse.org/useElementSize
  */
 export declare function useElementSize(
-  target: MaybeComputedElementRef,
-  initialSize?: ElementSize,
-  options?: UseElementSizeOptions,
-): UseElementSizeReturn
+	target: MaybeComputedElementRef,
+	initialSize?: ElementSize,
+	options?: UseElementSizeOptions,
+): UseElementSizeReturn;
 ```

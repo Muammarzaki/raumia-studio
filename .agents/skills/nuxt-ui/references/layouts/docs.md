@@ -46,30 +46,30 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #title>
-        <Logo class="h-6 w-auto" />
-      </template>
+	<UApp>
+		<UHeader>
+			<template #title>
+				<Logo class="h-6 w-auto" />
+			</template>
 
-      <UNavigationMenu :items="items" />
+			<UNavigationMenu :items="items" />
 
-      <template #right>
-        <UContentSearchButton />
-        <UColorModeButton />
-      </template>
-    </UHeader>
+			<template #right>
+				<UContentSearchButton />
+				<UColorModeButton />
+			</template>
+		</UHeader>
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+		<UMain>
+			<NuxtLayout>
+				<NuxtPage />
+			</NuxtLayout>
+		</UMain>
 
-    <UFooter />
+		<UFooter />
 
-    <UContentSearch :navigation="navigation" />
-  </UApp>
+		<UContentSearch :navigation="navigation" />
+	</UApp>
 </template>
 ```
 
@@ -83,15 +83,15 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
 
 <template>
-  <UPage>
-    <template #left>
-      <UPageAside>
-        <UContentNavigation :navigation="navigation" />
-      </UPageAside>
-    </template>
+	<UPage>
+		<template #left>
+			<UPageAside>
+				<UContentNavigation :navigation="navigation" />
+			</UPageAside>
+		</template>
 
-    <slot />
-  </UPage>
+		<slot />
+	</UPage>
 </template>
 ```
 
@@ -113,21 +113,21 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 </script>
 
 <template>
-  <UPage>
-    <UPageHeader :title="page.title" :description="page.description" />
+	<UPage>
+		<UPageHeader :title="page.title" :description="page.description" />
 
-    <UPageBody>
-      <ContentRenderer :value="page" />
+		<UPageBody>
+			<ContentRenderer :value="page" />
 
-      <USeparator />
+			<USeparator />
 
-      <UContentSurround :surround="surround" />
-    </UPageBody>
+			<UContentSurround :surround="surround" />
+		</UPageBody>
 
-    <template #right>
-      <UContentToc :links="page.body.toc.links" />
-    </template>
-  </UPage>
+		<template #right>
+			<UContentToc :links="page.body.toc.links" />
+		</template>
+	</UPage>
 </template>
 ```
 

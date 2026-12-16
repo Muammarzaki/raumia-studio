@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useFocusWithin
 
@@ -25,12 +25,12 @@ watch(focused, (focused) => {
 </script>
 
 <template>
-  <form ref="target">
-    <input type="text" placeholder="First Name">
-    <input type="text" placeholder="Last Name">
-    <input type="text" placeholder="Email">
-    <input type="text" placeholder="Password">
-  </form>
+	<form ref="target">
+		<input type="text" placeholder="First Name">
+		<input type="text" placeholder="Last Name">
+		<input type="text" placeholder="Email">
+		<input type="text" placeholder="Password">
+	</form>
 </template>
 ```
 
@@ -38,10 +38,10 @@ watch(focused, (focused) => {
 
 ```ts
 export interface UseFocusWithinReturn {
-  /**
-   * True if the element or any of its descendants are focused
-   */
-  focused: ComputedRef<boolean>
+	/**
+	 * True if the element or any of its descendants are focused
+	 */
+	focused: ComputedRef<boolean>;
 }
 /**
  * Track if focus is contained within the target element
@@ -51,7 +51,7 @@ export interface UseFocusWithinReturn {
  * @param options Focus within options
  */
 export declare function useFocusWithin(
-  target: MaybeElementRef,
-  options?: ConfigurableWindow,
-): UseFocusWithinReturn
+	target: MaybeElementRef,
+	options?: ConfigurableWindow,
+): UseFocusWithinReturn;
 ```

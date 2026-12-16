@@ -1,4 +1,5 @@
 ---
+
 name: ssr-best-practices
 description: Avoiding SSR context leaks, hydration mismatches, and proper composable usage
 ---
@@ -16,10 +17,10 @@ This error occurs when calling Nuxt composables outside the proper context.
 ```ts
 // composables/bad.ts
 // Called at module level - no Nuxt context!
-const config = useRuntimeConfig()
+const config = useRuntimeConfig();
 
 export function useMyComposable() {
-  return config.public.apiBase
+	return config.public.apiBase;
 }
 ```
 
@@ -28,15 +29,16 @@ export function useMyComposable() {
 ```ts
 // composables/good.ts
 export function useMyComposable() {
-  // Called inside the composable - has context
-  const config = useRuntimeConfig()
-  return config.public.apiBase
+	// Called inside the composable - has context
+	const config = useRuntimeConfig();
+	return config.public.apiBase;
 }
 ```
 
 ### Valid Contexts for Composables
 
 Nuxt composables work in:
+
 - `<script setup>` blocks
 - `setup()` function
 - `defineNuxtPlugin()` callbacks
@@ -61,10 +63,10 @@ export default defineNuxtRouteMiddleware(() => {
 ```ts
 // composables/bad.ts
 // This state is SHARED between all requests on server!
-const globalState = ref({ user: null })
+const globalState = ref({ user: null });
 
 export function useUser() {
-  return globalState
+	return globalState;
 }
 ```
 
@@ -73,14 +75,15 @@ export function useUser() {
 ```ts
 // composables/good.ts
 export function useUser() {
-  // useState creates request-isolated state
-  return useState('user', () => ({ user: null }))
+	// useState creates request-isolated state
+	return useState("user", () => ({ user: null }));
 }
 ```
 
 ### Why This Matters
 
 On the server, module-level state persists across requests, causing:
+
 - Data leaking between users
 - Security vulnerabilities
 - Memory leaks
@@ -111,8 +114,8 @@ const theme = useCookie('theme', { default: () => 'light' })
 
 ```vue
 <template>
-  <div>{{ Math.random() }}</div>
-  <div>{{ new Date().toLocaleTimeString() }}</div>
+	<div>{{ Math.random() }}</div>
+	<div>{{ new Date().toLocaleTimeString() }}</div>
 </template>
 ```
 
@@ -125,7 +128,7 @@ const randomValue = useState('random', () => Math.random())
 </script>
 
 <template>
-  <div>{{ randomValue }}</div>
+	<div>{{ randomValue }}</div>
 </template>
 ```
 
@@ -133,8 +136,8 @@ const randomValue = useState('random', () => Math.random())
 
 ```vue
 <template>
-  <!-- window doesn't exist on server -->
-  <div v-if="window?.innerWidth > 768">Desktop</div>
+	<!-- window doesn't exist on server -->
+	<div v-if="window?.innerWidth > 768">Desktop</div>
 </template>
 ```
 
@@ -142,15 +145,15 @@ const randomValue = useState('random', () => Math.random())
 
 ```vue
 <template>
-  <!-- CSS media queries work on both -->
-  <div class="hidden md:block">Desktop</div>
-  <div class="md:hidden">Mobile</div>
+	<!-- CSS media queries work on both -->
+	<div class="hidden md:block">Desktop</div>
+	<div class="md:hidden">Mobile</div>
 
-  <!-- Or use ClientOnly for JS-dependent rendering -->
-  <ClientOnly>
-    <ResponsiveComponent />
-    <template #fallback>Loading...</template>
-  </ClientOnly>
+	<!-- Or use ClientOnly for JS-dependent rendering -->
+	<ClientOnly>
+		<ResponsiveComponent />
+		<template #fallback>Loading...</template>
+	</ClientOnly>
 </template>
 ```
 
@@ -219,7 +222,7 @@ const data = await fetchSensitiveData()
 </script>
 
 <template>
-  <div>{{ data }}</div>
+	<div>{{ data }}</div>
 </template>
 ```
 
@@ -254,9 +257,9 @@ await someAsyncOperation()
 ```ts
 // plugins/analytics.client.ts
 export default defineNuxtPlugin(() => {
-  // Only runs on client
-  initAnalytics()
-})
+	// Only runs on client
+	initAnalytics();
+});
 ```
 
 ### Server-only Plugins
@@ -264,9 +267,9 @@ export default defineNuxtPlugin(() => {
 ```ts
 // plugins/server-init.server.ts
 export default defineNuxtPlugin(() => {
-  // Only runs on server
-  initServerConnections()
-})
+	// Only runs on server
+	initServerConnections();
+});
 ```
 
 ### Provide/Inject Pattern
@@ -274,14 +277,14 @@ export default defineNuxtPlugin(() => {
 ```ts
 // plugins/api.ts
 export default defineNuxtPlugin(() => {
-  const api = createApiClient()
+	const api = createApiClient();
 
-  return {
-    provide: {
-      api,
-    },
-  }
-})
+	return {
+		provide: {
+			api,
+		},
+	};
+});
 ```
 
 ```vue
@@ -318,12 +321,12 @@ onMounted(async () => {
 
 ```vue
 <template>
-  <ClientOnly>
-    <BrowserOnlyComponent />
-    <template #fallback>
-      <div class="skeleton">Loading...</div>
-    </template>
-  </ClientOnly>
+	<ClientOnly>
+		<BrowserOnlyComponent />
+		<template #fallback>
+			<div class="skeleton">Loading...</div>
+		</template>
+	</ClientOnly>
 </template>
 ```
 
@@ -348,12 +351,12 @@ DevTools shows payload data and hydration state.
 
 ### Common Error Messages
 
-| Error | Cause |
-|-------|-------|
+| Error                       | Cause                                   |
+| --------------------------- | --------------------------------------- |
 | "Nuxt instance unavailable" | Composable called outside setup context |
-| "Hydration mismatch" | Server/client HTML differs |
-| "window is not defined" | Browser API used during SSR |
-| "document is not defined" | DOM access during SSR |
+| "Hydration mismatch"        | Server/client HTML differs              |
+| "window is not defined"     | Browser API used during SSR             |
+| "document is not defined"   | DOM access during SSR                   |
 
 <!--
 Source references:

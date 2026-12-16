@@ -1,4 +1,5 @@
 ---
+
 title: Use useTemplateRef for Template Refs in Vue 3.5+
 impact: MEDIUM
 impactDescription: Legacy ref pattern is error-prone due to name matching requirement
@@ -20,6 +21,7 @@ The legacy pattern causes no errors or warnings when names don't match - the ref
 - [ ] TypeScript automatically infers the element type
 
 **Incorrect (Legacy Pattern):**
+
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -37,8 +39,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- But template still uses old name -->
-  <input ref="input" />
+	<!-- But template still uses old name -->
+	<input ref="input">
 </template>
 ```
 
@@ -51,12 +53,13 @@ const inupt = ref(null)
 </script>
 
 <template>
-  <input ref="input" />
-  <!-- inupt.value will always be null -->
+	<input ref="input">
+	<!-- inupt.value will always be null -->
 </template>
 ```
 
 **Correct (Vue 3.5+):**
+
 ```vue
 <script setup>
 import { useTemplateRef, onMounted } from 'vue'
@@ -70,8 +73,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- ref name is explicitly connected via useTemplateRef argument -->
-  <input ref="my-input" />
+	<!-- ref name is explicitly connected via useTemplateRef argument -->
+	<input ref="my-input">
 </template>
 ```
 
@@ -96,8 +99,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <input ref="search-box" type="search" />
-  <button ref="submit-btn">Submit</button>
+	<input ref="search-box" type="search">
+	<button ref="submit-btn">Submit</button>
 </template>
 ```
 
@@ -121,11 +124,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li v-for="item in items" ref="itemRefs" :key="item.id">
-      {{ item.text }}
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" ref="itemRefs" :key="item.id">
+			{{ item.text }}
+		</li>
+	</ul>
 </template>
 ```
 
@@ -140,7 +143,7 @@ import { ref } from 'vue'
 const myElement = ref(null) // Name must match template
 </script>
 <template>
-  <div ref="myElement"></div>
+	<div ref="myElement"></div>
 </template>
 
 <!-- AFTER (Vue 3.5+) -->
@@ -149,10 +152,11 @@ import { useTemplateRef } from 'vue'
 const element = useTemplateRef('my-element') // Any variable name
 </script>
 <template>
-  <div ref="my-element"></div>
+	<div ref="my-element"></div>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Template Refs - Composition API](https://vuejs.org/guide/essentials/template-refs.html#accessing-the-refs)
 - [Vue 3.5 Release Notes](https://blog.vuejs.org/posts/vue-3-5)

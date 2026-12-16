@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useDropZone
 
@@ -37,9 +37,7 @@ const { isOverDropZone } = useDropZone(dropZoneRef, {
 </script>
 
 <template>
-  <div ref="dropZoneRef">
-    Drop files here
-  </div>
+	<div ref="dropZoneRef">Drop files here</div>
 </template>
 ```
 
@@ -47,36 +45,37 @@ const { isOverDropZone } = useDropZone(dropZoneRef, {
 
 ```ts
 export interface UseDropZoneReturn {
-  files: ShallowRef<File[] | null>
-  isOverDropZone: ShallowRef<boolean>
+	files: ShallowRef<File[] | null>;
+	isOverDropZone: ShallowRef<boolean>;
 }
 export interface UseDropZoneOptions {
-  /**
-   * Allowed data types, if not set, all data types are allowed.
-   * Also can be a function to check the data types.
-   */
-  dataTypes?:
-    MaybeRef<readonly string[]> | ((types: readonly string[]) => boolean)
-  /**
-   * Similar to dataTypes, but exposes the DataTransferItemList for custom validation.
-   * If provided, this function takes precedence over dataTypes.
-   */
-  checkValidity?: (items: DataTransferItemList) => boolean
-  onDrop?: (files: File[] | null, event: DragEvent) => void
-  onEnter?: (files: File[] | null, event: DragEvent) => void
-  onLeave?: (files: File[] | null, event: DragEvent) => void
-  onOver?: (files: File[] | null, event: DragEvent) => void
-  /**
-   * Allow multiple files to be dropped. Defaults to true.
-   */
-  multiple?: boolean
-  /**
-   * Prevent default behavior for unhandled events. Defaults to false.
-   */
-  preventDefaultForUnhandled?: boolean
+	/**
+	 * Allowed data types, if not set, all data types are allowed.
+	 * Also can be a function to check the data types.
+	 */
+	dataTypes?:
+		| MaybeRef<readonly string[]>
+		| ((types: readonly string[]) => boolean);
+	/**
+	 * Similar to dataTypes, but exposes the DataTransferItemList for custom validation.
+	 * If provided, this function takes precedence over dataTypes.
+	 */
+	checkValidity?: (items: DataTransferItemList) => boolean;
+	onDrop?: (files: File[] | null, event: DragEvent) => void;
+	onEnter?: (files: File[] | null, event: DragEvent) => void;
+	onLeave?: (files: File[] | null, event: DragEvent) => void;
+	onOver?: (files: File[] | null, event: DragEvent) => void;
+	/**
+	 * Allow multiple files to be dropped. Defaults to true.
+	 */
+	multiple?: boolean;
+	/**
+	 * Prevent default behavior for unhandled events. Defaults to false.
+	 */
+	preventDefaultForUnhandled?: boolean;
 }
 export declare function useDropZone(
-  target: MaybeRefOrGetter<HTMLElement | Document | null | undefined>,
-  options?: UseDropZoneOptions | UseDropZoneOptions["onDrop"],
-): UseDropZoneReturn
+	target: MaybeRefOrGetter<HTMLElement | Document | null | undefined>,
+	options?: UseDropZoneOptions | UseDropZoneOptions["onDrop"],
+): UseDropZoneReturn;
 ```

@@ -1,4 +1,5 @@
 ---
+
 title: RouterView Transitions Always Apply Despite Missing appear Prop
 impact: LOW
 impactDescription: Initial page load with RouterView triggers transition animation even without the appear prop due to async navigation
@@ -18,30 +19,32 @@ tags: [vue3, transition, vue-router, appear, initial-load, navigation]
 - [ ] Consider whether initial animation is desired for your UX
 
 **Expected Behavior (Normal Transition):**
+
 ```vue
 <template>
-  <!-- Without appear: No animation on initial render -->
-  <Transition name="fade">
-    <div v-if="show">Content</div>
-  </Transition>
+	<!-- Without appear: No animation on initial render -->
+	<Transition name="fade">
+		<div v-if="show">Content</div>
+	</Transition>
 
-  <!-- With appear: Animates on initial render -->
-  <Transition name="fade" appear>
-    <div v-if="show">Content</div>
-  </Transition>
+	<!-- With appear: Animates on initial render -->
+	<Transition name="fade" appear>
+		<div v-if="show">Content</div>
+	</Transition>
 </template>
 ```
 
 **RouterView Behavior (Different!):**
+
 ```vue
 <template>
-  <!-- RouterView transitions ALWAYS animate on initial load -->
-  <!-- The appear prop has no effect here -->
-  <RouterView v-slot="{ Component }">
-    <Transition name="fade">
-      <component :is="Component" />
-    </Transition>
-  </RouterView>
+	<!-- RouterView transitions ALWAYS animate on initial load -->
+	<!-- The appear prop has no effect here -->
+	<RouterView v-slot="{ Component }">
+		<Transition name="fade">
+			<component :is="Component" />
+		</Transition>
+	</RouterView>
 </template>
 
 <!--
@@ -84,11 +87,11 @@ router.isReady().then(() => {
 </script>
 
 <template>
-  <RouterView v-slot="{ Component }">
-    <Transition :name="isInitialLoad ? '' : 'fade'" mode="out-in">
-      <component :is="Component" />
-    </Transition>
-  </RouterView>
+	<RouterView v-slot="{ Component }">
+		<Transition :name="isInitialLoad ? '' : 'fade'" mode="out-in">
+			<component :is="Component" />
+		</Transition>
+	</RouterView>
 </template>
 ```
 
@@ -108,11 +111,11 @@ router.isReady().then(() => {
 </script>
 
 <template>
-  <RouterView v-slot="{ Component }">
-    <Transition name="fade" mode="out-in">
-      <component :is="Component" :class="{ 'skip-initial': isInitialLoad }" />
-    </Transition>
-  </RouterView>
+	<RouterView v-slot="{ Component }">
+		<Transition name="fade" mode="out-in">
+			<component :is="Component" :class="{ 'skip-initial': isInitialLoad }" />
+		</Transition>
+	</RouterView>
 </template>
 
 <style>
@@ -139,11 +142,11 @@ If you're fine with initial animation (often desired), use the standard pattern:
 
 ```vue
 <template>
-  <RouterView v-slot="{ Component, route }">
-    <Transition :name="route.meta.transition || 'fade'" mode="out-in">
-      <component :is="Component" :key="route.path" />
-    </Transition>
-  </RouterView>
+	<RouterView v-slot="{ Component, route }">
+		<Transition :name="route.meta.transition || 'fade'" mode="out-in">
+			<component :is="Component" :key="route.path" />
+		</Transition>
+	</RouterView>
 </template>
 
 <style>
@@ -176,18 +179,19 @@ If you're fine with initial animation (often desired), use the standard pattern:
 ```javascript
 // router.js
 const routes = [
-  {
-    path: '/',
-    component: Home
-  },
-  {
-    path: '/about',
-    component: About,
-    meta: { transition: 'slide' }  // Custom transition for this route
-  }
-]
+	{
+		path: "/",
+		component: Home,
+	},
+	{
+		path: "/about",
+		component: About,
+		meta: { transition: "slide" }, // Custom transition for this route
+	},
+];
 ```
 
 ## Reference
+
 - [Vue Router Transitions](https://router.vuejs.org/guide/advanced/transitions.html)
 - [Vue.js Transition appear](https://vuejs.org/guide/built-ins/transition.html#transition-on-appear)

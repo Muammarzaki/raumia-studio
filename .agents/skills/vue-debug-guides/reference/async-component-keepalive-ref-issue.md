@@ -28,9 +28,9 @@ function callWidgetMethod() {
 </script>
 
 <template>
-  <keep-alive>
-    <component :is="currentComponent" ref="widgetRef" />
-  </keep-alive>
+	<keep-alive>
+		<component :is="currentComponent" ref="widgetRef" />
+	</keep-alive>
 </template>
 ```
 
@@ -66,7 +66,7 @@ If possible, use one of these alternatives:
 ```vue
 <!-- Option A: Don't use keep-alive with async components -->
 <template>
-  <component :is="currentComponent" ref="widgetRef" />
+	<component :is="currentComponent" ref="widgetRef" />
 </template>
 
 <!-- Option B: Use static component with keep-alive -->
@@ -74,9 +74,9 @@ If possible, use one of these alternatives:
 import Widget from './Widget.vue'  // Regular import
 </script>
 <template>
-  <keep-alive>
-    <component :is="Widget" ref="widgetRef" />
-  </keep-alive>
+	<keep-alive>
+		<component :is="Widget" ref="widgetRef" />
+	</keep-alive>
 </template>
 ```
 

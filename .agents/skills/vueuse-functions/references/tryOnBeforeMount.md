@@ -1,6 +1,6 @@
 ---
-category: Component
----
+
+## category: Component
 
 # tryOnBeforeMount
 
@@ -9,11 +9,9 @@ Safe `onBeforeMount`. Call `onBeforeMount()` if it's inside a component lifecycl
 ## Usage
 
 ```ts
-import { tryOnBeforeMount } from '@vueuse/core'
+import { tryOnBeforeMount } from "@vueuse/core";
 
-tryOnBeforeMount(() => {
-
-})
+tryOnBeforeMount(() => {});
 ```
 
 ## Type Declarations
@@ -27,8 +25,8 @@ tryOnBeforeMount(() => {
  * @param target
  */
 export declare function tryOnBeforeMount(
-  fn: Fn,
-  sync?: boolean,
-  target?: ComponentInternalInstance | null,
-): void
+	fn: Fn,
+	sync?: boolean,
+	target?: ComponentInternalInstance | null,
+): void;
 ```

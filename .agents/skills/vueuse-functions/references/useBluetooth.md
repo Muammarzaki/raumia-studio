@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useBluetooth
 
@@ -33,12 +33,8 @@ const {
 </script>
 
 <template>
-  <button @click="requestDevice()">
-    Request Bluetooth Device
-  </button>
-  <div v-if="error">
-    Error: {{ error }}
-  </div>
+	<button @click="requestDevice()">Request Bluetooth Device</button>
+	<div v-if="error">Error: {{ error }}</div>
 </template>
 ```
 
@@ -115,9 +111,7 @@ const { stop } = watchPausable(isConnected, (newIsConnected) => {
 </script>
 
 <template>
-  <button @click="requestDevice()">
-    Request Bluetooth Device
-  </button>
+	<button @click="requestDevice()">Request Bluetooth Device</button>
 </template>
 ```
 
@@ -127,48 +121,49 @@ More samples can be found on [Google Chrome's Web Bluetooth Samples](https://goo
 
 ```ts
 export interface UseBluetoothRequestDeviceOptions {
-  /**
-   *
-   * An array of BluetoothScanFilters. This filter consists of an array
-   * of BluetoothServiceUUIDs, a name parameter, and a namePrefix parameter.
-   *
-   */
-  filters?: BluetoothLEScanFilter[] | undefined
-  /**
-   *
-   * An array of BluetoothServiceUUIDs.
-   *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/BluetoothRemoteGATTService/uuid
-   *
-   */
-  optionalServices?: BluetoothServiceUUID[] | undefined
+	/**
+	 *
+	 * An array of BluetoothScanFilters. This filter consists of an array
+	 * of BluetoothServiceUUIDs, a name parameter, and a namePrefix parameter.
+	 *
+	 */
+	filters?: BluetoothLEScanFilter[] | undefined;
+	/**
+	 *
+	 * An array of BluetoothServiceUUIDs.
+	 *
+	 * @see https://developer.mozilla.org/en-US/docs/Web/API/BluetoothRemoteGATTService/uuid
+	 *
+	 */
+	optionalServices?: BluetoothServiceUUID[] | undefined;
 }
 export interface UseBluetoothOptions
-  extends UseBluetoothRequestDeviceOptions, ConfigurableNavigator {
-  /**
-   *
-   * A boolean value indicating that the requesting script can accept all Bluetooth
-   * devices. The default is false.
-   *
-   * !! This may result in a bunch of unrelated devices being shown
-   * in the chooser and energy being wasted as there are no filters.
-   *
-   *
-   * Use it with caution.
-   *
-   * @default false
-   *
-   */
-  acceptAllDevices?: boolean
+	extends UseBluetoothRequestDeviceOptions,
+		ConfigurableNavigator {
+	/**
+	 *
+	 * A boolean value indicating that the requesting script can accept all Bluetooth
+	 * devices. The default is false.
+	 *
+	 * !! This may result in a bunch of unrelated devices being shown
+	 * in the chooser and energy being wasted as there are no filters.
+	 *
+	 *
+	 * Use it with caution.
+	 *
+	 * @default false
+	 *
+	 */
+	acceptAllDevices?: boolean;
 }
 export declare function useBluetooth(
-  options?: UseBluetoothOptions,
-): UseBluetoothReturn
+	options?: UseBluetoothOptions,
+): UseBluetoothReturn;
 export interface UseBluetoothReturn extends Supportable {
-  isConnected: Readonly<ShallowRef<boolean>>
-  device: ShallowRef<BluetoothDevice | undefined>
-  requestDevice: () => Promise<void>
-  server: ShallowRef<BluetoothRemoteGATTServer | undefined>
-  error: ShallowRef<unknown | null>
+	isConnected: Readonly<ShallowRef<boolean>>;
+	device: ShallowRef<BluetoothDevice | undefined>;
+	requestDevice: () => Promise<void>;
+	server: ShallowRef<BluetoothRemoteGATTServer | undefined>;
+	error: ShallowRef<unknown | null>;
 }
 ```

@@ -1,4 +1,5 @@
 ---
+
 title: Avoid Component Naming Conflicts Between Global and Local
 impact: HIGH
 impactDescription: Naming conflicts cause unexpected component rendering and hard-to-debug issues
@@ -18,13 +19,14 @@ tags: [vue3, component-registration, naming-conflicts, global-local, debugging]
 - [ ] When overriding third-party components, document and test thoroughly
 
 **Incorrect:**
+
 ```javascript
 // main.js
-import { createApp } from 'vue'
-import Button from './components/Button.vue'
+import { createApp } from "vue";
+import Button from "./components/Button.vue";
 
-const app = createApp(App)
-app.component('Button', Button) // Global Button
+const app = createApp(App);
+app.component("Button", Button); // Global Button
 ```
 
 ```vue
@@ -35,8 +37,8 @@ import Button from './local/Button.vue'
 </script>
 
 <template>
-  <!-- Which Button renders? Behavior may be unexpected -->
-  <Button>Click me</Button>
+	<!-- Which Button renders? Behavior may be unexpected -->
+	<Button>Click me</Button>
 </template>
 ```
 
@@ -48,21 +50,22 @@ import MyButton from './MyButton.vue'
 </script>
 
 <template>
-  <!-- Using kebab-case - might match a global 'my-button' instead -->
-  <my-button>Click</my-button>
+	<!-- Using kebab-case - might match a global 'my-button' instead -->
+	<my-button>Click</my-button>
 </template>
 ```
 
 **Correct:**
+
 ```javascript
 // main.js - use prefixes for global components
-import { createApp } from 'vue'
-import BaseButton from './components/BaseButton.vue'
-import BaseIcon from './components/BaseIcon.vue'
+import { createApp } from "vue";
+import BaseButton from "./components/BaseButton.vue";
+import BaseIcon from "./components/BaseIcon.vue";
 
-const app = createApp(App)
-app.component('BaseButton', BaseButton)
-app.component('BaseIcon', BaseIcon)
+const app = createApp(App);
+app.component("BaseButton", BaseButton);
+app.component("BaseIcon", BaseIcon);
 ```
 
 ```vue
@@ -73,9 +76,9 @@ import SubmitButton from './local/SubmitButton.vue'
 </script>
 
 <template>
-  <!-- No ambiguity - each name is unique -->
-  <BaseButton>Generic button</BaseButton>
-  <SubmitButton>Submit form</SubmitButton>
+	<!-- No ambiguity - each name is unique -->
+	<BaseButton>Generic button</BaseButton>
+	<SubmitButton>Submit form</SubmitButton>
 </template>
 ```
 
@@ -90,7 +93,7 @@ import { default as LocalButton } from './Button.vue'
 </script>
 
 <template>
-  <LocalButton>Local version</LocalButton>
+	<LocalButton>Local version</LocalButton>
 </template>
 ```
 
@@ -125,8 +128,8 @@ import Button from './Button.vue' // Local registration
 </script>
 
 <template>
-  <!-- Resolves to locally imported Button, not global -->
-  <Button />
+	<!-- Resolves to locally imported Button, not global -->
+	<Button />
 </template>
 ```
 
@@ -140,20 +143,21 @@ import { Button as ElButton } from 'element-plus'
 </script>
 
 <template>
-  <AntButton>Ant Design</AntButton>
-  <ElButton>Element Plus</ElButton>
+	<AntButton>Ant Design</AntButton>
+	<ElButton>Element Plus</ElButton>
 </template>
 ```
 
 ## Naming Convention Strategy
 
-| Component Type | Naming Pattern | Example |
-|----------------|---------------|---------|
-| Base/Global | `Base*` or `App*` prefix | `BaseButton`, `AppHeader` |
-| Domain-specific | Domain prefix | `UserCard`, `ProductList` |
-| Page components | `*Page` or `*View` suffix | `HomePage`, `UserView` |
-| Layout components | `*Layout` suffix | `DefaultLayout`, `AdminLayout` |
+| Component Type    | Naming Pattern            | Example                        |
+| ----------------- | ------------------------- | ------------------------------ |
+| Base/Global       | `Base*` or `App*` prefix  | `BaseButton`, `AppHeader`      |
+| Domain-specific   | Domain prefix             | `UserCard`, `ProductList`      |
+| Page components   | `*Page` or `*View` suffix | `HomePage`, `UserView`         |
+| Layout components | `*Layout` suffix          | `DefaultLayout`, `AdminLayout` |
 
 ## Reference
+
 - [Vue.js Component Registration](https://vuejs.org/guide/components/registration.html)
 - [GitHub Issue: Global component naming conflicts](https://github.com/vuejs/vue/issues/4434)

@@ -1,4 +1,5 @@
 ---
+
 title: Provide Must Be Called Synchronously During Setup
 impact: HIGH
 impactDescription: Calling provide() asynchronously or conditionally may fail silently or cause inconsistent injection behavior
@@ -20,6 +21,7 @@ tags: [vue3, provide-inject, composition-api, async, setup]
 ## The Gotcha: Async Provide Fails Silently
 
 **Wrong - Provide after async operation:**
+
 ```vue
 <script setup>
 import { provide } from 'vue'
@@ -33,6 +35,7 @@ onMounted(async () => {
 ```
 
 **Wrong - Provide inside callback:**
+
 ```vue
 <script setup>
 import { provide } from 'vue'
@@ -45,6 +48,7 @@ setTimeout(() => {
 ```
 
 **Wrong - Provide after await in setup:**
+
 ```vue
 <script setup>
 import { provide } from 'vue'
@@ -60,6 +64,7 @@ provide('config', config) // May not work reliably
 ## Solution: Provide Synchronously, Update Async
 
 **Correct - Provide ref immediately, update later:**
+
 ```vue
 <script setup>
 import { provide, ref, onMounted } from 'vue'
@@ -98,9 +103,9 @@ const { user, isLoading, error } = inject('userState')
 </script>
 
 <template>
-  <div v-if="isLoading">Loading...</div>
-  <div v-else-if="error">Error: {{ error.message }}</div>
-  <div v-else>Welcome, {{ user?.name }}</div>
+	<div v-if="isLoading">Loading...</div>
+	<div v-else-if="error">Error: {{ error.message }}</div>
+	<div v-else>Welcome, {{ user?.name }}</div>
 </template>
 ```
 
@@ -160,7 +165,7 @@ if (props.immediate) {
 </script>
 
 <template>
-  <slot />
+	<slot />
 </template>
 ```
 
@@ -168,12 +173,12 @@ Usage:
 
 ```vue
 <template>
-  <AsyncDataProvider
-    :fetch-fn="() => api.getUser(userId)"
-    provide-key="userData"
-  >
-    <UserProfile />
-  </AsyncDataProvider>
+	<AsyncDataProvider
+		:fetch-fn="() => api.getUser(userId)"
+		provide-key="userData"
+	>
+		<UserProfile />
+	</AsyncDataProvider>
 </template>
 ```
 
@@ -190,20 +195,20 @@ Vue's `provide()` relies on the current component instance context, which is onl
 You can verify if setup context is available:
 
 ```js
-import { getCurrentInstance } from 'vue'
+import { getCurrentInstance } from "vue";
 
 function debugProvide(key, value) {
-  const instance = getCurrentInstance()
+	const instance = getCurrentInstance();
 
-  if (!instance) {
-    console.error(
-      `provide() called outside setup context. ` +
-      `Key: ${String(key)}. This will fail silently.`
-    )
-    return
-  }
+	if (!instance) {
+		console.error(
+			`provide() called outside setup context. ` +
+				`Key: ${String(key)}. This will fail silently.`,
+		);
+		return;
+	}
 
-  provide(key, value)
+	provide(key, value);
 }
 ```
 
@@ -213,23 +218,24 @@ function debugProvide(key, value) {
 
 ```js
 // main.js
-import { createApp } from 'vue'
-import App from './App.vue'
+import { createApp } from "vue";
+import App from "./App.vue";
 
-const app = createApp(App)
+const app = createApp(App);
 
 // This works - app-level provide
-app.provide('appConfig', { version: '1.0.0' })
+app.provide("appConfig", { version: "1.0.0" });
 
 // Even async is OK at app level before mount
-fetchConfig().then(config => {
-  app.provide('apiConfig', config)
-  app.mount('#app')
-})
+fetchConfig().then((config) => {
+	app.provide("apiConfig", config);
+	app.mount("#app");
+});
 ```
 
 But once the app is mounted, `app.provide()` should not be called.
 
 ## Reference
+
 - [Vue.js Composition API - provide()](https://vuejs.org/api/composition-api-dependency-injection.html#provide)
 - [Vue.js Provide/Inject Guide](https://vuejs.org/guide/components/provide-inject.html)

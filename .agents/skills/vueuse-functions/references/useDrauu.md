@@ -1,6 +1,6 @@
 ---
-category: '@Integrations'
----
+
+## category: '@Integrations'
 
 # useDrauu
 
@@ -26,30 +26,30 @@ const { color, size } = toRefs(brush)
 </script>
 
 <template>
-  <svg ref="target" />
+	<svg ref="target" />
 </template>
 ```
 
 ## Type Declarations
 
 ```ts
-export type UseDrauuOptions = Omit<Options, "el">
+export type UseDrauuOptions = Omit<Options, "el">;
 export interface UseDrauuReturn {
-  drauuInstance: Ref<Drauu | undefined>
-  load: (svg: string) => void
-  dump: () => string | undefined
-  clear: () => void
-  cancel: () => void
-  undo: () => boolean | undefined
-  redo: () => boolean | undefined
-  canUndo: ShallowRef<boolean>
-  canRedo: ShallowRef<boolean>
-  brush: Ref<Brush>
-  onChanged: EventHookOn
-  onCommitted: EventHookOn
-  onStart: EventHookOn
-  onEnd: EventHookOn
-  onCanceled: EventHookOn
+	drauuInstance: Ref<Drauu | undefined>;
+	load: (svg: string) => void;
+	dump: () => string | undefined;
+	clear: () => void;
+	cancel: () => void;
+	undo: () => boolean | undefined;
+	redo: () => boolean | undefined;
+	canUndo: ShallowRef<boolean>;
+	canRedo: ShallowRef<boolean>;
+	brush: Ref<Brush>;
+	onChanged: EventHookOn;
+	onCommitted: EventHookOn;
+	onStart: EventHookOn;
+	onEnd: EventHookOn;
+	onCanceled: EventHookOn;
 }
 /**
  * Reactive drauu
@@ -59,7 +59,7 @@ export interface UseDrauuReturn {
  * @param options Drauu Options
  */
 export declare function useDrauu(
-  target: MaybeComputedElementRef,
-  options?: UseDrauuOptions,
-): UseDrauuReturn
+	target: MaybeComputedElementRef,
+	options?: UseDrauuOptions,
+): UseDrauuReturn;
 ```

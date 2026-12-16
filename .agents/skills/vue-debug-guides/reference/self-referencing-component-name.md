@@ -1,4 +1,5 @@
 ---
+
 title: Self-Referencing Components Use Filename as Implicit Name
 impact: LOW
 impactDescription: Understanding this avoids confusion with recursive components
@@ -17,6 +18,7 @@ tags: [vue3, component-registration, self-reference, recursive-components, sfc]
 - [ ] For clarity in recursive components, consider explicit naming
 
 **Example:**
+
 ```vue
 <!-- TreeItem.vue -->
 <script setup>
@@ -26,15 +28,11 @@ defineProps({
 </script>
 
 <template>
-  <div class="tree-item">
-    <span>{{ item.name }}</span>
-    <!-- Self-reference using filename -->
-    <TreeItem
-      v-for="child in item.children"
-      :key="child.id"
-      :item="child"
-    />
-  </div>
+	<div class="tree-item">
+		<span>{{ item.name }}</span>
+		<!-- Self-reference using filename -->
+		<TreeItem v-for="child in item.children" :key="child.id" :item="child" />
+	</div>
 </template>
 ```
 
@@ -47,17 +45,17 @@ defineProps({
 </script>
 
 <template>
-  <div class="comment">
-    <p>{{ comment.text }}</p>
-    <div class="replies" v-if="comment.replies?.length">
-      <!-- Self-reference for nested replies -->
-      <Comment
-        v-for="reply in comment.replies"
-        :key="reply.id"
-        :comment="reply"
-      />
-    </div>
-  </div>
+	<div class="comment">
+		<p>{{ comment.text }}</p>
+		<div class="replies" v-if="comment.replies?.length">
+			<!-- Self-reference for nested replies -->
+			<Comment
+				v-for="reply in comment.replies"
+				:key="reply.id"
+				:comment="reply"
+			/>
+		</div>
+	</div>
 </template>
 ```
 
@@ -71,8 +69,8 @@ import FooBar from './different/FooBar.vue'
 </script>
 
 <template>
-  <!-- This renders the IMPORTED FooBar, not this file -->
-  <FooBar />
+	<!-- This renders the IMPORTED FooBar, not this file -->
+	<FooBar />
 </template>
 ```
 
@@ -87,10 +85,10 @@ import OtherFooBar from './different/FooBar.vue'
 </script>
 
 <template>
-  <OtherFooBar />
-  <!-- FooBar still refers to self (this file) because
+	<OtherFooBar />
+	<!-- FooBar still refers to self (this file) because
        the import was aliased -->
-  <FooBar />
+	<FooBar />
 </template>
 ```
 
@@ -108,12 +106,12 @@ export default {
 </script>
 
 <template>
-  <ul>
-    <li v-for="item in items" :key="item.id">
-      {{ item.name }}
-      <RecursiveList v-if="item.children" :items="item.children" />
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" :key="item.id">
+			{{ item.name }}
+			<RecursiveList v-if="item.children" :items="item.children" />
+		</li>
+	</ul>
 </template>
 ```
 
@@ -137,21 +135,22 @@ defineProps({
 </script>
 
 <template>
-  <div class="node">
-    {{ node.name }}
-    <!-- Guard against infinite recursion -->
-    <template v-if="node.children && currentDepth < maxDepth">
-      <TreeNode
-        v-for="child in node.children"
-        :key="child.id"
-        :node="child"
-        :max-depth="maxDepth"
-        :current-depth="currentDepth + 1"
-      />
-    </template>
-  </div>
+	<div class="node">
+		{{ node.name }}
+		<!-- Guard against infinite recursion -->
+		<template v-if="node.children && currentDepth < maxDepth">
+			<TreeNode
+				v-for="child in node.children"
+				:key="child.id"
+				:node="child"
+				:max-depth="maxDepth"
+				:current-depth="currentDepth + 1"
+			/>
+		</template>
+	</div>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Component Registration](https://vuejs.org/guide/components/registration.html)

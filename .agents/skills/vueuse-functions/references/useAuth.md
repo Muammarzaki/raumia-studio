@@ -1,6 +1,6 @@
 ---
-category: '@Firebase'
----
+
+## category: '@Firebase'
 
 # useAuth
 
@@ -23,12 +23,10 @@ const signIn = () => signInWithPopup(auth, new GoogleAuthProvider())
 </script>
 
 <template>
-  <pre v-if="isAuthenticated">{{ user }}</pre>
-  <div v-else>
-    <button @click="signIn">
-      Sign In with Google
-    </button>
-  </div>
+	<pre v-if="isAuthenticated">{{ user }}</pre>
+	<div v-else>
+		<button @click="signIn">Sign In with Google</button>
+	</div>
 </template>
 ```
 
@@ -45,8 +43,8 @@ The composable automatically updates when the user's ID token changes (including
 
 ```ts
 export interface UseFirebaseAuthOptions {
-  isAuthenticated: ComputedRef<boolean>
-  user: Ref<User | null>
+	isAuthenticated: ComputedRef<boolean>;
+	user: Ref<User | null>;
 }
 /**
  * Reactive Firebase Auth binding
@@ -56,68 +54,68 @@ export interface UseFirebaseAuthOptions {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useAuth(auth: Auth): {
-  isAuthenticated: ComputedRef<boolean>
-  user: Ref<
-    {
-      readonly emailVerified: boolean
-      readonly isAnonymous: boolean
-      readonly metadata: {
-        readonly creationTime?: string | undefined
-        readonly lastSignInTime?: string | undefined
-      }
-      readonly providerData: {
-        readonly displayName: string | null
-        readonly email: string | null
-        readonly phoneNumber: string | null
-        readonly photoURL: string | null
-        readonly providerId: string
-        readonly uid: string
-      }[]
-      readonly refreshToken: string
-      readonly tenantId: string | null
-      delete: () => Promise<void>
-      getIdToken: (forceRefresh?: boolean) => Promise<string>
-      getIdTokenResult: (forceRefresh?: boolean) => Promise<IdTokenResult>
-      reload: () => Promise<void>
-      toJSON: () => object
-      readonly displayName: string | null
-      readonly email: string | null
-      readonly phoneNumber: string | null
-      readonly photoURL: string | null
-      readonly providerId: string
-      readonly uid: string
-    } | null,
-    | User
-    | {
-        readonly emailVerified: boolean
-        readonly isAnonymous: boolean
-        readonly metadata: {
-          readonly creationTime?: string | undefined
-          readonly lastSignInTime?: string | undefined
-        }
-        readonly providerData: {
-          readonly displayName: string | null
-          readonly email: string | null
-          readonly phoneNumber: string | null
-          readonly photoURL: string | null
-          readonly providerId: string
-          readonly uid: string
-        }[]
-        readonly refreshToken: string
-        readonly tenantId: string | null
-        delete: () => Promise<void>
-        getIdToken: (forceRefresh?: boolean) => Promise<string>
-        getIdTokenResult: (forceRefresh?: boolean) => Promise<IdTokenResult>
-        reload: () => Promise<void>
-        toJSON: () => object
-        readonly displayName: string | null
-        readonly email: string | null
-        readonly phoneNumber: string | null
-        readonly photoURL: string | null
-        readonly providerId: string
-        readonly uid: string
-      }
-    | null
-  >
-}
+	isAuthenticated: ComputedRef<boolean>;
+	user: Ref<
+		{
+			readonly emailVerified: boolean;
+			readonly isAnonymous: boolean;
+			readonly metadata: {
+				readonly creationTime?: string | undefined;
+				readonly lastSignInTime?: string | undefined;
+			};
+			readonly providerData: {
+				readonly displayName: string | null;
+				readonly email: string | null;
+				readonly phoneNumber: string | null;
+				readonly photoURL: string | null;
+				readonly providerId: string;
+				readonly uid: string;
+			}[];
+			readonly refreshToken: string;
+			readonly tenantId: string | null;
+			delete: () => Promise<void>;
+			getIdToken: (forceRefresh?: boolean) => Promise<string>;
+			getIdTokenResult: (forceRefresh?: boolean) => Promise<IdTokenResult>;
+			reload: () => Promise<void>;
+			toJSON: () => object;
+			readonly displayName: string | null;
+			readonly email: string | null;
+			readonly phoneNumber: string | null;
+			readonly photoURL: string | null;
+			readonly providerId: string;
+			readonly uid: string;
+		} | null,
+		| User
+		| {
+				readonly emailVerified: boolean;
+				readonly isAnonymous: boolean;
+				readonly metadata: {
+					readonly creationTime?: string | undefined;
+					readonly lastSignInTime?: string | undefined;
+				};
+				readonly providerData: {
+					readonly displayName: string | null;
+					readonly email: string | null;
+					readonly phoneNumber: string | null;
+					readonly photoURL: string | null;
+					readonly providerId: string;
+					readonly uid: string;
+				}[];
+				readonly refreshToken: string;
+				readonly tenantId: string | null;
+				delete: () => Promise<void>;
+				getIdToken: (forceRefresh?: boolean) => Promise<string>;
+				getIdTokenResult: (forceRefresh?: boolean) => Promise<IdTokenResult>;
+				reload: () => Promise<void>;
+				toJSON: () => object;
+				readonly displayName: string | null;
+				readonly email: string | null;
+				readonly phoneNumber: string | null;
+				readonly photoURL: string | null;
+				readonly providerId: string;
+				readonly uid: string;
+		  }
+		| null
+	>;
+};
 ```

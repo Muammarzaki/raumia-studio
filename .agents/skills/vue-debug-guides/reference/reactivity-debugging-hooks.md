@@ -1,4 +1,5 @@
 ---
+
 title: Use Debug Hooks to Trace Reactivity Issues
 impact: MEDIUM
 impactDescription: Debug hooks help identify which dependencies trigger re-renders and watcher executions
@@ -22,58 +23,68 @@ Debug hooks only work in development mode and are stripped in production builds.
 > **Note:** `onTrack` and `onTrigger` are development-only hooks. They are stripped from production builds and may not fire in test environments (e.g., Vitest, Jest) depending on how Vue is bundled. If you need to verify reactivity behavior in tests, use direct assertions on reactive state changes rather than relying on these debug callbacks.
 
 **Debugging computed properties:**
-```javascript
-import { ref, computed } from 'vue'
 
-const count = ref(0)
+```javascript
+import { ref, computed } from "vue";
+
+const count = ref(0);
 const doubled = computed(() => count.value * 2, {
-  onTrack(event) {
-    // Called when a dependency is tracked
-    // event.target = the reactive object
-    // event.key = the property being accessed
-    debugger
-    console.log('Tracking:', event)
-  },
-  onTrigger(event) {
-    // Called when a dependency mutation triggers re-computation
-    debugger
-    console.log('Triggered by:', event)
-  }
-})
+	onTrack(event) {
+		// Called when a dependency is tracked
+		// event.target = the reactive object
+		// event.key = the property being accessed
+		debugger;
+		console.log("Tracking:", event);
+	},
+	onTrigger(event) {
+		// Called when a dependency mutation triggers re-computation
+		debugger;
+		console.log("Triggered by:", event);
+	},
+});
 ```
 
 **Debugging watchers:**
-```javascript
-import { ref, watch, watchEffect } from 'vue'
 
-const source = ref(0)
+```javascript
+import { ref, watch, watchEffect } from "vue";
+
+const source = ref(0);
 
 // With watch()
-watch(source, (newVal, oldVal) => {
-  console.log('Changed:', oldVal, '->', newVal)
-}, {
-  onTrack(e) {
-    debugger // Pause to see what's being tracked
-  },
-  onTrigger(e) {
-    debugger // Pause to see what triggered the watcher
-  }
-})
+watch(
+	source,
+	(newVal, oldVal) => {
+		console.log("Changed:", oldVal, "->", newVal);
+	},
+	{
+		onTrack(e) {
+			debugger; // Pause to see what's being tracked
+		},
+		onTrigger(e) {
+			debugger; // Pause to see what triggered the watcher
+		},
+	},
+);
 
 // With watchEffect()
-watchEffect(() => {
-  console.log('Source is:', source.value)
-}, {
-  onTrack(e) {
-    console.log('Tracking dependency:', e.key)
-  },
-  onTrigger(e) {
-    console.log('Triggered by:', e.key, 'mutation')
-  }
-})
+watchEffect(
+	() => {
+		console.log("Source is:", source.value);
+	},
+	{
+		onTrack(e) {
+			console.log("Tracking dependency:", e.key);
+		},
+		onTrigger(e) {
+			console.log("Triggered by:", e.key, "mutation");
+		},
+	},
+);
 ```
 
 **Debugging component renders:**
+
 ```vue
 <script setup>
 import { onRenderTracked, onRenderTriggered, ref } from 'vue'
@@ -97,23 +108,25 @@ onRenderTriggered((event) => {
 ```
 
 **Options API equivalent:**
+
 ```javascript
 export default {
-  data() {
-    return { count: 0 }
-  },
-  renderTracked(event) {
-    console.log('Dependency tracked during render:', event)
-    debugger
-  },
-  renderTriggered(event) {
-    console.log('Re-render triggered by:', event)
-    debugger
-  }
-}
+	data() {
+		return { count: 0 };
+	},
+	renderTracked(event) {
+		console.log("Dependency tracked during render:", event);
+		debugger;
+	},
+	renderTriggered(event) {
+		console.log("Re-render triggered by:", event);
+		debugger;
+	},
+};
 ```
 
 **Debug event properties:**
+
 ```javascript
 // The event object contains:
 {
@@ -127,6 +140,7 @@ export default {
 ```
 
 ## Reference
+
 - [Vue.js Reactivity in Depth - Debugging](https://vuejs.org/guide/extras/reactivity-in-depth.html#reactivity-debugging)
 - [Vue.js computed() API](https://vuejs.org/api/reactivity-core.html#computed)
 - [Vue.js onRenderTracked()](https://vuejs.org/api/composition-api-lifecycle.html#onrendertracked)

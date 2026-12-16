@@ -9,11 +9,17 @@ Nuxt UI automatically registers `@nuxt/icon`, `@nuxt/fonts`, and `@nuxtjs/color-
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
-  icon: { /* @nuxt/icon options */ },
-  fonts: { /* @nuxt/fonts options */ },
-  colorMode: { /* @nuxtjs/color-mode options */ }
-})
+	modules: ["@nuxt/ui"],
+	icon: {
+		/* @nuxt/icon options */
+	},
+	fonts: {
+		/* @nuxt/fonts options */
+	},
+	colorMode: {
+		/* @nuxtjs/color-mode options */
+	},
+});
 ```
 
 Disable any of them: `ui: { fonts: false }`, `ui: { colorMode: false }`.
@@ -25,8 +31,8 @@ When using `@nuxt/content`, it **must** come after `@nuxt/ui` in the `modules` a
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxt/content']
-})
+	modules: ["@nuxt/ui", "@nuxt/content"],
+});
 ```
 
 Add `@source` in your CSS so Tailwind generates classes used in markdown/MDC:
@@ -42,12 +48,12 @@ Add `@source` in your CSS so Tailwind generates classes used in markdown/MDC:
 Use `mapContentNavigation` to transform content navigation for components like `UBreadcrumb`:
 
 ```ts
-import { mapContentNavigation } from '@nuxt/ui/utils/content'
-import { findPageBreadcrumb } from '@nuxt/content/utils'
+import { mapContentNavigation } from "@nuxt/ui/utils/content";
+import { findPageBreadcrumb } from "@nuxt/content/utils";
 
 const breadcrumb = computed(() =>
-  mapContentNavigation(findPageBreadcrumb(navigation.value, page.value?.path))
-)
+	mapContentNavigation(findPageBreadcrumb(navigation.value, page.value?.path)),
+);
 ```
 
 ## IDE setup
@@ -56,16 +62,17 @@ Recommended `.vscode/settings.json` for Tailwind IntelliSense autocomplete with 
 
 ```json
 {
-  "files.associations": { "*.css": "tailwindcss" },
-  "editor.quickSuggestions": { "strings": "on" },
-  "tailwindCSS.classAttributes": ["class", "ui"],
-  "tailwindCSS.classFunctions": ["defineAppConfig"]
+	"files.associations": { "*.css": "tailwindcss" },
+	"editor.quickSuggestions": { "strings": "on" },
+	"tailwindCSS.classAttributes": ["class", "ui"],
+	"tailwindCSS.classFunctions": ["defineAppConfig"]
 }
 ```
 
 ## UApp wrapper
 
 Always wrap your app in `UApp` — it provides:
+
 - Toast container (`useToast`)
 - Tooltip provider
 - Programmatic overlay context (`useOverlay`)
@@ -99,13 +106,15 @@ Custom local collections (Nuxt only):
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  icon: {
-    customCollections: [{
-      prefix: 'custom',
-      dir: './app/assets/icons'
-    }]
-  }
-})
+	icon: {
+		customCollections: [
+			{
+				prefix: "custom",
+				dir: "./app/assets/icons",
+			},
+		],
+	},
+});
 ```
 
 ### Default icon overrides
@@ -115,35 +124,35 @@ Components like `Modal`, `Select`, `Accordion`, etc. use default icons from `app
 ```ts
 // app.config.ts
 export default defineAppConfig({
-  ui: {
-    icons: {
-      loading: 'i-lucide-refresh-cw',
-      close: 'i-lucide-x',
-      check: 'i-lucide-check',
-      chevronDown: 'i-lucide-chevron-down',
-      chevronRight: 'i-lucide-chevron-right',
-      arrowLeft: 'i-lucide-arrow-left',
-      arrowRight: 'i-lucide-arrow-right'
-    }
-  }
-})
+	ui: {
+		icons: {
+			loading: "i-lucide-refresh-cw",
+			close: "i-lucide-x",
+			check: "i-lucide-check",
+			chevronDown: "i-lucide-chevron-down",
+			chevronRight: "i-lucide-chevron-right",
+			arrowLeft: "i-lucide-arrow-left",
+			arrowRight: "i-lucide-arrow-right",
+		},
+	},
+});
 ```
 
 ## Slot patterns
 
 Most components follow consistent slot naming:
 
-| Slot | Used by | Purpose |
-|---|---|---|
-| `#header` | Card, Modal, Slideover, DashboardPanel | Top section |
-| `#body` | DashboardPanel | Scrollable content area |
-| `#footer` | Card, Modal, Slideover, DashboardPanel | Bottom section |
-| `#left` | Page, DashboardNavbar | Left sidebar or content |
-| `#right` | Page, DashboardNavbar, Header | Right sidebar or content |
-| `#leading` | Input, Button, Alert | Before main content (icon area) |
-| `#trailing` | Input, Button | After main content (icon area) |
-| `#content` | Modal, Slideover, Popover, Tooltip | Full content override |
-| `#default` | Most components | Main content area |
+| Slot        | Used by                                | Purpose                         |
+| ----------- | -------------------------------------- | ------------------------------- |
+| `#header`   | Card, Modal, Slideover, DashboardPanel | Top section                     |
+| `#body`     | DashboardPanel                         | Scrollable content area         |
+| `#footer`   | Card, Modal, Slideover, DashboardPanel | Bottom section                  |
+| `#left`     | Page, DashboardNavbar                  | Left sidebar or content         |
+| `#right`    | Page, DashboardNavbar, Header          | Right sidebar or content        |
+| `#leading`  | Input, Button, Alert                   | Before main content (icon area) |
+| `#trailing` | Input, Button                          | After main content (icon area)  |
+| `#content`  | Modal, Slideover, Popover, Tooltip     | Full content override           |
+| `#default`  | Most components                        | Main content area               |
 
 ## Items arrays
 
@@ -153,23 +162,21 @@ Many components accept an `items` prop. Two patterns:
 
 ```ts
 const items = [
-  { label: 'Edit', icon: 'i-lucide-pencil' },
-  { label: 'Delete', icon: 'i-lucide-trash', color: 'error' }
-]
+	{ label: "Edit", icon: "i-lucide-pencil" },
+	{ label: "Delete", icon: "i-lucide-trash", color: "error" },
+];
 ```
 
 **Nested array** — groups with automatic separators between them:
 
 ```ts
 const items = [
-  [
-    { label: 'Edit', icon: 'i-lucide-pencil' },
-    { label: 'Duplicate', icon: 'i-lucide-copy' }
-  ],
-  [
-    { label: 'Delete', icon: 'i-lucide-trash', color: 'error' }
-  ]
-]
+	[
+		{ label: "Edit", icon: "i-lucide-pencil" },
+		{ label: "Duplicate", icon: "i-lucide-copy" },
+	],
+	[{ label: "Delete", icon: "i-lucide-trash", color: "error" }],
+];
 ```
 
 Components supporting nested arrays: `UDropdownMenu`, `UContextMenu`, `UNavigationMenu`.
@@ -180,19 +187,19 @@ Components supporting nested arrays: `UDropdownMenu`, `UContextMenu`, `UNavigati
 ### useToast
 
 ```ts
-const toast = useToast()
+const toast = useToast();
 
 toast.add({
-  title: 'Success',
-  description: 'Item saved',
-  color: 'success',
-  icon: 'i-lucide-check-circle',
-  duration: 5000,
-  actions: [{ label: 'Undo', onClick: () => {} }]
-})
+	title: "Success",
+	description: "Item saved",
+	color: "success",
+	icon: "i-lucide-check-circle",
+	duration: 5000,
+	actions: [{ label: "Undo", onClick: () => {} }],
+});
 
-toast.remove('toast-id')
-toast.clear()
+toast.remove("toast-id");
+toast.clear();
 ```
 
 ### useOverlay
@@ -200,23 +207,25 @@ toast.clear()
 Programmatic modals, slideovers, drawers — no template `v-model` needed. See [overlays recipe](../recipes/overlays.md) for full patterns.
 
 ```ts
-const overlay = useOverlay()
-const modal = overlay.create(MyComponent)
-const instance = modal.open({ title: 'Confirm?' })
-if (await instance.result) { /* confirmed */ }
+const overlay = useOverlay();
+const modal = overlay.create(MyComponent);
+const instance = modal.open({ title: "Confirm?" });
+if (await instance.result) {
+	/* confirmed */
+}
 ```
 
 ### defineShortcuts
 
 ```ts
 defineShortcuts({
-  meta_k: () => openSearch(),
-  escape: () => close(),
-  meta_enter: {
-    handler: () => submit(),
-    whenever: [isFormValid]
-  }
-})
+	meta_k: () => openSearch(),
+	escape: () => close(),
+	meta_enter: {
+		handler: () => submit(),
+		whenever: [isFormValid],
+	},
+});
 ```
 
 Keys: `meta` (Cmd/Ctrl), `ctrl`, `alt`, `shift`. Separator: `_`.
@@ -227,11 +236,11 @@ Wire up keyboard shortcuts from menu items:
 
 ```ts
 const items = [
-  { label: 'New file', kbds: ['meta', 'n'], onSelect: () => newFile() },
-  { label: 'Save', kbds: ['meta', 's'], onSelect: () => save() }
-]
+	{ label: "New file", kbds: ["meta", "n"], onSelect: () => newFile() },
+	{ label: "Save", kbds: ["meta", "s"], onSelect: () => save() },
+];
 
-defineShortcuts(extractShortcuts(items))
+defineShortcuts(extractShortcuts(items));
 ```
 
 ### Internationalization (i18n)
@@ -246,9 +255,9 @@ import { fr } from '@nuxt/ui/locale'
 </script>
 
 <template>
-  <UApp :locale="fr">
-    <NuxtPage />
-  </UApp>
+	<UApp :locale="fr">
+		<NuxtPage />
+	</UApp>
 </template>
 ```
 
@@ -257,29 +266,29 @@ import { fr } from '@nuxt/ui/locale'
 `extendLocale` is auto-imported. Override specific messages or the `code` (affects date/time formatting in Calendar, InputDate, InputTime):
 
 ```ts
-import { en } from '@nuxt/ui/locale'
+import { en } from "@nuxt/ui/locale";
 
 const locale = extendLocale(en, {
-  code: 'en-AU',
-  messages: {
-    commandPalette: { placeholder: 'Search a component...' }
-  }
-})
+	code: "en-AU",
+	messages: {
+		commandPalette: { placeholder: "Search a component..." },
+	},
+});
 ```
 
 #### Custom locale from scratch
 
 ```ts
-import type { Messages } from '@nuxt/ui'
+import type { Messages } from "@nuxt/ui";
 
 const locale = defineLocale<Messages>({
-  name: 'My locale',
-  code: 'en',
-  dir: 'ltr',
-  messages: {
-    // all component message keys
-  }
-})
+	name: "My locale",
+	code: "en",
+	dir: "ltr",
+	messages: {
+		// all component message keys
+	},
+});
 ```
 
 #### Dynamic locale with @nuxtjs/i18n
@@ -287,15 +296,15 @@ const locale = defineLocale<Messages>({
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxtjs/i18n'],
-  i18n: {
-    locales: [
-      { code: 'en', language: 'en', name: 'English' },
-      { code: 'fr', language: 'fr', name: 'Français' },
-      { code: 'ar', language: 'ar', dir: 'rtl', name: 'العربية' }
-    ]
-  }
-})
+	modules: ["@nuxt/ui", "@nuxtjs/i18n"],
+	i18n: {
+		locales: [
+			{ code: "en", language: "en", name: "English" },
+			{ code: "fr", language: "fr", name: "Français" },
+			{ code: "ar", language: "ar", dir: "rtl", name: "العربية" },
+		],
+	},
+});
 ```
 
 ```vue
@@ -308,9 +317,9 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+	<UApp>
+		<NuxtPage />
+	</UApp>
 </template>
 ```
 
@@ -319,6 +328,7 @@ With `@nuxtjs/i18n` installed, `UApp` follows the current i18n locale and only b
 ## Color mode
 
 Nuxt UI registers `@nuxtjs/color-mode` automatically. Built-in components for switching:
+
 - `UColorModeButton` — single button toggle (light/dark)
 - `UColorModeSwitch` — toggle switch
 - `UColorModeSelect` — dropdown with system/light/dark options
@@ -338,12 +348,12 @@ const isDark = computed({
 </script>
 
 <template>
-  <ClientOnly>
-    <USwitch v-model="isDark" />
-    <template #fallback>
-      <div class="size-8" />
-    </template>
-  </ClientOnly>
+	<ClientOnly>
+		<USwitch v-model="isDark" />
+		<template #fallback>
+			<div class="size-8" />
+		</template>
+	</ClientOnly>
 </template>
 ```
 

@@ -1,4 +1,5 @@
 ---
+
 title: Use Deep Selectors for Styling Child Component Elements
 impact: HIGH
 impactDescription: Scoped styles cannot target elements inside child components without deep selectors, leading to silently broken styles
@@ -18,11 +19,12 @@ tags: [vue3, sfc, scoped-css, deep-selector, child-components]
 - [ ] Consider using unscoped styles or CSS modules for heavily nested styling
 
 **Problematic Code:**
+
 ```vue
 <template>
-  <div class="container">
-    <ThirdPartyDatePicker />
-  </div>
+	<div class="container">
+		<ThirdPartyDatePicker />
+	</div>
 </template>
 
 <style scoped>
@@ -38,11 +40,12 @@ tags: [vue3, sfc, scoped-css, deep-selector, child-components]
 ```
 
 **Correct Code:**
+
 ```vue
 <template>
-  <div class="container">
-    <ThirdPartyDatePicker />
-  </div>
+	<div class="container">
+		<ThirdPartyDatePicker />
+	</div>
 </template>
 
 <style scoped>
@@ -121,7 +124,7 @@ Note: A child component's root element IS affected by parent scoped CSS. This is
 ```vue
 <!-- Parent.vue -->
 <template>
-  <ChildComponent class="styled-child" />
+	<ChildComponent class="styled-child" />
 </template>
 
 <style scoped>
@@ -152,5 +155,6 @@ Using `:deep()` with element selectors can be slower:
 ```
 
 ## Reference
+
 - [Vue.js Scoped CSS - Deep Selectors](https://vuejs.org/api/sfc-css-features.html#deep-selectors)
 - [Vue Loader Scoped CSS](https://vue-loader.vuejs.org/guide/scoped-css.html)

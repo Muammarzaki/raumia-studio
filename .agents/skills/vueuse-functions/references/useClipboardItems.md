@@ -1,7 +1,10 @@
 ---
+
 category: Browser
 related:
-  - useClipboard
+
+- useClipboard
+
 ---
 
 # useClipboardItems
@@ -29,52 +32,47 @@ const { content, copy, copied, isSupported } = useClipboardItems({ source })
 </script>
 
 <template>
-  <div v-if="isSupported">
-    <button @click="copy(source)">
-      <!-- by default, `copied` will be reset in 1.5s -->
-      <span v-if="!copied">Copy</span>
-      <span v-else>Copied!</span>
-    </button>
-    <p>
-      Current copied: <code>{{ content || 'none' }}</code>
-    </p>
-  </div>
-  <p v-else>
-    Your browser does not support Clipboard API
-  </p>
+	<div v-if="isSupported">
+		<button @click="copy(source)">
+			<!-- by default, `copied` will be reset in 1.5s -->
+			<span v-if="!copied">Copy</span>
+			<span v-else>Copied!</span>
+		</button>
+		<p>Current copied: <code>{{ content || 'none' }}</code></p>
+	</div>
+	<p v-else>Your browser does not support Clipboard API</p>
 </template>
 ```
 
 ## Type Declarations
 
 ```ts
-export interface UseClipboardItemsOptions<
-  Source,
-> extends ConfigurableNavigator {
-  /**
-   * Enabled reading for clipboard
-   *
-   * @default false
-   */
-  read?: boolean
-  /**
-   * Copy source
-   */
-  source?: Source
-  /**
-   * Milliseconds to reset state of `copied` ref
-   *
-   * @default 1500
-   */
-  copiedDuring?: number
+export interface UseClipboardItemsOptions<Source>
+	extends ConfigurableNavigator {
+	/**
+	 * Enabled reading for clipboard
+	 *
+	 * @default false
+	 */
+	read?: boolean;
+	/**
+	 * Copy source
+	 */
+	source?: Source;
+	/**
+	 * Milliseconds to reset state of `copied` ref
+	 *
+	 * @default 1500
+	 */
+	copiedDuring?: number;
 }
 export interface UseClipboardItemsReturn<Optional> extends Supportable {
-  content: Readonly<Ref<ClipboardItems>>
-  copied: Readonly<ShallowRef<boolean>>
-  copy: Optional extends true
-    ? (content?: ClipboardItems) => Promise<void>
-    : (text: ClipboardItems) => Promise<void>
-  read: () => void
+	content: Readonly<Ref<ClipboardItems>>;
+	copied: Readonly<ShallowRef<boolean>>;
+	copy: Optional extends true
+		? (content?: ClipboardItems) => Promise<void>
+		: (text: ClipboardItems) => Promise<void>;
+	read: () => void;
 }
 /**
  * Reactive Clipboard API.
@@ -85,9 +83,9 @@ export interface UseClipboardItemsReturn<Optional> extends Supportable {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useClipboardItems(
-  options?: UseClipboardItemsOptions<undefined>,
-): UseClipboardItemsReturn<false>
+	options?: UseClipboardItemsOptions<undefined>,
+): UseClipboardItemsReturn<false>;
 export declare function useClipboardItems(
-  options: UseClipboardItemsOptions<MaybeRefOrGetter<ClipboardItems>>,
-): UseClipboardItemsReturn<true>
+	options: UseClipboardItemsOptions<MaybeRefOrGetter<ClipboardItems>>,
+): UseClipboardItemsReturn<true>;
 ```

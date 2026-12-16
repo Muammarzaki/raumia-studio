@@ -1,4 +1,5 @@
 ---
+
 title: Ensure All Dependencies Are Accessed in Computed Properties
 impact: HIGH
 impactDescription: Conditional logic can prevent dependency tracking causing stale computed values
@@ -20,6 +21,7 @@ This is a subtle but common source of bugs, especially with short-circuit evalua
 - [ ] Test computed properties with different initial states
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -59,6 +61,7 @@ const canEdit = computed(() => {
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -116,12 +119,13 @@ Vue's reactivity system works by tracking which reactive properties are accessed
 // 4. Stop tracking
 
 const computed = computed(() => {
-  // Vue starts tracking here
-  if (conditionA.value) {      // conditionA is tracked
-    return valueB.value        // valueB is ONLY tracked if conditionA is true
-  }
-  return 'default'             // If conditionA is false, valueB is NOT tracked!
-})
+	// Vue starts tracking here
+	if (conditionA.value) {
+		// conditionA is tracked
+		return valueB.value; // valueB is ONLY tracked if conditionA is true
+	}
+	return "default"; // If conditionA is false, valueB is NOT tracked!
+});
 ```
 
 ## Pattern: Destructure All Dependencies First
@@ -129,19 +133,20 @@ const computed = computed(() => {
 ```javascript
 // GOOD PATTERN: Destructure/access everything at the top
 const result = computed(() => {
-  // Access all potential dependencies
-  const { user, settings, items } = toRefs(store)
-  const userVal = user.value
-  const settingsVal = settings.value
-  const itemsVal = items.value
+	// Access all potential dependencies
+	const { user, settings, items } = toRefs(store);
+	const userVal = user.value;
+	const settingsVal = settings.value;
+	const itemsVal = items.value;
 
-  // Now use conditional logic safely
-  if (!userVal) return []
-  if (!settingsVal.enabled) return []
-  return itemsVal.filter(i => i.active)
-})
+	// Now use conditional logic safely
+	if (!userVal) return [];
+	if (!settingsVal.enabled) return [];
+	return itemsVal.filter((i) => i.active);
+});
 ```
 
 ## Reference
+
 - [Vue.js Reactivity in Depth](https://vuejs.org/guide/extras/reactivity-in-depth.html)
 - [GitHub Discussion: Dependency collection gotcha with conditionals](https://github.com/vuejs/Discussion/issues/15)

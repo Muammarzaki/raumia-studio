@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useBattery
 
@@ -9,9 +9,10 @@ Reactive [Battery Status API](https://developer.mozilla.org/en-US/docs/Web/API/B
 ## Usage
 
 ```ts
-import { useBattery } from '@vueuse/core'
+import { useBattery } from "@vueuse/core";
 
-const { isSupported, charging, chargingTime, dischargingTime, level } = useBattery()
+const { isSupported, charging, chargingTime, dischargingTime, level } =
+	useBattery();
 ```
 
 | State           | Type      | Description                                                       |
@@ -39,15 +40,13 @@ Our applications normally are not empathetic to battery level, we can make a few
 
 ```vue
 <template>
-  <UseBattery v-slot="{ isSupported, charging, level }">
-    <div v-if="isSupported">
-      <p>Is Charging: {{ charging }}</p>
-      <p>Battery Level: {{ (level * 100).toFixed(0) }}%</p>
-    </div>
-    <div v-else>
-      Battery API not supported
-    </div>
-  </UseBattery>
+	<UseBattery v-slot="{ isSupported, charging, level }">
+		<div v-if="isSupported">
+			<p>Is Charging: {{ charging }}</p>
+			<p>Battery Level: {{ (level * 100).toFixed(0) }}%</p>
+		</div>
+		<div v-else>Battery API not supported</div>
+	</UseBattery>
 </template>
 ```
 
@@ -60,36 +59,36 @@ Our applications normally are not empathetic to battery level, we can make a few
  */
 export interface UseBatteryOptions extends ConfigurableNavigator {}
 export interface UseBatteryReturn extends Supportable {
-  /**
-   * A Boolean value indicating whether the battery is currently being charged.
-   *
-   * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/charging)
-   */
-  charging: Readonly<ShallowRef<boolean>>
-  /**
-   * A number representing the remaining time in seconds until the battery is fully charged, or 0 if the battery is already fully charged.
-   *
-   * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/chargingTime)
-   */
-  chargingTime: Readonly<ShallowRef<number>>
-  /**
-   * A number representing the remaining time in seconds until the battery is completely discharged and the system suspends.
-   *
-   * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/dischargingTime)
-   */
-  dischargingTime: Readonly<ShallowRef<number>>
-  /**
-   * A number representing the system's battery charge level scaled to a value between 0.0 and 1.0.
-   *
-   * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/level)
-   */
-  level: Readonly<ShallowRef<number>>
+	/**
+	 * A Boolean value indicating whether the battery is currently being charged.
+	 *
+	 * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/charging)
+	 */
+	charging: Readonly<ShallowRef<boolean>>;
+	/**
+	 * A number representing the remaining time in seconds until the battery is fully charged, or 0 if the battery is already fully charged.
+	 *
+	 * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/chargingTime)
+	 */
+	chargingTime: Readonly<ShallowRef<number>>;
+	/**
+	 * A number representing the remaining time in seconds until the battery is completely discharged and the system suspends.
+	 *
+	 * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/dischargingTime)
+	 */
+	dischargingTime: Readonly<ShallowRef<number>>;
+	/**
+	 * A number representing the system's battery charge level scaled to a value between 0.0 and 1.0.
+	 *
+	 * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/BatteryManager/level)
+	 */
+	level: Readonly<ShallowRef<number>>;
 }
 export interface BatteryManager extends EventTarget {
-  readonly charging: boolean
-  readonly chargingTime: number
-  readonly dischargingTime: number
-  readonly level: number
+	readonly charging: boolean;
+	readonly chargingTime: number;
+	readonly dischargingTime: number;
+	readonly level: number;
 }
 /**
  * Reactive Battery Status API.
@@ -99,6 +98,6 @@ export interface BatteryManager extends EventTarget {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useBattery(
-  options?: UseBatteryOptions,
-): UseBatteryReturn
+	options?: UseBatteryOptions,
+): UseBatteryReturn;
 ```

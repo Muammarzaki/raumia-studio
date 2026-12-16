@@ -1,6 +1,6 @@
 ---
-category: '@Integrations'
----
+
+## category: '@Integrations'
 
 # useFocusTrap
 
@@ -28,18 +28,14 @@ const { hasFocus, activate, deactivate } = useFocusTrap(target)
 </script>
 
 <template>
-  <div>
-    <button @click="activate()">
-      Activate
-    </button>
-    <div ref="target">
-      <span>Has Focus: {{ hasFocus }}</span>
-      <input type="text">
-      <button @click="deactivate()">
-        Deactivate
-      </button>
-    </div>
-  </div>
+	<div>
+		<button @click="activate()">Activate</button>
+		<div ref="target">
+			<span>Has Focus: {{ hasFocus }}</span>
+			<input type="text">
+			<button @click="deactivate()">Deactivate</button>
+		</div>
+	</div>
 </template>
 ```
 
@@ -56,23 +52,19 @@ const { hasFocus, activate, deactivate } = useFocusTrap([targetOne, targetTwo])
 </script>
 
 <template>
-  <div>
-    <button @click="activate()">
-      Activate
-    </button>
-    <div ref="targetOne">
-      <span>Has Focus: {{ hasFocus }}</span>
-      <input type="text">
-    </div>
-    ...
-    <div ref="targetTwo">
-      <p>Another target here</p>
-      <input type="text">
-      <button @click="deactivate()">
-        Deactivate
-      </button>
-    </div>
-  </div>
+	<div>
+		<button @click="activate()">Activate</button>
+		<div ref="targetOne">
+			<span>Has Focus: {{ hasFocus }}</span>
+			<input type="text">
+		</div>
+		...
+		<div ref="targetTwo">
+			<p>Another target here</p>
+			<input type="text">
+			<button @click="deactivate()">Deactivate</button>
+		</div>
+	</div>
 </template>
 ```
 
@@ -99,14 +91,10 @@ const { activate } = useFocusTrap(target)
 </script>
 
 <template>
-  <div>
-    <div ref="left" class="left">
-      ...
-    </div>
-    <div ref="right" class="right">
-      ...
-    </div>
-  </div>
+	<div>
+		<div ref="left" class="left">...</div>
+		<div ref="right" class="right">...</div>
+	</div>
 </template>
 ```
 
@@ -122,11 +110,9 @@ const { hasFocus, activate, deactivate } = useFocusTrap(target, { immediate: tru
 </script>
 
 <template>
-  <div>
-    <div ref="target">
-      ...
-    </div>
-  </div>
+	<div>
+		<div ref="target">...</div>
+	</div>
 </template>
 ```
 
@@ -153,15 +139,11 @@ async function reveal() {
 </script>
 
 <template>
-  <div>
-    <div v-if="show" ref="target">
-      ...
-    </div>
+	<div>
+		<div v-if="show" ref="target">...</div>
 
-    <button @click="reveal">
-      Reveal and Focus
-    </button>
-  </div>
+		<button @click="reveal">Reveal and Focus</button>
+	</div>
 </template>
 ```
 
@@ -178,11 +160,9 @@ const show = shallowRef(false)
 </script>
 
 <template>
-  <UseFocusTrap v-if="show" :options="{ immediate: true }">
-    <div class="modal">
-      ...
-    </div>
-  </UseFocusTrap>
+	<UseFocusTrap v-if="show" :options="{ immediate: true }">
+		<div class="modal">...</div>
+	</UseFocusTrap>
 </template>
 ```
 
@@ -190,46 +170,46 @@ const show = shallowRef(false)
 
 ```ts
 export interface UseFocusTrapOptions extends Options {
-  /**
-   * Immediately activate the trap
-   */
-  immediate?: boolean
+	/**
+	 * Immediately activate the trap
+	 */
+	immediate?: boolean;
 }
 export interface UseFocusTrapReturn {
-  /**
-   * Indicates if the focus trap is currently active
-   */
-  hasFocus: ShallowRef<boolean>
-  /**
-   * Indicates if the focus trap is currently paused
-   */
-  isPaused: ShallowRef<boolean>
-  /**
-   * Activate the focus trap
-   *
-   * @see https://github.com/focus-trap/focus-trap#trapactivateactivateoptions
-   * @param opts Activate focus trap options
-   */
-  activate: (opts?: ActivateOptions) => void
-  /**
-   * Deactivate the focus trap
-   *
-   * @see https://github.com/focus-trap/focus-trap#trapdeactivatedeactivateoptions
-   * @param opts Deactivate focus trap options
-   */
-  deactivate: (opts?: DeactivateOptions) => void
-  /**
-   * Pause the focus trap
-   *
-   * @see https://github.com/focus-trap/focus-trap#trappause
-   */
-  pause: Fn
-  /**
-   * Unpauses the focus trap
-   *
-   * @see https://github.com/focus-trap/focus-trap#trapunpause
-   */
-  unpause: Fn
+	/**
+	 * Indicates if the focus trap is currently active
+	 */
+	hasFocus: ShallowRef<boolean>;
+	/**
+	 * Indicates if the focus trap is currently paused
+	 */
+	isPaused: ShallowRef<boolean>;
+	/**
+	 * Activate the focus trap
+	 *
+	 * @see https://github.com/focus-trap/focus-trap#trapactivateactivateoptions
+	 * @param opts Activate focus trap options
+	 */
+	activate: (opts?: ActivateOptions) => void;
+	/**
+	 * Deactivate the focus trap
+	 *
+	 * @see https://github.com/focus-trap/focus-trap#trapdeactivatedeactivateoptions
+	 * @param opts Deactivate focus trap options
+	 */
+	deactivate: (opts?: DeactivateOptions) => void;
+	/**
+	 * Pause the focus trap
+	 *
+	 * @see https://github.com/focus-trap/focus-trap#trappause
+	 */
+	pause: Fn;
+	/**
+	 * Unpauses the focus trap
+	 *
+	 * @see https://github.com/focus-trap/focus-trap#trapunpause
+	 */
+	unpause: Fn;
 }
 /**
  * Reactive focus-trap
@@ -237,9 +217,9 @@ export interface UseFocusTrapReturn {
  * @see https://vueuse.org/useFocusTrap
  */
 export declare function useFocusTrap(
-  target: MaybeRefOrGetter<
-    Arrayable<MaybeRefOrGetter<string> | MaybeComputedElementRef>
-  >,
-  options?: UseFocusTrapOptions,
-): UseFocusTrapReturn
+	target: MaybeRefOrGetter<
+		Arrayable<MaybeRefOrGetter<string> | MaybeComputedElementRef>
+	>,
+	options?: UseFocusTrapOptions,
+): UseFocusTrapReturn;
 ```

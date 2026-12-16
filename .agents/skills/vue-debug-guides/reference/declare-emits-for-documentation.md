@@ -1,4 +1,5 @@
 ---
+
 title: Always Declare Emits for Documentation and Validation
 impact: MEDIUM
 impactDescription: Undeclared emits cause warnings, break TypeScript inference, and prevent event validation
@@ -34,6 +35,7 @@ function handleClick() {
 ```
 
 Vue warns:
+
 ```
 [Vue warn]: Component emitted event "select" but it is neither declared
 in the emits option nor as an "onSelect" prop.
@@ -42,6 +44,7 @@ in the emits option nor as an "onSelect" prop.
 ## Basic Declaration
 
 **Correct - Array syntax:**
+
 ```vue
 <script setup>
 const emit = defineEmits(['submit', 'cancel', 'update'])
@@ -57,21 +60,23 @@ function handleCancel() {
 ```
 
 **Correct - Options API:**
+
 ```js
 export default {
-  emits: ['submit', 'cancel', 'update'],
+	emits: ["submit", "cancel", "update"],
 
-  methods: {
-    handleSubmit() {
-      this.$emit('submit', this.formData)
-    }
-  }
-}
+	methods: {
+		handleSubmit() {
+			this.$emit("submit", this.formData);
+		},
+	},
+};
 ```
 
 ## TypeScript Typed Emits
 
 **Correct - Type-based declaration (recommended for TypeScript):**
+
 ```vue
 <script setup lang="ts">
 interface User {
@@ -95,6 +100,7 @@ emit('unknown') // Error: Unknown event
 ```
 
 **Alternative syntax (Vue 3.3+):**
+
 ```vue
 <script setup lang="ts">
 const emit = defineEmits<{
@@ -110,6 +116,7 @@ const emit = defineEmits<{
 You can validate event payloads at runtime:
 
 **Correct - Validation functions:**
+
 ```vue
 <script setup>
 const emit = defineEmits({
@@ -147,8 +154,8 @@ Without declaration, native event listeners fall through to the root element:
 ```vue
 <!-- ChildComponent.vue - WITHOUT emits declaration -->
 <template>
-  <!-- Native click listener falls through to button -->
-  <button>Click me</button>
+	<!-- Native click listener falls through to button -->
+	<button>Click me</button>
 </template>
 ```
 
@@ -178,6 +185,7 @@ const emit = defineEmits<{
 ### 3. IDE Support
 
 With declarations, your IDE can:
+
 - Autocomplete event names when using the component
 - Show event payload types
 - Warn about typos in event names
@@ -198,15 +206,16 @@ function handleSubmit() {
 </script>
 
 <template>
-  <!-- $emit works in template -->
-  <button @click="$emit('submit', data)">Submit</button>
+	<!-- $emit works in template -->
+	<button @click="$emit('submit', data)">Submit</button>
 
-  <!-- Or use the declared emit function -->
-  <button @click="emit('submit', data)">Submit</button>
+	<!-- Or use the declared emit function -->
+	<button @click="emit('submit', data)">Submit</button>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Component Events - Declaring Emitted Events](https://vuejs.org/guide/components/events.html#declaring-emitted-events)
 - [Vue.js Component Events - Events Validation](https://vuejs.org/guide/components/events.html#events-validation)
 - [Vue 3 Migration - emits Option](https://v3-migration.vuejs.org/breaking-changes/emits-option)

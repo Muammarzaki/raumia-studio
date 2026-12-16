@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useSSRWidth
 
@@ -9,11 +9,11 @@ Used to set a global viewport width which will be used when rendering SSR compon
 ## Usage
 
 ```ts
-import { provideSSRWidth } from '@vueuse/core'
+import { provideSSRWidth } from "@vueuse/core";
 
-const app = createApp(App)
+const app = createApp(App);
 
-provideSSRWidth(500, app)
+provideSSRWidth(500, app);
 ```
 
 Or in the root component
@@ -39,9 +39,9 @@ const width = useSSRWidth()
 ## Type Declarations
 
 ```ts
-export declare function useSSRWidth(): number | undefined
+export declare function useSSRWidth(): number | undefined;
 export declare function provideSSRWidth(
-  width: number | null,
-  app?: App<unknown>,
-): void
+	width: number | null,
+	app?: App<unknown>,
+): void;
 ```

@@ -1,4 +1,5 @@
 ---
+
 title: Always Explicitly Type Event Handlers
 impact: MEDIUM
 impactDescription: Without explicit typing, event parameters have implicit 'any' type causing TypeScript errors in strict mode
@@ -33,7 +34,7 @@ function handleInput(event: Event) {
 </script>
 
 <template>
-  <input @change="handleChange" @input="handleInput" />
+	<input @change="handleChange" @input="handleInput">
 </template>
 ```
 
@@ -65,25 +66,25 @@ function handleSubmit(event: SubmitEvent) {
 </script>
 
 <template>
-  <input @change="handleChange" />
-  <button @click="handleClick">Click</button>
-  <input @keydown="handleKeydown" />
-  <form @submit="handleSubmit">...</form>
+	<input @change="handleChange">
+	<button @click="handleClick">Click</button>
+	<input @keydown="handleKeydown">
+	<form @submit="handleSubmit">...</form>
 </template>
 ```
 
 ## Common Event Types
 
-| Event | Type | Common Properties |
-|-------|------|-------------------|
-| click, dblclick | `MouseEvent` | clientX, clientY, button |
+| Event                    | Type            | Common Properties            |
+| ------------------------ | --------------- | ---------------------------- |
+| click, dblclick          | `MouseEvent`    | clientX, clientY, button     |
 | keydown, keyup, keypress | `KeyboardEvent` | key, code, ctrlKey, shiftKey |
-| input, change | `Event` | target (needs assertion) |
-| focus, blur | `FocusEvent` | relatedTarget |
-| submit | `SubmitEvent` | submitter |
-| drag, dragstart, drop | `DragEvent` | dataTransfer |
-| wheel, scroll | `WheelEvent` | deltaX, deltaY |
-| touch events | `TouchEvent` | touches, changedTouches |
+| input, change            | `Event`         | target (needs assertion)     |
+| focus, blur              | `FocusEvent`    | relatedTarget                |
+| submit                   | `SubmitEvent`   | submitter                    |
+| drag, dragstart, drop    | `DragEvent`     | dataTransfer                 |
+| wheel, scroll            | `WheelEvent`    | deltaX, deltaY               |
+| touch events             | `TouchEvent`    | touches, changedTouches      |
 
 ## Element-Specific Type Assertions
 
@@ -122,16 +123,16 @@ For simple cases, inline handlers with type annotations work well:
 
 ```vue
 <template>
-  <!-- Inline with type assertion -->
-  <input
-    @input="(event: Event) => {
+	<!-- Inline with type assertion -->
+	<input
+		@input="(event: Event) => {
       const input = event.target as HTMLInputElement
       searchQuery = input.value
     }"
-  />
+	>
 
-  <!-- Or with $event cast -->
-  <input @input="searchQuery = ($event.target as HTMLInputElement).value" />
+	<!-- Or with $event cast -->
+	<input @input="searchQuery = ($event.target as HTMLInputElement).value">
 </template>
 ```
 
@@ -142,15 +143,15 @@ Create reusable typed handlers:
 ```typescript
 // utils/events.ts
 export function getInputValue(event: Event): string {
-  return (event.target as HTMLInputElement).value
+	return (event.target as HTMLInputElement).value;
 }
 
 export function getSelectValue(event: Event): string {
-  return (event.target as HTMLSelectElement).value
+	return (event.target as HTMLSelectElement).value;
 }
 
 export function getCheckboxChecked(event: Event): boolean {
-  return (event.target as HTMLInputElement).checked
+	return (event.target as HTMLInputElement).checked;
 }
 ```
 
@@ -163,8 +164,8 @@ const agreed = ref(false)
 </script>
 
 <template>
-  <input @input="e => name = getInputValue(e)" />
-  <input type="checkbox" @change="e => agreed = getCheckboxChecked(e)" />
+	<input @input="e => name = getInputValue(e)">
+	<input type="checkbox" @change="e => agreed = getCheckboxChecked(e)">
 </template>
 ```
 
@@ -185,8 +186,8 @@ function handleChildEvent(data: { id: number; name: string }) {
 </script>
 
 <template>
-  <!-- Custom component event - properly typed -->
-  <ChildComponent @custom-event="handleChildEvent" />
+	<!-- Custom component event - properly typed -->
+	<ChildComponent @custom-event="handleChildEvent" />
 </template>
 ```
 
@@ -194,20 +195,21 @@ function handleChildEvent(data: { id: number; name: string }) {
 
 ```typescript
 function handleClick(event: MouseEvent) {
-  // target: The element that triggered the event (could be a child)
-  const target = event.target as HTMLElement
+	// target: The element that triggered the event (could be a child)
+	const target = event.target as HTMLElement;
 
-  // currentTarget: The element the listener is attached to
-  const currentTarget = event.currentTarget as HTMLButtonElement
+	// currentTarget: The element the listener is attached to
+	const currentTarget = event.currentTarget as HTMLButtonElement;
 
-  // Be explicit about which you need
-  if (target.tagName === 'SPAN') {
-    // Clicked on span inside button
-  }
+	// Be explicit about which you need
+	if (target.tagName === "SPAN") {
+		// Clicked on span inside button
+	}
 }
 ```
 
 ## Reference
+
 - [Vue.js TypeScript with Composition API - Event Handlers](https://vuejs.org/guide/typescript/composition-api.html#typing-event-handlers)
 - [MDN Event Reference](https://developer.mozilla.org/en-US/docs/Web/Events)
 - [TypeScript DOM Types](https://github.com/microsoft/TypeScript/blob/main/lib/lib.dom.d.ts)

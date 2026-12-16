@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useDocumentVisibility
 
@@ -20,9 +20,9 @@ const visibility = useDocumentVisibility()
 
 ```vue
 <template>
-  <UseDocumentVisibility v-slot="{ visibility }">
-    Document Visibility: {{ visibility }}
-  </UseDocumentVisibility>
+	<UseDocumentVisibility v-slot="{ visibility }">
+		Document Visibility: {{ visibility }}
+	</UseDocumentVisibility>
 </template>
 ```
 
@@ -30,7 +30,7 @@ const visibility = useDocumentVisibility()
 
 ```ts
 export interface UseDocumentVisibilityOptions extends ConfigurableDocument {}
-export type UseDocumentVisibilityReturn = ShallowRef<DocumentVisibilityState>
+export type UseDocumentVisibilityReturn = ShallowRef<DocumentVisibilityState>;
 /**
  * Reactively track `document.visibilityState`.
  *
@@ -39,6 +39,6 @@ export type UseDocumentVisibilityReturn = ShallowRef<DocumentVisibilityState>
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useDocumentVisibility(
-  options?: UseDocumentVisibilityOptions,
-): UseDocumentVisibilityReturn
+	options?: UseDocumentVisibilityOptions,
+): UseDocumentVisibilityReturn;
 ```

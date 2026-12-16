@@ -16,12 +16,10 @@ Without explicit error handling, async errors in suspended components will propa
 </script>
 
 <template>
-  <Suspense>
-    <AsyncComponent />
-    <template #fallback>
-      Loading...
-    </template>
-  </Suspense>
+	<Suspense>
+		<AsyncComponent />
+		<template #fallback> Loading... </template>
+	</Suspense>
 </template>
 ```
 
@@ -41,17 +39,15 @@ onErrorCaptured((err) => {
 </script>
 
 <template>
-  <div v-if="error" class="error-state">
-    <p>Something went wrong: {{ error.message }}</p>
-    <button @click="error = null">Retry</button>
-  </div>
+	<div v-if="error" class="error-state">
+		<p>Something went wrong: {{ error.message }}</p>
+		<button @click="error = null">Retry</button>
+	</div>
 
-  <Suspense v-else>
-    <AsyncComponent />
-    <template #fallback>
-      Loading...
-    </template>
-  </Suspense>
+	<Suspense v-else>
+		<AsyncComponent />
+		<template #fallback> Loading... </template>
+	</Suspense>
 </template>
 ```
 
@@ -87,29 +83,29 @@ defineExpose({ reset })
 </script>
 
 <template>
-  <slot v-if="!error" />
-  <slot v-else name="error" :error="error" :reset="reset">
-    <div class="error-boundary">
-      {{ fallback }}
-      <button @click="reset">Retry</button>
-    </div>
-  </slot>
+	<slot v-if="!error" />
+	<slot v-else name="error" :error="error" :reset="reset">
+		<div class="error-boundary">
+			{{ fallback }}
+			<button @click="reset">Retry</button>
+		</div>
+	</slot>
 </template>
 ```
 
 ```vue
 <!-- Usage -->
 <template>
-  <ErrorBoundary @error="logError">
-    <Suspense>
-      <AsyncDashboard />
-      <template #fallback>Loading dashboard...</template>
-    </Suspense>
+	<ErrorBoundary @error="logError">
+		<Suspense>
+			<AsyncDashboard />
+			<template #fallback>Loading dashboard...</template>
+		</Suspense>
 
-    <template #error="{ error, reset }">
-      <DashboardError :error="error" @retry="reset" />
-    </template>
-  </ErrorBoundary>
+		<template #error="{ error, reset }">
+			<DashboardError :error="error" @retry="reset" />
+		</template>
+	</ErrorBoundary>
 </template>
 ```
 

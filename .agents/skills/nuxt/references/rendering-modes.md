@@ -1,4 +1,5 @@
 ---
+
 name: rendering-modes
 description: Universal rendering, client-side rendering, and hybrid rendering in Nuxt
 ---
@@ -14,16 +15,18 @@ Server renders HTML, then hydrates on client:
 ```ts
 // nuxt.config.ts - this is the default
 export default defineNuxtConfig({
-  ssr: true,
-})
+	ssr: true,
+});
 ```
 
 **Benefits:**
+
 - Fast initial page load (HTML is ready)
 - SEO-friendly (content is in HTML)
 - Works without JavaScript initially
 
 **How it works:**
+
 1. Server executes Vue code, generates HTML
 2. Browser displays HTML immediately
 3. JavaScript loads and hydrates the page
@@ -36,16 +39,18 @@ Render entirely in the browser:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  ssr: false,
-})
+	ssr: false,
+});
 ```
 
 **Benefits:**
+
 - Simpler development (no SSR constraints)
 - Cheaper hosting (static files only)
 - Works offline
 
 **Use cases:**
+
 - Admin dashboards
 - SaaS applications
 - Apps behind authentication
@@ -57,8 +62,8 @@ Provide loading UI while app hydrates:
 ```html
 <!-- app/spa-loading-template.html -->
 <div class="loading">
-  <div class="spinner"></div>
-  <p>Loading...</p>
+	<div class="spinner"></div>
+	<p>Loading...</p>
 </div>
 
 <style>
@@ -90,37 +95,37 @@ Mix rendering modes per route using route rules:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  routeRules: {
-    // Static pages - prerendered at build
-    '/': { prerender: true },
-    '/about': { prerender: true },
+	routeRules: {
+		// Static pages - prerendered at build
+		"/": { prerender: true },
+		"/about": { prerender: true },
 
-    // ISR - regenerate in background
-    '/blog/**': { isr: 3600 }, // Cache for 1 hour
-    '/products/**': { swr: true }, // Stale-while-revalidate
+		// ISR - regenerate in background
+		"/blog/**": { isr: 3600 }, // Cache for 1 hour
+		"/products/**": { swr: true }, // Stale-while-revalidate
 
-    // Client-only rendering
-    '/admin/**': { ssr: false },
-    '/dashboard/**': { ssr: false },
+		// Client-only rendering
+		"/admin/**": { ssr: false },
+		"/dashboard/**": { ssr: false },
 
-    // Server-rendered (default)
-    '/api/**': { cors: true },
-  },
-})
+		// Server-rendered (default)
+		"/api/**": { cors: true },
+	},
+});
 ```
 
 ### Route Rules Reference
 
-| Rule | Description |
-|------|-------------|
-| `prerender: true` | Pre-render at build time |
-| `ssr: false` | Client-side only |
-| `swr: number \| true` | Stale-while-revalidate caching |
-| `isr: number \| true` | Incremental static regeneration |
-| `cache: { maxAge: number }` | Cache with TTL |
-| `redirect: string` | Redirect to another path |
-| `cors: true` | Add CORS headers |
-| `headers: object` | Custom response headers |
+| Rule                        | Description                     |
+| --------------------------- | ------------------------------- |
+| `prerender: true`           | Pre-render at build time        |
+| `ssr: false`                | Client-side only                |
+| `swr: number \| true`       | Stale-while-revalidate caching  |
+| `isr: number \| true`       | Incremental static regeneration |
+| `cache: { maxAge: number }` | Cache with TTL                  |
+| `redirect: string`          | Redirect to another path        |
+| `cors: true`                | Add CORS headers                |
+| `headers: object`           | Custom response headers         |
 
 > **Nitro v3 changes:**
 > - Redirect rules use `status` (not `statusCode`): `redirect: { to: '/new', status: 302 }`.
@@ -145,13 +150,13 @@ Generate static HTML at build time:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  // Prerender specific routes
-  routeRules: {
-    '/': { prerender: true },
-    '/about': { prerender: true },
-    '/posts/*': { prerender: true },
-  },
-})
+	// Prerender specific routes
+	routeRules: {
+		"/": { prerender: true },
+		"/about": { prerender: true },
+		"/posts/*": { prerender: true },
+	},
+});
 ```
 
 Or use `nuxt generate`:
@@ -187,7 +192,7 @@ Or in pages:
 
 ```ts
 // server/api/posts.ts or a plugin
-prerenderRoutes(['/posts/1', '/posts/2', '/posts/3'])
+prerenderRoutes(["/posts/1", "/posts/2", "/posts/3"]);
 ```
 
 ## Edge-Side Rendering
@@ -197,13 +202,14 @@ Render at CDN edge servers:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  nitro: {
-    preset: 'cloudflare-pages', // or 'vercel-edge', 'netlify-edge'
-  },
-})
+	nitro: {
+		preset: "cloudflare-pages", // or 'vercel-edge', 'netlify-edge'
+	},
+});
 ```
 
 Supported platforms:
+
 - Cloudflare Pages/Workers
 - Vercel Edge Functions
 - Netlify Edge Functions
@@ -230,12 +236,12 @@ For components:
 
 ```vue
 <template>
-  <ClientOnly>
-    <BrowserOnlyComponent />
-    <template #fallback>
-      <p>Loading...</p>
-    </template>
-  </ClientOnly>
+	<ClientOnly>
+		<BrowserOnlyComponent />
+		<template #fallback>
+			<p>Loading...</p>
+		</template>
+	</ClientOnly>
 </template>
 ```
 

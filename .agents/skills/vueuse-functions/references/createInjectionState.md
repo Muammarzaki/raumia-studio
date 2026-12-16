@@ -1,6 +1,6 @@
 ---
-category: State
----
+
+## category: State
 
 # createInjectionState
 
@@ -10,42 +10,48 @@ Create global state that can be injected into components.
 
 ```ts twoslash include useCounterStore
 // useCounterStore.ts
-import { createInjectionState } from '@vueuse/core'
-import { computed, shallowRef } from 'vue'
+import { createInjectionState } from "@vueuse/core";
+import { computed, shallowRef } from "vue";
 
-const [useProvideCounterStore, useCounterStore] = createInjectionState((initialValue: number) => {
-  // state
-  const count = shallowRef(initialValue)
+const [useProvideCounterStore, useCounterStore] = createInjectionState(
+	(initialValue: number) => {
+		// state
+		const count = shallowRef(initialValue);
 
-  // getters
-  const double = computed(() => count.value * 2)
+		// getters
+		const double = computed(() => count.value * 2);
 
-  // actions
-  function increment() {
-    count.value++
-  }
+		// actions
+		function increment() {
+			count.value++;
+		}
 
-  return { count, double, increment }
-})
+		return { count, double, increment };
+	},
+);
 
-export { useProvideCounterStore }
+export { useProvideCounterStore };
 
 // If you want to hide `useCounterStore` and wrap it in default value logic or throw error logic, please don't export `useCounterStore`
-export { useCounterStore }
+export { useCounterStore };
 
 export function useCounterStoreWithDefaultValue() {
-  return useCounterStore() ?? {
-    count: shallowRef(0),
-    double: shallowRef(0),
-    increment: () => {},
-  }
+	return (
+		useCounterStore() ?? {
+			count: shallowRef(0),
+			double: shallowRef(0),
+			increment: () => {},
+		}
+	);
 }
 
 export function useCounterStoreOrThrow() {
-  const counterStore = useCounterStore()
-  if (counterStore == null)
-    throw new Error('Please call `useProvideCounterStore` on the appropriate parent component')
-  return counterStore
+	const counterStore = useCounterStore();
+	if (counterStore == null)
+		throw new Error(
+			"Please call `useProvideCounterStore` on the appropriate parent component",
+		);
+	return counterStore;
 }
 ```
 
@@ -61,9 +67,9 @@ useProvideCounterStore(0)
 </script>
 
 <template>
-  <div>
-    <slot />
-  </div>
+	<div>
+		<slot />
+	</div>
 </template>
 ```
 
@@ -86,14 +92,10 @@ const { count, double } = useCounterStore()!
 </script>
 
 <template>
-  <ul>
-    <li>
-      count: {{ count }}
-    </li>
-    <li>
-      double: {{ double }}
-    </li>
-  </ul>
+	<ul>
+		<li>count: {{ count }}</li>
+		<li>double: {{ double }}</li>
+	</ul>
 </template>
 ```
 
@@ -110,9 +112,7 @@ const { increment } = useCounterStore()!
 </script>
 
 <template>
-  <button @click="increment">
-    +
-  </button>
+	<button @click="increment">+</button>
 </template>
 ```
 
@@ -120,85 +120,91 @@ const { increment } = useCounterStore()!
 
 ```ts
 // useCounterStore.ts
-import { createInjectionState } from '@vueuse/core'
-import { computed, shallowRef } from 'vue'
+import { createInjectionState } from "@vueuse/core";
+import { computed, shallowRef } from "vue";
 
 // custom injectionKey
-const CounterStoreKey = 'counter-store'
+const CounterStoreKey = "counter-store";
 
-const [useProvideCounterStore, useCounterStore] = createInjectionState((initialValue: number) => {
-  // state
-  const count = shallowRef(initialValue)
+const [useProvideCounterStore, useCounterStore] = createInjectionState(
+	(initialValue: number) => {
+		// state
+		const count = shallowRef(initialValue);
 
-  // getters
-  const double = computed(() => count.value * 2)
+		// getters
+		const double = computed(() => count.value * 2);
 
-  // actions
-  function increment() {
-    count.value++
-  }
+		// actions
+		function increment() {
+			count.value++;
+		}
 
-  return { count, double, increment }
-}, { injectionKey: CounterStoreKey })
+		return { count, double, increment };
+	},
+	{ injectionKey: CounterStoreKey },
+);
 ```
 
 ## Provide a custom default value
 
 ```ts
 // useCounterStore.ts
-import { createInjectionState } from '@vueuse/core'
-import { computed, shallowRef } from 'vue'
+import { createInjectionState } from "@vueuse/core";
+import { computed, shallowRef } from "vue";
 
 // useCounterStore does not return undefined when defaultValue is specified
-const [useProvideCounterStore, useCounterStore] = createInjectionState((initialValue: number) => {
-  // state
-  const count = shallowRef(initialValue)
+const [useProvideCounterStore, useCounterStore] = createInjectionState(
+	(initialValue: number) => {
+		// state
+		const count = shallowRef(initialValue);
 
-  // getters
-  const double = computed(() => count.value * 2)
+		// getters
+		const double = computed(() => count.value * 2);
 
-  // actions
-  function increment() {
-    count.value++
-  }
+		// actions
+		function increment() {
+			count.value++;
+		}
 
-  return { count, double, increment }
-}, { defaultValue: 0 })
+		return { count, double, increment };
+	},
+	{ defaultValue: 0 },
+);
 ```
 
 ## Type Declarations
 
 ```ts
 export type CreateInjectionStateReturn<
-  Arguments extends Array<any>,
-  ProvideReturn,
-  InjectReturn,
+	Arguments extends Array<any>,
+	ProvideReturn,
+	InjectReturn,
 > = Readonly<
-  [
-    /**
-     * Call this function in a provider component to create and provide the state.
-     *
-     * @param args Arguments passed to the composable
-     * @returns The state returned by the composable
-     */
-    useProvidingState: (...args: Arguments) => ProvideReturn,
-    /**
-     * Call this function in a consumer component to inject the state.
-     *
-     * @returns The injected state, or `undefined` if not provided and no default value was set.
-     */
-    useInjectedState: () => InjectReturn,
-  ]
->
+	[
+		/**
+		 * Call this function in a provider component to create and provide the state.
+		 *
+		 * @param args Arguments passed to the composable
+		 * @returns The state returned by the composable
+		 */
+		useProvidingState: (...args: Arguments) => ProvideReturn,
+		/**
+		 * Call this function in a consumer component to inject the state.
+		 *
+		 * @returns The injected state, or `undefined` if not provided and no default value was set.
+		 */
+		useInjectedState: () => InjectReturn,
+	]
+>;
 export interface CreateInjectionStateOptions<Return> {
-  /**
-   * Custom injectionKey for InjectionState
-   */
-  injectionKey?: string | InjectionKey<Return>
-  /**
-   * Default value for the InjectionState
-   */
-  defaultValue?: Return
+	/**
+	 * Custom injectionKey for InjectionState
+	 */
+	injectionKey?: string | InjectionKey<Return>;
+	/**
+	 * Default value for the InjectionState
+	 */
+	defaultValue?: Return;
 }
 /**
  * Create global state that can be injected into components.
@@ -208,19 +214,19 @@ export interface CreateInjectionStateOptions<Return> {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function createInjectionState<
-  Arguments extends Array<any>,
-  Return,
+	Arguments extends Array<any>,
+	Return,
 >(
-  composable: (...args: Arguments) => Return,
-  options: {
-    defaultValue: Return
-  } & CreateInjectionStateOptions<Return>,
-): CreateInjectionStateReturn<Arguments, Return, Return>
+	composable: (...args: Arguments) => Return,
+	options: {
+		defaultValue: Return;
+	} & CreateInjectionStateOptions<Return>,
+): CreateInjectionStateReturn<Arguments, Return, Return>;
 export declare function createInjectionState<
-  Arguments extends Array<any>,
-  Return,
+	Arguments extends Array<any>,
+	Return,
 >(
-  composable: (...args: Arguments) => Return,
-  options?: CreateInjectionStateOptions<Return>,
-): CreateInjectionStateReturn<Arguments, Return, Return | undefined>
+	composable: (...args: Arguments) => Return,
+	options?: CreateInjectionStateOptions<Return>,
+): CreateInjectionStateReturn<Arguments, Return, Return | undefined>;
 ```

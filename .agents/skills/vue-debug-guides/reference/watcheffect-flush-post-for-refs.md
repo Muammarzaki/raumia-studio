@@ -1,4 +1,5 @@
 ---
+
 title: Use flush post for watchEffect with Template Refs
 impact: MEDIUM
 impactDescription: Default watchEffect runs before DOM updates, causing refs to be out of sync
@@ -20,6 +21,7 @@ This timing issue is particularly confusing because the watcher runs, but the re
 - [ ] Consider using `watch` with explicit ref watching instead
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, watchEffect } from 'vue'
@@ -39,7 +41,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <input ref="inputEl" v-model="text" />
+	<input ref="inputEl" v-model="text">
 </template>
 ```
 
@@ -57,13 +59,14 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div v-for="item in items" :key="item" :ref="el => itemRefs.value.push(el)">
-    {{ item }}
-  </div>
+	<div v-for="item in items" :key="item" :ref="el => itemRefs.value.push(el)">
+		{{ item }}
+	</div>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, watchEffect } from 'vue'
@@ -81,7 +84,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <input ref="inputEl" v-model="text" />
+	<input ref="inputEl" v-model="text">
 </template>
 ```
 
@@ -101,7 +104,7 @@ watchPostEffect(() => {
 </script>
 
 <template>
-  <input v-if="showInput" ref="inputEl" />
+	<input v-if="showInput" ref="inputEl">
 </template>
 ```
 
@@ -125,7 +128,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <input ref="inputEl" />
+	<input ref="inputEl">
 </template>
 ```
 
@@ -143,7 +146,7 @@ watchPostEffect(() => {
 </script>
 
 <template>
-  <input ref="my-input" />
+	<input ref="my-input">
 </template>
 ```
 
@@ -164,13 +167,14 @@ watchSyncEffect(() => { ... }) // Shorthand
 
 ## When to Use Each Flush Mode
 
-| Scenario | Recommended Flush |
-|----------|-------------------|
-| Accessing template refs | `post` |
-| Reading updated DOM | `post` |
-| Triggering before render | `pre` (default) |
+| Scenario                          | Recommended Flush     |
+| --------------------------------- | --------------------- |
+| Accessing template refs           | `post`                |
+| Reading updated DOM               | `post`                |
+| Triggering before render          | `pre` (default)       |
 | Performance-critical sync updates | `sync` (with caution) |
 
 ## Reference
+
 - [Vue.js Watchers - Callback Flush Timing](https://vuejs.org/guide/essentials/watchers.html#callback-flush-timing)
 - [Vue.js watchEffect API](https://vuejs.org/api/reactivity-core.html#watcheffect)

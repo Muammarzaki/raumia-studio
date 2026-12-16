@@ -1,4 +1,5 @@
 ---
+
 title: Do Not Use Generic Argument with reactive()
 impact: MEDIUM
 impactDescription: The generic argument type differs from the actual return type due to ref unwrapping, causing type mismatches
@@ -68,16 +69,16 @@ book.year = 2024         // TypeScript knows this is number | undefined
 When you use `reactive()`, Vue automatically unwraps any nested refs:
 
 ```typescript
-import { reactive, ref, Ref } from 'vue'
+import { reactive, ref, Ref } from "vue";
 
-const name = ref('John')
+const name = ref("John");
 const state = reactive({
-  name: name  // This is a Ref<string>
-})
+	name: name, // This is a Ref<string>
+});
 
 // At runtime, state.name is 'John' (string), NOT a Ref
-console.log(state.name)       // 'John' (not ref object)
-console.log(state.name.value) // Runtime error: .value doesn't exist
+console.log(state.name); // 'John' (not ref object)
+console.log(state.name.value); // Runtime error: .value doesn't exist
 
 // The ACTUAL return type is different from what you'd expect
 // reactive<{ name: Ref<string> }>() does NOT return { name: Ref<string> }
@@ -152,21 +153,21 @@ When working with generic type parameters in composables:
 ```typescript
 // PROBLEM: Generic T with ref() causes UnwrapRef issues
 function useBroken<T>(initial: T) {
-  const state = ref(initial)  // Type becomes Ref<UnwrapRef<T>>
-  state.value = initial       // Error: T is not assignable to UnwrapRef<T>
-  return state
+	const state = ref(initial); // Type becomes Ref<UnwrapRef<T>>
+	state.value = initial; // Error: T is not assignable to UnwrapRef<T>
+	return state;
 }
 
 // SOLUTION 1: Use explicit Ref<T> type
 function useFixed1<T>(initial: T) {
-  const state: Ref<T> = ref(initial) as Ref<T>
-  return state
+	const state: Ref<T> = ref(initial) as Ref<T>;
+	return state;
 }
 
 // SOLUTION 2: Use shallowRef (no unwrapping)
 function useFixed2<T>(initial: T) {
-  const state = shallowRef(initial)  // Properly typed as ShallowRef<T>
-  return state
+	const state = shallowRef(initial); // Properly typed as ShallowRef<T>
+	return state;
 }
 ```
 
@@ -177,20 +178,22 @@ For simple non-ref values without nested reactivity, the generic is safe:
 ```typescript
 // Safe: no nested refs
 const state = reactive<{ count: number; name: string }>({
-  count: 0,
-  name: ''
-})
+	count: 0,
+	name: "",
+});
 
 // Also safe: explicit simple types
-const list = reactive<string[]>([])
-const map = reactive<Map<string, number>>(new Map())
+const list = reactive<string[]>([]);
+const map = reactive<Map<string, number>>(new Map());
 ```
 
 The issue only arises when:
+
 1. You have nested Ref types in your interface
 2. You're using generic type parameters that might contain refs
 
 ## Reference
+
 - [Vue.js TypeScript with Composition API - Typing reactive()](https://vuejs.org/guide/typescript/composition-api.html#typing-reactive)
 - [GitHub Issue: ref with generic type](https://github.com/vuejs/core/discussions/9564)
 - [Vue TypeScript Caveats Gist](https://gist.github.com/LinusBorg/e041ff635994b50b7cec9383c3a067f1)

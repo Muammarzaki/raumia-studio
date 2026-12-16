@@ -16,12 +16,12 @@ In Vue 3, fallthrough attributes overwrite explicitly set attributes on the root
 ```vue
 <!-- Parent.vue -->
 <template>
-  <Child msg="Passed from Parent" />
+	<Child msg="Passed from Parent" />
 </template>
 
 <!-- Child.vue - UNEXPECTED BEHAVIOR -->
 <template>
-  <GrandChild msg="Set in Child" />
+	<GrandChild msg="Set in Child" />
 </template>
 
 <!--
@@ -38,12 +38,12 @@ In Vue 3, fallthrough attributes overwrite explicitly set attributes on the root
 ```vue
 <!-- Parent.vue -->
 <template>
-  <Button data-testid="parent-button" />
+	<Button data-testid="parent-button" />
 </template>
 
 <!-- Button.vue - WRONG: explicit data-testid is overwritten -->
 <template>
-  <button data-testid="submit-btn">Submit</button>
+	<button data-testid="submit-btn">Submit</button>
 </template>
 
 <!-- Result: <button data-testid="parent-button">Submit</button> -->
@@ -63,8 +63,8 @@ defineOptions({
 </script>
 
 <template>
-  <!-- v-bind="$attrs" FIRST, then explicit attribute -->
-  <GrandChild v-bind="$attrs" msg="Set in Child" />
+	<!-- v-bind="$attrs" FIRST, then explicit attribute -->
+	<GrandChild v-bind="$attrs" msg="Set in Child" />
 </template>
 
 <!--
@@ -93,7 +93,7 @@ const filteredAttrs = computed(() => {
 </script>
 
 <template>
-  <GrandChild v-bind="filteredAttrs" msg="Set in Child" />
+	<GrandChild v-bind="filteredAttrs" msg="Set in Child" />
 </template>
 ```
 
@@ -115,9 +115,9 @@ defineOptions({
 </script>
 
 <template>
-  <button :data-testid="dataTestid" v-bind="$attrs">
-    <slot />
-  </button>
+	<button :data-testid="dataTestid" v-bind="$attrs">
+		<slot />
+	</button>
 </template>
 ```
 
@@ -128,12 +128,12 @@ Unlike other attributes, `class` and `style` merge rather than overwrite:
 ```vue
 <!-- Parent.vue -->
 <template>
-  <Button class="large" style="color: red" />
+	<Button class="large" style="color: red" />
 </template>
 
 <!-- Button.vue -->
 <template>
-  <button class="btn" style="padding: 10px">Submit</button>
+	<button class="btn" style="padding: 10px">Submit</button>
 </template>
 
 <!--

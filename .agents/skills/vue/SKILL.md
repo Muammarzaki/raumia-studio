@@ -1,10 +1,11 @@
 ---
+
 name: vue
 description: "Use when writing Vue 3 components and composables: `<script setup>` macros (defineProps, defineEmits, defineModel, defineSlots), refs, computed, watchers, lifecycle hooks, and Transition, Teleport, Suspense and KeepAlive."
 metadata:
-  author: Anthony Fu
-  version: "2026.9.25"
-  source: Generated from https://github.com/vuejs/docs, scripts at https://github.com/antfu/skills
+author: Anthony Fu
+version: "2026.9.25"
+source: Generated from https://github.com/vuejs/docs, scripts at https://github.com/antfu/skills
 ---
 
 # Vue
@@ -21,15 +22,15 @@ metadata:
 
 ## Core
 
-| Topic | Description | Reference |
-|-------|-------------|-----------|
-| Script Setup & Macros | `<script setup>`, defineProps, defineEmits, defineModel, defineExpose, defineOptions, defineSlots, generics | [script-setup-macros](references/script-setup-macros.md) |
-| Reactivity & Lifecycle | ref, shallowRef, computed, watch, watchEffect, effectScope, lifecycle hooks, composables | [core-new-apis](references/core-new-apis.md) |
+| Topic                  | Description                                                                                                 | Reference                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Script Setup & Macros  | `<script setup>`, defineProps, defineEmits, defineModel, defineExpose, defineOptions, defineSlots, generics | [script-setup-macros](references/script-setup-macros.md) |
+| Reactivity & Lifecycle | ref, shallowRef, computed, watch, watchEffect, effectScope, lifecycle hooks, composables                    | [core-new-apis](references/core-new-apis.md)             |
 
 ## Features
 
-| Topic | Description | Reference |
-|-------|-------------|-----------|
+| Topic                            | Description                                                          | Reference                                            |
+| -------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
 | Built-in Components & Directives | Transition, Teleport, Suspense, KeepAlive, v-memo, custom directives | [advanced-patterns](references/advanced-patterns.md) |
 
 ## Quick Reference
@@ -63,7 +64,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>{{ title }} - {{ doubled }}</div>
+	<div>{{ title }} - {{ doubled }}</div>
 </template>
 ```
 
@@ -71,14 +72,30 @@ onMounted(() => {
 
 ```ts
 // Reactivity
-import { ref, shallowRef, computed, reactive, readonly, toRef, toRefs, toValue } from 'vue'
+import {
+	ref,
+	shallowRef,
+	computed,
+	reactive,
+	readonly,
+	toRef,
+	toRefs,
+	toValue,
+} from "vue";
 
 // Watchers
-import { watch, watchEffect, watchPostEffect, onWatcherCleanup } from 'vue'
+import { watch, watchEffect, watchPostEffect, onWatcherCleanup } from "vue";
 
 // Lifecycle
-import { onMounted, onUpdated, onUnmounted, onBeforeMount, onBeforeUpdate, onBeforeUnmount } from 'vue'
+import {
+	onMounted,
+	onUpdated,
+	onUnmounted,
+	onBeforeMount,
+	onBeforeUpdate,
+	onBeforeUnmount,
+} from "vue";
 
 // Utilities
-import { nextTick, defineComponent, defineAsyncComponent } from 'vue'
+import { nextTick, defineComponent, defineAsyncComponent } from "vue";
 ```

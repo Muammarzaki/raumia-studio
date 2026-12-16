@@ -22,20 +22,14 @@ const props = defineProps({
 </script>
 
 <template>
-  <!-- WRONG: Tailwind cannot detect these classes -->
-  <div :class="`bg-${color}-500 text-${size}`">
-    Content
-  </div>
+	<!-- WRONG: Tailwind cannot detect these classes -->
+	<div :class="`bg-${color}-500 text-${size}`">Content</div>
 
-  <!-- WRONG: String concatenation -->
-  <div :class="'p-' + padding">
-    Content
-  </div>
+	<!-- WRONG: String concatenation -->
+	<div :class="'p-' + padding">Content</div>
 
-  <!-- WRONG: Template literal in array -->
-  <div :class="[`gap-x-${spacing}`]">
-    Content
-  </div>
+	<!-- WRONG: Template literal in array -->
+	<div :class="[`gap-x-${spacing}`]">Content</div>
 </template>
 ```
 
@@ -63,10 +57,8 @@ const sizeClasses = {
 </script>
 
 <template>
-  <!-- CORRECT: Full class names that Tailwind can detect -->
-  <div :class="[colorClasses[color], sizeClasses[size]]">
-    Content
-  </div>
+	<!-- CORRECT: Full class names that Tailwind can detect -->
+	<div :class="[colorClasses[color], sizeClasses[size]]">Content</div>
 </template>
 ```
 
@@ -80,14 +72,16 @@ const props = defineProps({
 </script>
 
 <template>
-  <!-- CORRECT: All class names are complete strings -->
-  <button :class="{
+	<!-- CORRECT: All class names are complete strings -->
+	<button
+		:class="{
     'bg-blue-500 hover:bg-blue-600': variant === 'primary',
     'bg-gray-500 hover:bg-gray-600': variant === 'secondary',
     'bg-red-500 hover:bg-red-600': variant === 'danger'
-  }">
-    Click me
-  </button>
+  }"
+	>
+		Click me
+	</button>
 </template>
 ```
 
@@ -98,16 +92,16 @@ If you must use dynamic classes, add them to Tailwind's safelist:
 ```javascript
 // tailwind.config.js
 module.exports = {
-  safelist: [
-    'bg-red-500',
-    'bg-blue-500',
-    'bg-green-500',
-    // Or use patterns (use sparingly - increases bundle size)
-    {
-      pattern: /bg-(red|blue|green)-(100|500|900)/
-    }
-  ]
-}
+	safelist: [
+		"bg-red-500",
+		"bg-blue-500",
+		"bg-green-500",
+		// Or use patterns (use sparingly - increases bundle size)
+		{
+			pattern: /bg-(red|blue|green)-(100|500|900)/,
+		},
+	],
+};
 ```
 
 ## Alternative: CSS Custom Properties
@@ -122,13 +116,10 @@ const props = defineProps({
 </script>
 
 <template>
-  <!-- Use CSS variable for truly dynamic values -->
-  <div
-    class="dynamic-bg"
-    :style="{ '--dynamic-color': customColor }"
-  >
-    Content
-  </div>
+	<!-- Use CSS variable for truly dynamic values -->
+	<div class="dynamic-bg" :style="{ '--dynamic-color': customColor }">
+		Content
+	</div>
 </template>
 
 <style>

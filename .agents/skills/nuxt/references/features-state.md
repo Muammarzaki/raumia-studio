@@ -1,4 +1,5 @@
 ---
+
 name: state-management
 description: useState composable and SSR-friendly state management in Nuxt
 ---
@@ -18,11 +19,11 @@ const counter = useState('counter', () => 0)
 </script>
 
 <template>
-  <div>
-    Counter: {{ counter }}
-    <button @click="counter++">+</button>
-    <button @click="counter--">-</button>
-  </div>
+	<div>
+		Counter: {{ counter }}
+		<button @click="counter++">+</button>
+		<button @click="counter--">-</button>
+	</div>
 </template>
 ```
 
@@ -33,11 +34,11 @@ Define reusable state composables:
 ```ts
 // composables/useUser.ts
 export function useUser() {
-  return useState<User | null>('user', () => null)
+	return useState<User | null>("user", () => null);
 }
 
 export function useLocale() {
-  return useState('locale', () => 'en')
+	return useState("locale", () => "en");
 }
 ```
 
@@ -69,27 +70,27 @@ await callOnce(async () => {
 
 ```ts
 // ❌ Wrong - causes memory leaks and shared state across requests
-export const globalState = ref({ user: null })
+export const globalState = ref({ user: null });
 ```
 
 ### ✅ Use useState Instead
 
 ```ts
 // ✅ Correct - SSR-safe
-export const useGlobalState = () => useState('global', () => ({ user: null }))
+export const useGlobalState = () => useState("global", () => ({ user: null }));
 ```
 
 ## Clearing State
 
 ```ts
 // Clear specific state
-clearNuxtState('counter')
+clearNuxtState("counter");
 
 // Clear multiple states
-clearNuxtState(['counter', 'user'])
+clearNuxtState(["counter", "user"]);
 
 // Clear all state (use with caution)
-clearNuxtState()
+clearNuxtState();
 ```
 
 > **Nuxt 5:** `clearNuxtState` now **resets state to its `useState` init value** (via `experimental.defaults.useState.resetOnClear`, on by default) instead of setting it to `undefined`. Check for the initial value after clearing, or set `resetOnClear: false` to restore the old behavior.
@@ -104,33 +105,33 @@ npx nuxi module add pinia
 
 ```ts
 // stores/counter.ts
-export const useCounterStore = defineStore('counter', {
-  state: () => ({
-    count: 0,
-  }),
-  actions: {
-    increment() {
-      this.count++
-    },
-  },
-})
+export const useCounterStore = defineStore("counter", {
+	state: () => ({
+		count: 0,
+	}),
+	actions: {
+		increment() {
+			this.count++;
+		},
+	},
+});
 ```
 
 ```ts
 // stores/user.ts (Composition API style)
-export const useUserStore = defineStore('user', () => {
-  const user = ref<User | null>(null)
-  const isLoggedIn = computed(() => !!user.value)
+export const useUserStore = defineStore("user", () => {
+	const user = ref<User | null>(null);
+	const isLoggedIn = computed(() => !!user.value);
 
-  async function login(credentials: Credentials) {
-    user.value = await $fetch('/api/login', {
-      method: 'POST',
-      body: credentials,
-    })
-  }
+	async function login(credentials: Credentials) {
+		user.value = await $fetch("/api/login", {
+			method: "POST",
+			body: credentials,
+		});
+	}
 
-  return { user, isLoggedIn, login }
-})
+	return { user, isLoggedIn, login };
+});
 ```
 
 ```vue
@@ -150,22 +151,21 @@ await callOnce(async () => {
 ```ts
 // composables/useLocale.ts
 export function useLocale() {
-  return useState('locale', () => useDefaultLocale().value)
+	return useState("locale", () => useDefaultLocale().value);
 }
 
-export function useDefaultLocale(fallback = 'en-US') {
-  const locale = ref(fallback)
+export function useDefaultLocale(fallback = "en-US") {
+	const locale = ref(fallback);
 
-  if (import.meta.server) {
-    const reqLocale = useRequestHeaders()['accept-language']?.split(',')[0]
-    if (reqLocale) locale.value = reqLocale
-  }
-  else if (import.meta.client) {
-    const navLang = navigator.language
-    if (navLang) locale.value = navLang
-  }
+	if (import.meta.server) {
+		const reqLocale = useRequestHeaders()["accept-language"]?.split(",")[0];
+		if (reqLocale) locale.value = reqLocale;
+	} else if (import.meta.client) {
+		const navLang = navigator.language;
+		if (navLang) locale.value = navLang;
+	}
 
-  return locale
+	return locale;
 }
 ```
 
@@ -180,12 +180,12 @@ export function useDefaultLocale(fallback = 'en-US') {
 
 ```ts
 // ❌ Won't work
-useState('fn', () => () => console.log('hi'))
-useState('instance', () => new MyClass())
+useState("fn", () => () => console.log("hi"));
+useState("instance", () => new MyClass());
 
 // ✅ Works
-useState('data', () => ({ name: 'John', age: 30 }))
-useState('items', () => ['a', 'b', 'c'])
+useState("data", () => ({ name: "John", age: 30 }));
+useState("items", () => ["a", "b", "c"]);
 ```
 
 <!--

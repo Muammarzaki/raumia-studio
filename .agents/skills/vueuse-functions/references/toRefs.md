@@ -1,6 +1,6 @@
 ---
-category: Reactivity
----
+
+## category: Reactivity
 
 # toRefs
 
@@ -9,20 +9,20 @@ Extended [`toRefs`](https://vuejs.org/api/reactivity-utilities.html#torefs) that
 ## Usage
 
 ```ts
-import { toRefs } from '@vueuse/core'
-import { reactive, ref } from 'vue'
+import { toRefs } from "@vueuse/core";
+import { reactive, ref } from "vue";
 
-const objRef = ref({ a: 'a', b: 0 })
-const arrRef = ref(['a', 0])
+const objRef = ref({ a: "a", b: 0 });
+const arrRef = ref(["a", 0]);
 
-const { a, b } = toRefs(objRef)
-const [a, b] = toRefs(arrRef)
+const { a, b } = toRefs(objRef);
+const [a, b] = toRefs(arrRef);
 
-const obj = reactive({ a: 'a', b: 0 })
-const arr = reactive(['a', 0])
+const obj = reactive({ a: "a", b: 0 });
+const arr = reactive(["a", 0]);
 
-const { a, b } = toRefs(obj)
-const [a, b] = toRefs(arr)
+const { a, b } = toRefs(obj);
+const [a, b] = toRefs(arr);
 ```
 
 ## Use-cases
@@ -46,10 +46,10 @@ export default {
 </script>
 
 <template>
-  <div>
-    <input v-model="a" type="text">
-    <input v-model="b" type="text">
-  </div>
+	<div>
+		<input v-model="a" type="text">
+		<input v-model="b" type="text">
+	</div>
 </template>
 ```
 
@@ -57,12 +57,12 @@ export default {
 
 ```ts
 export interface ToRefsOptions {
-  /**
-   * Replace the original ref with a copy on property update.
-   *
-   * @default true
-   */
-  replaceRef?: MaybeRefOrGetter<boolean>
+	/**
+	 * Replace the original ref with a copy on property update.
+	 *
+	 * @default true
+	 */
+	replaceRef?: MaybeRefOrGetter<boolean>;
 }
 /**
  * Extended `toRefs` that also accepts refs of an object.
@@ -72,7 +72,7 @@ export interface ToRefsOptions {
  * @param options Options
  */
 export declare function toRefs<T extends object>(
-  objectRef: MaybeRef<T>,
-  options?: ToRefsOptions,
-): ToRefs<T>
+	objectRef: MaybeRef<T>,
+	options?: ToRefsOptions,
+): ToRefs<T>;
 ```

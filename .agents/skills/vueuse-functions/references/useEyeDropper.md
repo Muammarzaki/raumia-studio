@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useEyeDropper
 
@@ -9,20 +9,20 @@ Reactive [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDr
 ## Usage
 
 ```ts
-import { useEyeDropper } from '@vueuse/core'
+import { useEyeDropper } from "@vueuse/core";
 
-const { isSupported, open, sRGBHex } = useEyeDropper()
+const { isSupported, open, sRGBHex } = useEyeDropper();
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <UseEyeDropper v-slot="{ isSupported, sRGBHex, open }">
-    <button :disabled="!isSupported" @click="() => open()">
-      sRGBHex: {{ sRGBHex }}
-    </button>
-  </UseEyeDropper>
+	<UseEyeDropper v-slot="{ isSupported, sRGBHex, open }">
+		<button :disabled="!isSupported" @click="() => open()">
+			sRGBHex: {{ sRGBHex }}
+		</button>
+	</UseEyeDropper>
 </template>
 ```
 
@@ -30,34 +30,34 @@ const { isSupported, open, sRGBHex } = useEyeDropper()
 
 ```ts
 export interface EyeDropperOpenOptions {
-  /**
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal
-   */
-  signal?: AbortSignal
+	/**
+	 * @see https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal
+	 */
+	signal?: AbortSignal;
 }
 export interface EyeDropper {
-  new (): EyeDropper
-  open: (options?: EyeDropperOpenOptions) => Promise<{
-    sRGBHex: string
-  }>
-  [Symbol.toStringTag]: "EyeDropper"
+	new (): EyeDropper;
+	open: (options?: EyeDropperOpenOptions) => Promise<{
+		sRGBHex: string;
+	}>;
+	[Symbol.toStringTag]: "EyeDropper";
 }
 export interface UseEyeDropperOptions {
-  /**
-   * Initial sRGBHex.
-   *
-   * @default ''
-   */
-  initialValue?: string
+	/**
+	 * Initial sRGBHex.
+	 *
+	 * @default ''
+	 */
+	initialValue?: string;
 }
 export interface UseEyeDropperReturn extends Supportable {
-  sRGBHex: ShallowRef<string>
-  open: (openOptions?: EyeDropperOpenOptions) => Promise<
-    | {
-        sRGBHex: string
-      }
-    | undefined
-  >
+	sRGBHex: ShallowRef<string>;
+	open: (openOptions?: EyeDropperOpenOptions) => Promise<
+		| {
+				sRGBHex: string;
+		  }
+		| undefined
+	>;
 }
 /**
  * Reactive [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API)
@@ -67,6 +67,6 @@ export interface UseEyeDropperReturn extends Supportable {
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useEyeDropper(
-  options?: UseEyeDropperOptions,
-): UseEyeDropperReturn
+	options?: UseEyeDropperOptions,
+): UseEyeDropperReturn;
 ```

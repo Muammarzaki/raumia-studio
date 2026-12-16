@@ -1,4 +1,5 @@
 ---
+
 title: Template Ref Array Order Not Guaranteed in v-for
 impact: MEDIUM
 impactDescription: Refs collected from v-for may not match source array order, causing index-based bugs
@@ -34,6 +35,7 @@ This caveat is not obvious and can cause hard-to-debug issues when you assume th
 - [ ] Test with dynamic list operations (add, remove, reorder) to verify behavior
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, useTemplateRef, onMounted } from 'vue'
@@ -51,15 +53,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li v-for="item in items" ref="items" :key="item">
-      {{ item }}
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" ref="items" :key="item">
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, useTemplateRef, onMounted } from 'vue'
@@ -82,16 +85,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li
-      v-for="item in items"
-      ref="items"
-      :key="item.id"
-      :data-id="item.id"
-    >
-      {{ item.text }}
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" ref="items" :key="item.id" :data-id="item.id">
+			{{ item.text }}
+		</li>
+	</ul>
 </template>
 ```
 
@@ -126,15 +124,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li
-      v-for="item in items"
-      :key="item"
-      :ref="(el) => setItemRef(el, item)"
-    >
-      {{ item }}
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" :key="item" :ref="(el) => setItemRef(el, item)">
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
@@ -160,13 +154,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul>
-    <li v-for="item in items" ref="items" :key="item">
-      {{ item }}
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" ref="items" :key="item">
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Template Refs - Refs inside v-for](https://vuejs.org/guide/essentials/template-refs.html#refs-inside-v-for)

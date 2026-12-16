@@ -1,4 +1,5 @@
 ---
+
 title: v-model.number Uses parseFloat Not valueAsNumber
 impact: MEDIUM
 impactDescription: .number modifier returns empty string for empty input and uses parseFloat, not native valueAsNumber
@@ -21,15 +22,16 @@ Understanding these differences is crucial when working with numeric forms, espe
 
 **Key Differences:**
 
-| Scenario | `.number` modifier | Native `valueAsNumber` |
-|----------|-------------------|----------------------|
-| Empty input | `''` (empty string) | `NaN` |
-| `"123"` | `123` | `123` |
-| `"123.45"` | `123.45` | `123.45` |
-| `"123abc"` | `123` | `NaN` |
-| `"abc"` | `'abc'` (original string) | `NaN` |
+| Scenario    | `.number` modifier        | Native `valueAsNumber` |
+| ----------- | ------------------------- | ---------------------- |
+| Empty input | `''` (empty string)       | `NaN`                  |
+| `"123"`     | `123`                     | `123`                  |
+| `"123.45"`  | `123.45`                  | `123.45`               |
+| `"123abc"`  | `123`                     | `NaN`                  |
+| `"abc"`     | `'abc'` (original string) | `NaN`                  |
 
 **Problem - Unexpected types:**
+
 ```html
 <script setup>
 import { ref, computed } from 'vue'
@@ -59,6 +61,7 @@ function validatePrice() {
 ```
 
 **Solution - Handle empty string explicitly:**
+
 ```html
 <script setup>
 import { ref, computed } from 'vue'
@@ -86,6 +89,7 @@ const safePrice = computed(() => {
 ```
 
 **Solution - Custom input handling for strict parsing:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -111,14 +115,11 @@ function handlePriceInput(event) {
 </script>
 
 <template>
-  <!-- Manual binding for strict numeric control -->
-  <input
-    :value="price"
-    @input="handlePriceInput"
-    type="number"
-  >
+	<!-- Manual binding for strict numeric control -->
+	<input :value="price" @input="handlePriceInput" type="number">
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Form Input Bindings - .number](https://vuejs.org/guide/essentials/forms.html#number)

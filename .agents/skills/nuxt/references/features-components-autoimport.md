@@ -1,4 +1,5 @@
 ---
+
 name: components-auto-imports
 description: Auto-imported components, lazy loading, and hydration strategies
 ---
@@ -18,11 +19,11 @@ components/
 
 ```vue
 <template>
-  <!-- No imports needed -->
-  <AppHeader />
-  <Card>
-    <Button>Click me</Button>
-  </Card>
+	<!-- No imports needed -->
+	<AppHeader />
+	<Card>
+		<Button>Click me</Button>
+	</Card>
 </template>
 ```
 
@@ -49,16 +50,17 @@ components/
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  components: [
-    {
-      path: '~/components',
-      pathPrefix: false, // Use filename only
-    },
-  ],
-})
+	components: [
+		{
+			path: "~/components",
+			pathPrefix: false, // Use filename only
+		},
+	],
+});
 ```
 
 With `pathPrefix: false`:
+
 ```
 components/base/Button.vue → <Button />
 ```
@@ -77,11 +79,11 @@ Each `components` dir entry accepts `pattern` and `ignore` globs to scan non-sta
 
 ```ts
 export default defineNuxtConfig({
-  components: [
-    // ~/domains/blog/components/PostCard.vue => <PostCard />
-    { path: '~/domains', pattern: '*/components/**', pathPrefix: false },
-  ],
-})
+	components: [
+		// ~/domains/blog/components/PostCard.vue => <PostCard />
+		{ path: "~/domains", pattern: "*/components/**", pathPrefix: false },
+	],
+});
 ```
 
 ## Lazy Loading
@@ -94,13 +96,14 @@ const showChart = ref(false)
 </script>
 
 <template>
-  <!-- Component code loaded only when rendered -->
-  <LazyHeavyChart v-if="showChart" />
-  <button @click="showChart = true">Show Chart</button>
+	<!-- Component code loaded only when rendered -->
+	<LazyHeavyChart v-if="showChart" />
+	<button @click="showChart = true">Show Chart</button>
 </template>
 ```
 
 Benefits:
+
 - Reduces initial bundle size
 - Code-splits component into separate chunk
 - Loads on-demand
@@ -115,7 +118,7 @@ Hydrate when component enters viewport:
 
 ```vue
 <template>
-  <LazyComments hydrate-on-visible />
+	<LazyComments hydrate-on-visible />
 </template>
 ```
 
@@ -125,7 +128,7 @@ Hydrate when browser is idle:
 
 ```vue
 <template>
-  <LazyAnalytics hydrate-on-idle />
+	<LazyAnalytics hydrate-on-idle />
 </template>
 ```
 
@@ -135,11 +138,11 @@ Hydrate on user interaction:
 
 ```vue
 <template>
-  <!-- Hydrates on click, focus, or pointerenter -->
-  <LazyDropdown hydrate-on-interaction />
+	<!-- Hydrates on click, focus, or pointerenter -->
+	<LazyDropdown hydrate-on-interaction />
 
-  <!-- Specific event -->
-  <LazyTooltip hydrate-on-interaction="mouseover" />
+	<!-- Specific event -->
+	<LazyTooltip hydrate-on-interaction="mouseover" />
 </template>
 ```
 
@@ -149,7 +152,7 @@ Hydrate when media query matches:
 
 ```vue
 <template>
-  <LazyMobileMenu hydrate-on-media-query="(max-width: 768px)" />
+	<LazyMobileMenu hydrate-on-media-query="(max-width: 768px)" />
 </template>
 ```
 
@@ -159,7 +162,7 @@ Hydrate after delay (milliseconds):
 
 ```vue
 <template>
-  <LazyAds :hydrate-after="3000" />
+	<LazyAds :hydrate-after="3000" />
 </template>
 ```
 
@@ -173,7 +176,7 @@ const isReady = ref(false)
 </script>
 
 <template>
-  <LazyEditor :hydrate-when="isReady" />
+	<LazyEditor :hydrate-when="isReady" />
 </template>
 ```
 
@@ -183,7 +186,7 @@ Never hydrate (static only):
 
 ```vue
 <template>
-  <LazyStaticFooter hydrate-never />
+	<LazyStaticFooter hydrate-never />
 </template>
 ```
 
@@ -191,7 +194,7 @@ Never hydrate (static only):
 
 ```vue
 <template>
-  <LazyChart hydrate-on-visible @hydrated="onChartReady" />
+	<LazyChart hydrate-on-visible @hydrated="onChartReady" />
 </template>
 
 <script setup>
@@ -212,8 +215,8 @@ components/
 
 ```vue
 <template>
-  <!-- Only rendered in browser -->
-  <BrowserChart />
+	<!-- Only rendered in browser -->
+	<BrowserChart />
 </template>
 ```
 
@@ -226,8 +229,8 @@ components/
 
 ```vue
 <template>
-  <!-- Rendered on server, not hydrated -->
-  <ServerMarkdown :content="markdown" />
+	<!-- Rendered on server, not hydrated -->
+	<ServerMarkdown :content="markdown" />
 </template>
 ```
 
@@ -236,10 +239,10 @@ Requires experimental flag:
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  experimental: {
-    componentIslands: true,
-  },
-})
+	experimental: {
+		componentIslands: true,
+	},
+});
 ```
 
 ### Paired Components
@@ -262,8 +265,8 @@ const dynamicComponent = resolveComponent('MyButton')
 </script>
 
 <template>
-  <component :is="dynamicComponent" />
-  <component :is="SomeComponent" />
+	<component :is="dynamicComponent" />
+	<component :is="SomeComponent" />
 </template>
 ```
 
@@ -282,12 +285,12 @@ import { LazyMountainsList, NuxtLink } from '#components'
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  components: [
-    { path: '~/components/ui', prefix: 'Ui' },
-    { path: '~/components/forms', prefix: 'Form' },
-    '~/components', // Default, should come last
-  ],
-})
+	components: [
+		{ path: "~/components/ui", prefix: "Ui" },
+		{ path: "~/components/forms", prefix: "Form" },
+		"~/components", // Default, should come last
+	],
+});
 ```
 
 ## Global Components
@@ -297,11 +300,11 @@ Register globally (creates async chunks):
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  components: {
-    global: true,
-    dirs: ['~/components'],
-  },
-})
+	components: {
+		global: true,
+		dirs: ["~/components"],
+	},
+});
 ```
 
 Or use `.global.vue` suffix:
@@ -316,10 +319,10 @@ components/
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  components: {
-    dirs: [], // Disable auto-imports
-  },
-})
+	components: {
+		dirs: [], // Disable auto-imports
+	},
+});
 ```
 
 ## Library Authors
@@ -328,18 +331,18 @@ Register components from npm package:
 
 ```ts
 // my-ui-lib/nuxt.ts
-import { addComponentsDir, createResolver, defineNuxtModule } from '@nuxt/kit'
+import { addComponentsDir, createResolver, defineNuxtModule } from "@nuxt/kit";
 
 export default defineNuxtModule({
-  setup() {
-    const resolver = createResolver(import.meta.url)
+	setup() {
+		const resolver = createResolver(import.meta.url);
 
-    addComponentsDir({
-      path: resolver.resolve('./components'),
-      prefix: 'MyUi',
-    })
-  },
-})
+		addComponentsDir({
+			path: resolver.resolve("./components"),
+			prefix: "MyUi",
+		});
+	},
+});
 ```
 
 <!--

@@ -7,6 +7,7 @@
 ## Why This Matters
 
 In SSR applications, hydration mismatches cause:
+
 - Visual flickering as the client re-renders
 - Loss of state in affected components
 - Console warnings in development (silent failures in production)
@@ -25,13 +26,11 @@ const AsyncDashboard = defineAsyncComponent(
 </script>
 
 <template>
-  <!-- Async component directly in Suspense can fail hydration -->
-  <Suspense>
-    <AsyncDashboard />
-    <template #fallback>
-      Loading...
-    </template>
-  </Suspense>
+	<!-- Async component directly in Suspense can fail hydration -->
+	<Suspense>
+		<AsyncDashboard />
+		<template #fallback> Loading... </template>
+	</Suspense>
 </template>
 ```
 
@@ -41,18 +40,18 @@ const AsyncDashboard = defineAsyncComponent(
 
 ```vue
 <template>
-  <!-- Each async component wrapped in its own Suspense -->
-  <div class="dashboard">
-    <Suspense>
-      <AsyncHeader />
-      <template #fallback><HeaderSkeleton /></template>
-    </Suspense>
+	<!-- Each async component wrapped in its own Suspense -->
+	<div class="dashboard">
+		<Suspense>
+			<AsyncHeader />
+			<template #fallback><HeaderSkeleton /></template>
+		</Suspense>
 
-    <Suspense>
-      <AsyncContent />
-      <template #fallback><ContentSkeleton /></template>
-    </Suspense>
-  </div>
+		<Suspense>
+			<AsyncContent />
+			<template #fallback><ContentSkeleton /></template>
+		</Suspense>
+	</div>
 </template>
 ```
 
@@ -60,19 +59,17 @@ const AsyncDashboard = defineAsyncComponent(
 
 ```vue
 <template>
-  <!-- Prevent SSR for problematic async components -->
-  <ClientOnly>
-    <Suspense>
-      <AsyncDashboard />
-      <template #fallback>
-        Loading dashboard...
-      </template>
-    </Suspense>
+	<!-- Prevent SSR for problematic async components -->
+	<ClientOnly>
+		<Suspense>
+			<AsyncDashboard />
+			<template #fallback> Loading dashboard... </template>
+		</Suspense>
 
-    <template #fallback>
-      <DashboardSkeleton />
-    </template>
-  </ClientOnly>
+		<template #fallback>
+			<DashboardSkeleton />
+		</template>
+	</ClientOnly>
 </template>
 ```
 
@@ -118,29 +115,29 @@ onErrorCaptured((err) => {
 </script>
 
 <template>
-  <div v-if="hydrationError" class="hydration-recovery">
-    <!-- Force client-only re-render -->
-    <Suspense v-if="isClient">
-      <AsyncContent />
-      <template #fallback>Recovering...</template>
-    </Suspense>
-  </div>
+	<div v-if="hydrationError" class="hydration-recovery">
+		<!-- Force client-only re-render -->
+		<Suspense v-if="isClient">
+			<AsyncContent />
+			<template #fallback>Recovering...</template>
+		</Suspense>
+	</div>
 
-  <Suspense v-else>
-    <AsyncContent />
-    <template #fallback>Loading...</template>
-  </Suspense>
+	<Suspense v-else>
+		<AsyncContent />
+		<template #fallback>Loading...</template>
+	</Suspense>
 </template>
 ```
 
 ## Common SSR + Suspense Issues
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Hydration mismatch | Async chunk not loaded in time | Wrap with Suspense or use ClientOnly |
-| Empty flash on Safari | Slow chunk loading | Preload critical chunks, use skeleton |
-| useQuery after await error | Vue context lost after await | Put all useQuery calls before any await |
-| Immediate refetch after hydration | staleTime too low | Set appropriate staleTime value |
+| Issue                             | Cause                          | Solution                                |
+| --------------------------------- | ------------------------------ | --------------------------------------- |
+| Hydration mismatch                | Async chunk not loaded in time | Wrap with Suspense or use ClientOnly    |
+| Empty flash on Safari             | Slow chunk loading             | Preload critical chunks, use skeleton   |
+| useQuery after await error        | Vue context lost after await   | Put all useQuery calls before any await |
+| Immediate refetch after hydration | staleTime too low              | Set appropriate staleTime value         |
 
 ## Key Points
 

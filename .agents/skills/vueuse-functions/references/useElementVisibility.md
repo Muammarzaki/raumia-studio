@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useElementVisibility
 
@@ -21,13 +21,13 @@ const targetVisibilityController = useElementVisibility(target2, { controls: tru
 </script>
 
 <template>
-  <div ref="target">
-    <h1>Hello world</h1>
-  </div>
+	<div ref="target">
+		<h1>Hello world</h1>
+	</div>
 
-  <div ref="target2">
-    <h1>Hi there</h1>
-  </div>
+	<div ref="target2">
+		<h1>Hi there</h1>
+	</div>
 </template>
 ```
 
@@ -37,11 +37,11 @@ If you wish to trigger your callback sooner before the element is fully visible,
 the `rootMargin` option (See [MDN IntersectionObserver/rootMargin](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin)).
 
 ```ts
-import { useElementVisibility } from '@vueuse/core'
+import { useElementVisibility } from "@vueuse/core";
 // ---cut---
 const targetIsVisible = useElementVisibility(target, {
-  rootMargin: '0px 0px 100px 0px',
-})
+	rootMargin: "0px 0px 100px 0px",
+});
 ```
 
 ### threshold
@@ -50,8 +50,8 @@ If you want to control the percentage of the visibility required to update the v
 
 ```ts
 const targetIsVisible = useElementVisibility(target, {
-  threshold: 1.0, // 100% visible
-})
+	threshold: 1.0, // 100% visible
+});
 ```
 
 ### controls
@@ -59,11 +59,12 @@ const targetIsVisible = useElementVisibility(target, {
 By default `useElementVisibility` returns a `ShallowRef<boolean>`. Set `controls: true` to receive the visibility ref together with the controls of the underlying `useIntersectionObserver`:
 
 ```ts
-import { useElementVisibility } from '@vueuse/core'
+import { useElementVisibility } from "@vueuse/core";
 // ---cut---
-const { isVisible, isActive, pause, resume, stop, isSupported } = useElementVisibility(target, {
-  controls: true,
-})
+const { isVisible, isActive, pause, resume, stop, isSupported } =
+	useElementVisibility(target, {
+		controls: true,
+	});
 ```
 
 | State         | Type                   | Description                                                                                                                  |
@@ -78,21 +79,21 @@ const { isVisible, isActive, pause, resume, stop, isSupported } = useElementVisi
 With `once: true`, read `isActive` to tell whether tracking has already stopped after the element first became visible:
 
 ```ts
-import { useElementVisibility } from '@vueuse/core'
+import { useElementVisibility } from "@vueuse/core";
 // ---cut---
 const { isVisible, isActive } = useElementVisibility(target, {
-  controls: true,
-  once: true,
-})
+	controls: true,
+	once: true,
+});
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <UseElementVisibility v-slot="{ isVisible }">
-    Is Visible: {{ isVisible }}
-  </UseElementVisibility>
+	<UseElementVisibility v-slot="{ isVisible }">
+		Is Visible: {{ isVisible }}
+	</UseElementVisibility>
 </template>
 ```
 
@@ -122,23 +123,25 @@ function onElementVisibilityWithControls(state) {
 </script>
 
 <template>
-  <div v-element-visibility="onElementVisibility">
-    {{ isVisible ? 'inside' : 'outside' }}
-  </div>
+	<div v-element-visibility="onElementVisibility">
+		{{ isVisible ? 'inside' : 'outside' }}
+	</div>
 
-  <!-- with options -->
-  <div ref="target">
-    <div v-element-visibility="[onElementVisibility, { scrollTarget: target }]">
-      {{ isVisible ? 'inside' : 'outside' }}
-    </div>
-  </div>
+	<!-- with options -->
+	<div ref="target">
+		<div v-element-visibility="[onElementVisibility, { scrollTarget: target }]">
+			{{ isVisible ? 'inside' : 'outside' }}
+		</div>
+	</div>
 
-  <!-- with controls -->
-  <div ref="target2">
-    <div v-element-visibility="[onElementVisibilityWithControls, { controls: true }]">
-      {{ isVisible2 ? 'inside' : 'outside' }}
-    </div>
-  </div>
+	<!-- with controls -->
+	<div ref="target2">
+		<div
+			v-element-visibility="[onElementVisibilityWithControls, { controls: true }]"
+		>
+			{{ isVisible2 ? 'inside' : 'outside' }}
+		</div>
+	</div>
 </template>
 ```
 
@@ -146,38 +149,38 @@ function onElementVisibilityWithControls(state) {
 
 ```ts
 export interface UseElementVisibilityOptions<Controls extends boolean = false>
-  extends
-    ConfigurableWindow,
-    Pick<UseIntersectionObserverOptions, "rootMargin" | "threshold"> {
-  /**
-   * Initial value.
-   *
-   * @default false
-   */
-  initialValue?: boolean
-  /**
-   * The element that is used as the viewport for checking visibility of the target.
-   */
-  scrollTarget?: UseIntersectionObserverOptions["root"]
-  /**
-   * Stop tracking when element visibility changes for the first time
-   *
-   * @default false
-   */
-  once?: boolean
-  /**
-   * Expose more controls
-   *
-   * @default false
-   */
-  controls?: Controls
+	extends ConfigurableWindow,
+		Pick<UseIntersectionObserverOptions, "rootMargin" | "threshold"> {
+	/**
+	 * Initial value.
+	 *
+	 * @default false
+	 */
+	initialValue?: boolean;
+	/**
+	 * The element that is used as the viewport for checking visibility of the target.
+	 */
+	scrollTarget?: UseIntersectionObserverOptions["root"];
+	/**
+	 * Stop tracking when element visibility changes for the first time
+	 *
+	 * @default false
+	 */
+	once?: boolean;
+	/**
+	 * Expose more controls
+	 *
+	 * @default false
+	 */
+	controls?: Controls;
 }
 export type UseElementVisibilityReturn<Controls extends boolean = false> =
-  Controls extends true
-    ? UseElementVisibilityReturnWithControls
-    : ShallowRef<boolean>
-export interface UseElementVisibilityReturnWithControls extends UseIntersectionObserverReturn {
-  isVisible: ShallowRef<boolean>
+	Controls extends true
+		? UseElementVisibilityReturnWithControls
+		: ShallowRef<boolean>;
+export interface UseElementVisibilityReturnWithControls
+	extends UseIntersectionObserverReturn {
+	isVisible: ShallowRef<boolean>;
 }
 /**
  * Tracks the visibility of an element within the viewport.
@@ -185,11 +188,11 @@ export interface UseElementVisibilityReturnWithControls extends UseIntersectionO
  * @see https://vueuse.org/useElementVisibility
  */
 export declare function useElementVisibility(
-  element: MaybeComputedElementRef,
-  options?: UseElementVisibilityOptions<false>,
-): UseElementVisibilityReturn<false>
+	element: MaybeComputedElementRef,
+	options?: UseElementVisibilityOptions<false>,
+): UseElementVisibilityReturn<false>;
 export declare function useElementVisibility(
-  element: MaybeComputedElementRef,
-  options?: UseElementVisibilityOptions<true>,
-): UseElementVisibilityReturn<true>
+	element: MaybeComputedElementRef,
+	options?: UseElementVisibilityOptions<true>,
+): UseElementVisibilityReturn<true>;
 ```

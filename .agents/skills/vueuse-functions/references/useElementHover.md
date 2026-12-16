@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useElementHover
 
@@ -18,9 +18,9 @@ const isHovered = useElementHover(myHoverableElement)
 </script>
 
 <template>
-  <button ref="myHoverableElement">
-    {{ isHovered }}
-  </button>
+	<button ref="myHoverableElement">
+		{{ isHovered }}
+	</button>
 </template>
 ```
 
@@ -38,9 +38,9 @@ function onHover(state: boolean) {
 </script>
 
 <template>
-  <button v-element-hover="onHover">
-    {{ isHovered ? 'Thank you!' : 'Hover me' }}
-  </button>
+	<button v-element-hover="onHover">
+		{{ isHovered ? 'Thank you!' : 'Hover me' }}
+	</button>
 </template>
 ```
 
@@ -58,9 +58,9 @@ function onHover(hovered: boolean) {
 </script>
 
 <template>
-  <button v-element-hover="[onHover, { delayEnter: 1000 }]">
-    <span>{{ isHovered ? 'Thank you!' : 'Hover me' }}</span>
-  </button>
+	<button v-element-hover="[onHover, { delayEnter: 1000 }]">
+		<span>{{ isHovered ? 'Thank you!' : 'Hover me' }}</span>
+	</button>
 </template>
 ```
 
@@ -68,12 +68,12 @@ function onHover(hovered: boolean) {
 
 ```ts
 export interface UseElementHoverOptions extends ConfigurableWindow {
-  delayEnter?: number
-  delayLeave?: number
-  triggerOnRemoval?: boolean
+	delayEnter?: number;
+	delayLeave?: number;
+	triggerOnRemoval?: boolean;
 }
 export declare function useElementHover(
-  el: MaybeRefOrGetter<EventTarget | null | undefined>,
-  options?: UseElementHoverOptions,
-): ShallowRef<boolean>
+	el: MaybeRefOrGetter<EventTarget | null | undefined>,
+	options?: UseElementHoverOptions,
+): ShallowRef<boolean>;
 ```

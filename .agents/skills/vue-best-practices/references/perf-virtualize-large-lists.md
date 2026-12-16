@@ -1,4 +1,5 @@
 ---
+
 title: Virtualize Large Lists to Avoid DOM Overload
 impact: HIGH
 impactDescription: Rendering thousands of list items creates excessive DOM nodes, causing slow renders and high memory usage
@@ -22,14 +23,15 @@ Use a virtualization library when dealing with lists that could exceed 50-100 it
 
 ## Recommended Libraries
 
-| Library | Best For | Notes |
-|---------|----------|-------|
-| `vue-virtual-scroller` | General use, easy setup | Most popular, good defaults |
-| `@tanstack/vue-virtual` | Complex layouts, headless | Framework-agnostic, flexible |
-| `vue-virtual-scroll-grid` | Grid layouts | 2D virtualization |
-| `vueuc/VVirtualList` | Naive UI projects | Part of Naive UI ecosystem |
+| Library                   | Best For                  | Notes                        |
+| ------------------------- | ------------------------- | ---------------------------- |
+| `vue-virtual-scroller`    | General use, easy setup   | Most popular, good defaults  |
+| `@tanstack/vue-virtual`   | Complex layouts, headless | Framework-agnostic, flexible |
+| `vue-virtual-scroll-grid` | Grid layouts              | 2D virtualization            |
+| `vueuc/VVirtualList`      | Naive UI projects         | Part of Naive UI ecosystem   |
 
 **BAD:**
+
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -44,18 +46,15 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- BAD: Renders ALL 10,000 items immediately -->
-  <div class="user-list">
-    <UserCard
-      v-for="user in users"
-      :key="user.id"
-      :user="user"
-    />
-  </div>
+	<!-- BAD: Renders ALL 10,000 items immediately -->
+	<div class="user-list">
+		<UserCard v-for="user in users" :key="user.id" :user="user" />
+	</div>
 </template>
 ```
 
 **GOOD:**
+
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -72,16 +71,16 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- GOOD: Only renders ~20 visible items at a time -->
-  <RecycleScroller
-    class="user-list"
-    :items="users"
-    :item-size="80"
-    key-field="id"
-    v-slot="{ item }"
-  >
-    <UserCard :user="item" />
-  </RecycleScroller>
+	<!-- GOOD: Only renders ~20 visible items at a time -->
+	<RecycleScroller
+		class="user-list"
+		:items="users"
+		:item-size="80"
+		key-field="id"
+		v-slot="{ item }"
+	>
+		<UserCard :user="item" />
+	</RecycleScroller>
 </template>
 
 <style scoped>
@@ -110,17 +109,17 @@ const rowVirtualizer = useVirtualizer({
 </script>
 
 <template>
-  <div ref="parentRef" class="list-container">
-    <div
-      :style="{
+	<div ref="parentRef" class="list-container">
+		<div
+			:style="{
         height: `${rowVirtualizer.getTotalSize()}px`,
         position: 'relative'
       }"
-    >
-      <div
-        v-for="virtualRow in rowVirtualizer.getVirtualItems()"
-        :key="virtualRow.key"
-        :style="{
+		>
+			<div
+				v-for="virtualRow in rowVirtualizer.getVirtualItems()"
+				:key="virtualRow.key"
+				:style="{
           position: 'absolute',
           top: 0,
           left: 0,
@@ -128,11 +127,11 @@ const rowVirtualizer = useVirtualizer({
           height: `${virtualRow.size}px`,
           transform: `translateY(${virtualRow.start}px)`
         }"
-      >
-        <UserCard :user="users[virtualRow.index]" />
-      </div>
-    </div>
-  </div>
+			>
+				<UserCard :user="users[virtualRow.index]" />
+			</div>
+		</div>
+	</div>
 </template>
 
 <style scoped>
@@ -151,33 +150,25 @@ import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
 </script>
 
 <template>
-  <!-- For variable height items, use DynamicScroller -->
-  <DynamicScroller
-    :items="messages"
-    :min-item-size="54"
-    key-field="id"
-  >
-    <template #default="{ item, index, active }">
-      <DynamicScrollerItem
-        :item="item"
-        :active="active"
-        :data-index="index"
-      >
-        <ChatMessage :message="item" />
-      </DynamicScrollerItem>
-    </template>
-  </DynamicScroller>
+	<!-- For variable height items, use DynamicScroller -->
+	<DynamicScroller :items="messages" :min-item-size="54" key-field="id">
+		<template #default="{ item, index, active }">
+			<DynamicScrollerItem :item="item" :active="active" :data-index="index">
+				<ChatMessage :message="item" />
+			</DynamicScrollerItem>
+		</template>
+	</DynamicScroller>
 </template>
 ```
 
 ## Performance Comparison
 
-| Approach | 100 Items | 1,000 Items | 10,000 Items |
-|----------|-----------|-------------|--------------|
-| Regular v-for | ~100 DOM nodes | ~1,000 DOM nodes | ~10,000 DOM nodes |
-| Virtualized | ~20 DOM nodes | ~20 DOM nodes | ~20 DOM nodes |
-| Initial render | Fast | Slow | Very slow / crashes |
-| Virtualized render | Fast | Fast | Fast |
+| Approach           | 100 Items      | 1,000 Items      | 10,000 Items        |
+| ------------------ | -------------- | ---------------- | ------------------- |
+| Regular v-for      | ~100 DOM nodes | ~1,000 DOM nodes | ~10,000 DOM nodes   |
+| Virtualized        | ~20 DOM nodes  | ~20 DOM nodes    | ~20 DOM nodes       |
+| Initial render     | Fast           | Slow             | Very slow / crashes |
+| Virtualized render | Fast           | Fast             | Fast                |
 
 ## When NOT to Virtualize
 

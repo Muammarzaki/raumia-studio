@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # onClickOutside
 
@@ -19,10 +19,8 @@ onClickOutside(target, event => console.log(event))
 </script>
 
 <template>
-  <div ref="target">
-    Hello world
-  </div>
-  <div>Outside element</div>
+	<div ref="target">Hello world</div>
+	<div>Outside element</div>
 </template>
 ```
 
@@ -31,10 +29,10 @@ onClickOutside(target, event => console.log(event))
 By default, `onClickOutside` returns a `stop` function to remove the event listeners.
 
 ```ts
-const stop = onClickOutside(target, handler)
+const stop = onClickOutside(target, handler);
 
 // Later, stop listening
-stop()
+stop();
 ```
 
 ### Controls
@@ -43,21 +41,21 @@ If you need more control over triggering the handler, you can use the `controls`
 
 ```ts
 const { stop, cancel, trigger } = onClickOutside(
-  modalRef,
-  (event) => {
-    modal.value = false
-  },
-  { controls: true },
-)
+	modalRef,
+	(event) => {
+		modal.value = false;
+	},
+	{ controls: true },
+);
 
 // cancel prevents the next click from triggering the handler
-cancel()
+cancel();
 
 // trigger manually fires the handler
-trigger(event)
+trigger(event);
 
 // stop removes all event listeners
-stop()
+stop();
 ```
 
 ### Ignore Elements
@@ -65,13 +63,11 @@ stop()
 Use the `ignore` option to prevent certain elements from triggering the handler. Provide elements as an array of Refs or CSS selectors.
 
 ```ts
-const ignoreElRef = useTemplateRef('ignoreEl')
+const ignoreElRef = useTemplateRef("ignoreEl");
 
-onClickOutside(
-  target,
-  event => console.log(event),
-  { ignore: [ignoreElRef, '.ignore-class', '#ignore-id'] },
-)
+onClickOutside(target, (event) => console.log(event), {
+	ignore: [ignoreElRef, ".ignore-class", "#ignore-id"],
+});
 ```
 
 ### Capture Phase
@@ -79,7 +75,7 @@ onClickOutside(
 By default, the event listener uses the capture phase (`capture: true`). Set `capture: false` to use the bubbling phase instead.
 
 ```ts
-onClickOutside(target, handler, { capture: false })
+onClickOutside(target, handler, { capture: false });
 ```
 
 ### Detect Iframe Clicks
@@ -87,18 +83,16 @@ onClickOutside(target, handler, { capture: false })
 Clicks inside an iframe are not detected by default. Enable `detectIframe` to also trigger the handler when focus moves to an iframe.
 
 ```ts
-onClickOutside(target, handler, { detectIframe: true })
+onClickOutside(target, handler, { detectIframe: true });
 ```
 
 ## Component Usage
 
 ```vue
 <template>
-  <OnClickOutside :options="{ ignore: [/* ... */] }" @trigger="count++">
-    <div>
-      Click Outside of Me
-    </div>
-  </OnClickOutside>
+	<OnClickOutside :options="{ ignore: [/* ... */] }" @trigger="count++">
+		<div>Click Outside of Me</div>
+	</OnClickOutside>
 </template>
 ```
 
@@ -116,12 +110,8 @@ function closeModal() {
 </script>
 
 <template>
-  <button @click="modal = true">
-    Open Modal
-  </button>
-  <div v-if="modal" v-on-click-outside="closeModal">
-    Hello World
-  </div>
+	<button @click="modal = true">Open Modal</button>
+	<div v-if="modal" v-on-click-outside="closeModal">Hello World</div>
 </template>
 ```
 
@@ -146,63 +136,56 @@ const onClickOutsideHandler = [
 </script>
 
 <template>
-  <button @click="modal = true">
-    Open Modal
-  </button>
+	<button @click="modal = true">Open Modal</button>
 
-  <div ref="ignoreElRef">
-    click outside ignore element
-  </div>
+	<div ref="ignoreElRef">click outside ignore element</div>
 
-  <div v-if="modal" v-on-click-outside="onClickOutsideHandler">
-    Hello World
-  </div>
+	<div v-if="modal" v-on-click-outside="onClickOutsideHandler">Hello World</div>
 </template>
 ```
 
 ## Type Declarations
 
 ```ts
-export interface OnClickOutsideOptions<
-  Controls extends boolean = false,
-> extends ConfigurableWindow {
-  /**
-   * List of elements that should not trigger the event,
-   * provided as Refs or CSS Selectors.
-   */
-  ignore?: MaybeRefOrGetter<(MaybeElementRef | string)[]>
-  /**
-   * Use capturing phase for internal event listener.
-   * @default true
-   */
-  capture?: boolean
-  /**
-   * Run handler function if focus moves to an iframe.
-   * @default false
-   */
-  detectIframe?: boolean
-  /**
-   * Use controls to cancel/trigger listener.
-   * @default false
-   */
-  controls?: Controls
+export interface OnClickOutsideOptions<Controls extends boolean = false>
+	extends ConfigurableWindow {
+	/**
+	 * List of elements that should not trigger the event,
+	 * provided as Refs or CSS Selectors.
+	 */
+	ignore?: MaybeRefOrGetter<(MaybeElementRef | string)[]>;
+	/**
+	 * Use capturing phase for internal event listener.
+	 * @default true
+	 */
+	capture?: boolean;
+	/**
+	 * Run handler function if focus moves to an iframe.
+	 * @default false
+	 */
+	detectIframe?: boolean;
+	/**
+	 * Use controls to cancel/trigger listener.
+	 * @default false
+	 */
+	controls?: Controls;
 }
 export type OnClickOutsideHandler<
-  T extends OnClickOutsideOptions<boolean> = OnClickOutsideOptions,
+	T extends OnClickOutsideOptions<boolean> = OnClickOutsideOptions,
 > = (
-  event:
-    | (T["detectIframe"] extends true ? FocusEvent : never)
-    | (T["controls"] extends true ? Event : never)
-    | PointerEvent,
-) => void
+	event:
+		| (T["detectIframe"] extends true ? FocusEvent : never)
+		| (T["controls"] extends true ? Event : never)
+		| PointerEvent,
+) => void;
 export type OnClickOutsideReturn<Controls extends boolean = false> =
-  Controls extends false
-    ? Fn
-    : {
-        stop: Fn
-        cancel: Fn
-        trigger: (event: Event) => void
-      }
+	Controls extends false
+		? Fn
+		: {
+				stop: Fn;
+				cancel: Fn;
+				trigger: (event: Event) => void;
+			};
 /**
  * Listen for clicks outside of an element.
  *
@@ -212,17 +195,17 @@ export type OnClickOutsideReturn<Controls extends boolean = false> =
  * @param options
  */
 export declare function onClickOutside<T extends OnClickOutsideOptions>(
-  target: MaybeComputedElementRef,
-  handler: OnClickOutsideHandler<T>,
-  options?: T,
-): Fn
+	target: MaybeComputedElementRef,
+	handler: OnClickOutsideHandler<T>,
+	options?: T,
+): Fn;
 export declare function onClickOutside<T extends OnClickOutsideOptions<true>>(
-  target: MaybeComputedElementRef,
-  handler: OnClickOutsideHandler<T>,
-  options: T,
+	target: MaybeComputedElementRef,
+	handler: OnClickOutsideHandler<T>,
+	options: T,
 ): {
-  stop: Fn
-  cancel: Fn
-  trigger: (event: Event) => void
-}
+	stop: Fn;
+	cancel: Fn;
+	trigger: (event: Event) => void;
+};
 ```

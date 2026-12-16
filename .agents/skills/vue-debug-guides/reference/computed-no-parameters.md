@@ -1,4 +1,5 @@
 ---
+
 title: Computed Properties Cannot Accept Parameters
 impact: MEDIUM
 impactDescription: Attempting to pass arguments to computed properties fails or defeats caching
@@ -18,6 +19,7 @@ tags: [vue3, computed, methods, parameters, common-mistake]
 - [ ] Prefer method calls in templates for parameterized operations
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -32,9 +34,9 @@ const filteredItems = computed((status) => {  // status will be undefined or pre
 </script>
 
 <template>
-  <!-- BAD: Computed properties don't accept parameters like this -->
-  <p>{{ filteredItems('active') }}</p>
-  <p>{{ formattedPrice(100, 'USD') }}</p>
+	<!-- BAD: Computed properties don't accept parameters like this -->
+	<p>{{ filteredItems('active') }}</p>
+	<p>{{ formattedPrice(100, 'USD') }}</p>
 </template>
 ```
 
@@ -55,6 +57,7 @@ export default {
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -81,16 +84,16 @@ const filteredItems = computed(() => {
 </script>
 
 <template>
-  <!-- GOOD: Use method for parameterized operations -->
-  <p>{{ getFilteredItems('active') }}</p>
-  <p>{{ formatPrice(100, 'USD') }}</p>
+	<!-- GOOD: Use method for parameterized operations -->
+	<p>{{ getFilteredItems('active') }}</p>
+	<p>{{ formatPrice(100, 'USD') }}</p>
 
-  <!-- GOOD: Or use computed with reactive filter state -->
-  <select v-model="statusFilter">
-    <option value="active">Active</option>
-    <option value="inactive">Inactive</option>
-  </select>
-  <p>{{ filteredItems }}</p>
+	<!-- GOOD: Or use computed with reactive filter state -->
+	<select v-model="statusFilter">
+		<option value="active">Active</option>
+		<option value="inactive">Inactive</option>
+	</select>
+	<p>{{ filteredItems }}</p>
 </template>
 ```
 
@@ -115,19 +118,19 @@ const getItemsByStatus = computed(() => {
 </script>
 
 <template>
-  <p>{{ getItemsByStatus('active') }}</p>
+	<p>{{ getItemsByStatus('active') }}</p>
 </template>
 ```
 
 ## When to Use Each Approach
 
-| Scenario | Approach | Caching |
-|----------|----------|---------|
-| Fixed filter based on reactive state | Computed | Yes |
-| Dynamic filter passed as argument | Method | No |
-| Filter options from user selection | Computed + reactive param | Yes |
-| Formatting with variable parameters | Method | No |
-| Composed derivation with argument | Computed returning function | Partial |
+| Scenario                             | Approach                    | Caching |
+| ------------------------------------ | --------------------------- | ------- |
+| Fixed filter based on reactive state | Computed                    | Yes     |
+| Dynamic filter passed as argument    | Method                      | No      |
+| Filter options from user selection   | Computed + reactive param   | Yes     |
+| Formatting with variable parameters  | Method                      | No      |
+| Composed derivation with argument    | Computed returning function | Partial |
 
 ## Make Parameters Reactive
 
@@ -155,5 +158,6 @@ function filterByStatus(status) {
 ```
 
 ## Reference
+
 - [Vue.js Computed Properties](https://vuejs.org/guide/essentials/computed.html)
 - [Vue.js Methods](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#declaring-methods)

@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useFocus
 
@@ -9,16 +9,15 @@ Reactive utility to track or set the focus state of a DOM element. State changes
 ## Basic Usage
 
 ```ts
-import { useFocus } from '@vueuse/core'
+import { useFocus } from "@vueuse/core";
 
-const target = shallowRef()
-const { focused } = useFocus(target)
+const target = shallowRef();
+const { focused } = useFocus(target);
 
 watch(focused, (focused) => {
-  if (focused)
-    console.log('input element has been focused')
-  else console.log('input element has lost focus')
-})
+	if (focused) console.log("input element has been focused");
+	else console.log("input element has lost focus");
+});
 ```
 
 ## Setting initial focus
@@ -26,10 +25,10 @@ watch(focused, (focused) => {
 To focus the element on its first render one can provide the `initialValue` option as `true`. This will trigger a `focus` event on the target element.
 
 ```ts
-import { useFocus } from '@vueuse/core'
+import { useFocus } from "@vueuse/core";
 
-const target = shallowRef()
-const { focused } = useFocus(target, { initialValue: true })
+const target = shallowRef();
+const { focused } = useFocus(target, { initialValue: true });
 ```
 
 ## Change focus state
@@ -46,12 +45,12 @@ const { focused } = useFocus(input)
 </script>
 
 <template>
-  <div>
-    <button type="button" @click="focused = true">
-      Click me to focus input below
-    </button>
-    <input ref="input" type="text">
-  </div>
+	<div>
+		<button type="button" @click="focused = true">
+			Click me to focus input below
+		</button>
+		<input ref="input" type="text">
+	</div>
 </template>
 ```
 
@@ -59,31 +58,31 @@ const { focused } = useFocus(input)
 
 ```ts
 export interface UseFocusOptions extends ConfigurableWindow {
-  /**
-   * Initial value. If set true, then focus will be set on the target
-   *
-   * @default false
-   */
-  initialValue?: boolean
-  /**
-   * Replicate the :focus-visible behavior of CSS
-   *
-   * @default false
-   */
-  focusVisible?: boolean
-  /**
-   * Prevent scrolling to the element when it is focused.
-   *
-   * @default false
-   */
-  preventScroll?: boolean
+	/**
+	 * Initial value. If set true, then focus will be set on the target
+	 *
+	 * @default false
+	 */
+	initialValue?: boolean;
+	/**
+	 * Replicate the :focus-visible behavior of CSS
+	 *
+	 * @default false
+	 */
+	focusVisible?: boolean;
+	/**
+	 * Prevent scrolling to the element when it is focused.
+	 *
+	 * @default false
+	 */
+	preventScroll?: boolean;
 }
 export interface UseFocusReturn {
-  /**
-   * If read as true, then the element has focus. If read as false, then the element does not have focus
-   * If set to true, then the element will be focused. If set to false, the element will be blurred.
-   */
-  focused: WritableComputedRef<boolean>
+	/**
+	 * If read as true, then the element has focus. If read as false, then the element does not have focus
+	 * If set to true, then the element will be focused. If set to false, the element will be blurred.
+	 */
+	focused: WritableComputedRef<boolean>;
 }
 /**
  * Track or set the focus state of a DOM element.
@@ -93,7 +92,7 @@ export interface UseFocusReturn {
  * @param options
  */
 export declare function useFocus(
-  target: MaybeElementRef,
-  options?: UseFocusOptions,
-): UseFocusReturn
+	target: MaybeElementRef,
+	options?: UseFocusOptions,
+): UseFocusReturn;
 ```

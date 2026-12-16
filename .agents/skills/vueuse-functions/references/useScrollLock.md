@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # useScrollLock
 
@@ -21,7 +21,7 @@ isLocked.value = false // unlock
 </script>
 
 <template>
-  <div ref="el" />
+	<div ref="el" />
 </template>
 ```
 
@@ -37,14 +37,12 @@ const toggleLock = useToggle(isLocked)
 </script>
 
 <template>
-  <div v-scroll-lock="isLocked">
-    <div v-for="item in data" :key="item">
-      {{ item }}
-    </div>
-  </div>
-  <button @click="toggleLock()">
-    Toggle lock state
-  </button>
+	<div v-scroll-lock="isLocked">
+		<div v-for="item in data" :key="item">
+			{{ item }}
+		</div>
+	</div>
+	<button @click="toggleLock()">Toggle lock state</button>
 </template>
 ```
 
@@ -58,9 +56,9 @@ const toggleLock = useToggle(isLocked)
  * @param element
  */
 export declare function useScrollLock(
-  element: MaybeRefOrGetter<
-    HTMLElement | SVGElement | Window | Document | null | undefined
-  >,
-  initialState?: boolean,
-): WritableComputedRef<boolean, boolean>
+	element: MaybeRefOrGetter<
+		HTMLElement | SVGElement | Window | Document | null | undefined
+	>,
+	initialState?: boolean,
+): WritableComputedRef<boolean, boolean>;
 ```

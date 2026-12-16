@@ -1,6 +1,6 @@
 ---
-category: Utilities
----
+
+## category: Utilities
 
 # createEventHook
 
@@ -11,20 +11,20 @@ Utility for creating event hooks
 Creating a function that uses `createEventHook`
 
 ```ts
-import { createEventHook } from '@vueuse/core'
+import { createEventHook } from "@vueuse/core";
 
 export function useMyFetch(url) {
-  const fetchResult = createEventHook<Response>()
-  const fetchError = createEventHook<any>()
+	const fetchResult = createEventHook<Response>();
+	const fetchError = createEventHook<any>();
 
-  fetch(url)
-    .then(result => fetchResult.trigger(result))
-    .catch(error => fetchError.trigger(error.message))
+	fetch(url)
+		.then((result) => fetchResult.trigger(result))
+		.catch((error) => fetchError.trigger(error.message));
 
-  return {
-    onResult: fetchResult.on,
-    onError: fetchError.on,
-  }
+	return {
+		onResult: fetchResult.on,
+		onError: fetchError.on,
+	};
 }
 ```
 
@@ -54,27 +54,27 @@ onError((error) => {
  * https://github.com/vuejs/vue-apollo/blob/v4/packages/vue-apollo-composable/src/util/useEventHook.ts
  */
 type Callback<T> =
-  IsAny<T> extends true
-    ? (...param: any) => void
-    : [T] extends [void]
-      ? (...param: unknown[]) => void
-      : [T] extends [any[]]
-        ? (...param: T) => void
-        : (...param: [T, ...unknown[]]) => void
+	IsAny<T> extends true
+		? (...param: any) => void
+		: [T] extends [void]
+			? (...param: unknown[]) => void
+			: [T] extends [any[]]
+				? (...param: T) => void
+				: (...param: [T, ...unknown[]]) => void;
 export type EventHookOn<T = any> = (fn: Callback<T>) => {
-  off: () => void
-}
-export type EventHookOff<T = any> = (fn: Callback<T>) => void
+	off: () => void;
+};
+export type EventHookOff<T = any> = (fn: Callback<T>) => void;
 export type EventHookTrigger<T = any> = (
-  ...param: Parameters<Callback<T>>
-) => Promise<unknown[]>
+	...param: Parameters<Callback<T>>
+) => Promise<unknown[]>;
 export interface EventHook<T = any> {
-  on: EventHookOn<T>
-  off: EventHookOff<T>
-  trigger: EventHookTrigger<T>
-  clear: () => void
+	on: EventHookOn<T>;
+	off: EventHookOff<T>;
+	trigger: EventHookTrigger<T>;
+	clear: () => void;
 }
-export type EventHookReturn<T> = EventHook<T>
+export type EventHookReturn<T> = EventHook<T>;
 /**
  * Utility for creating event hooks
  *
@@ -82,5 +82,5 @@ export type EventHookReturn<T> = EventHook<T>
  *
  * @__NO_SIDE_EFFECTS__
  */
-export declare function createEventHook<T = any>(): EventHookReturn<T>
+export declare function createEventHook<T = any>(): EventHookReturn<T>;
 ```

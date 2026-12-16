@@ -1,4 +1,5 @@
 ---
+
 title: TransitionGroup Performance with Large Lists and CSS Frameworks
 impact: MEDIUM
 impactDescription: TransitionGroup can cause noticeable DOM update lag when animating list changes, especially with CSS frameworks
@@ -9,6 +10,7 @@ tags: [vue3, transition-group, animation, performance, list, css-framework]
 # TransitionGroup Performance with Large Lists and CSS Frameworks
 
 **Impact: MEDIUM** - Vue's `<TransitionGroup>` can experience significant DOM update lag when animating list changes, particularly when:
+
 - Using CSS frameworks (Tailwind, Bootstrap, etc.)
 - Performing array operations like `slice()` that change multiple items
 - Working with larger lists
@@ -24,6 +26,7 @@ Without TransitionGroup, DOM updates occur instantly. With it, there can be noti
 - [ ] Profile with Vue DevTools to identify transition bottlenecks
 
 **Problematic Pattern:**
+
 ```vue
 <script setup>
 import { ref } from 'vue'
@@ -37,18 +40,16 @@ function removeItems() {
 </script>
 
 <template>
-  <!-- Potentially slow with large lists or complex CSS -->
-  <TransitionGroup name="list" tag="ul">
-    <li
-      v-for="item in items"
-      :key="item.id"
-      class="p-4 m-2 rounded-lg shadow-md bg-gradient-to-r from-blue-500 to-purple-600
-             hover:shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105
-             border border-gray-200 flex items-center justify-between"
-    >
-      {{ item.name }}
-    </li>
-  </TransitionGroup>
+	<!-- Potentially slow with large lists or complex CSS -->
+	<TransitionGroup name="list" tag="ul">
+		<li
+			v-for="item in items"
+			:key="item.id"
+			class="p-4 m-2 rounded-lg shadow-md bg-gradient-to-r from-blue-500 to-purple-600 hover:shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105 border border-gray-200 flex items-center justify-between"
+		>
+			{{ item.name }}
+		</li>
+	</TransitionGroup>
 </template>
 
 <style>
@@ -61,6 +62,7 @@ function removeItems() {
 ```
 
 **Optimized Approach:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -72,16 +74,12 @@ const isAnimating = ref(true)
 </script>
 
 <template>
-  <!-- Simpler classes, shorter transitions -->
-  <TransitionGroup name="list" tag="ul" class="relative">
-    <li
-      v-for="item in items"
-      :key="item.id"
-      class="list-item"
-    >
-      {{ item.name }}
-    </li>
-  </TransitionGroup>
+	<!-- Simpler classes, shorter transitions -->
+	<TransitionGroup name="list" tag="ul" class="relative">
+		<li v-for="item in items" :key="item.id" class="list-item">
+			{{ item.name }}
+		</li>
+	</TransitionGroup>
 </template>
 
 <style>
@@ -139,14 +137,14 @@ async function bulkUpdate(newItems) {
 </script>
 
 <template>
-  <TransitionGroup v-if="animationsEnabled" name="list" tag="ul">
-    <li v-for="item in items" :key="item.id">{{ item.name }}</li>
-  </TransitionGroup>
+	<TransitionGroup v-if="animationsEnabled" name="list" tag="ul">
+		<li v-for="item in items" :key="item.id">{{ item.name }}</li>
+	</TransitionGroup>
 
-  <!-- Instant update without animations -->
-  <ul v-else>
-    <li v-for="item in items" :key="item.id">{{ item.name }}</li>
-  </ul>
+	<!-- Instant update without animations -->
+	<ul v-else>
+		<li v-for="item in items" :key="item.id">{{ item.name }}</li>
+	</ul>
 </template>
 ```
 
@@ -158,15 +156,15 @@ import { RecycleScroller } from 'vue-virtual-scroller'
 </script>
 
 <template>
-  <!-- Use a virtual list library for large datasets -->
-  <RecycleScroller
-    :items="items"
-    :item-size="50"
-    key-field="id"
-    v-slot="{ item }"
-  >
-    <div class="list-item">{{ item.name }}</div>
-  </RecycleScroller>
+	<!-- Use a virtual list library for large datasets -->
+	<RecycleScroller
+		:items="items"
+		:item-size="50"
+		key-field="id"
+		v-slot="{ item }"
+	>
+		<div class="list-item">{{ item.name }}</div>
+	</RecycleScroller>
 </template>
 ```
 
@@ -198,14 +196,15 @@ import { RecycleScroller } from 'vue-virtual-scroller'
 ```css
 /* For very long lists, defer rendering of off-screen items */
 .list-item {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 50px; /* Estimated height */
+	content-visibility: auto;
+	contain-intrinsic-size: 0 50px; /* Estimated height */
 }
 ```
 
 ## When to Avoid TransitionGroup
 
 Consider alternatives when:
+
 - List updates are frequent (real-time data)
 - List contains 100+ items
 - Items have complex CSS or nested components
@@ -236,6 +235,7 @@ Consider alternatives when:
 ```
 
 ## Reference
+
 - [Vue.js TransitionGroup](https://vuejs.org/guide/built-ins/transition-group.html)
 - [GitHub Issue: transition-group DOM update lag](https://github.com/vuejs/vue/issues/5845)
 - [Vue Virtual Scroller](https://github.com/Akryum/vue-virtual-scroller)

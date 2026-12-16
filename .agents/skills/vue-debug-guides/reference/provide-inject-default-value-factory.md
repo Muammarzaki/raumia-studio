@@ -1,4 +1,5 @@
 ---
+
 title: Use Factory Functions for Non-Primitive Inject Default Values
 impact: MEDIUM
 impactDescription: Using object literals as default values creates shared references across all consuming components
@@ -20,6 +21,7 @@ tags: [vue3, provide-inject, composition-api, memory, shared-state]
 ## The Gotcha: Shared Default References
 
 **Wrong - Object literal creates shared reference:**
+
 ```vue
 <script setup>
 import { inject } from 'vue'
@@ -35,6 +37,7 @@ config.debug = true
 ```
 
 **Correct - Factory function creates unique instance:**
+
 ```vue
 <script setup>
 import { inject } from 'vue'
@@ -51,10 +54,10 @@ The `inject()` function has multiple signatures:
 
 ```ts
 // Simple default value (OK for primitives)
-inject(key, defaultValue)
+inject(key, defaultValue);
 
 // Factory function for non-primitives (REQUIRED for objects/arrays)
-inject(key, factoryFunction, true)
+inject(key, factoryFunction, true);
 ```
 
 The third argument `true` tells Vue that the second argument is a factory function, not the default value itself.
@@ -125,26 +128,26 @@ In Options API, use the object syntax with a `default` factory function:
 
 ```js
 export default {
-  inject: {
-    // Primitive - can use literal
-    theme: {
-      from: 'theme',
-      default: 'light'
-    },
+	inject: {
+		// Primitive - can use literal
+		theme: {
+			from: "theme",
+			default: "light",
+		},
 
-    // Object - MUST use factory
-    config: {
-      from: 'config',
-      default: () => ({ debug: false })
-    },
+		// Object - MUST use factory
+		config: {
+			from: "config",
+			default: () => ({ debug: false }),
+		},
 
-    // Array - MUST use factory
-    permissions: {
-      from: 'permissions',
-      default: () => []
-    }
-  }
-}
+		// Array - MUST use factory
+		permissions: {
+			from: "permissions",
+			default: () => [],
+		},
+	},
+};
 ```
 
 ## Real-World Example: Form Context
@@ -185,23 +188,27 @@ const formContext = inject('formContext', () => ({
 ## TypeScript: Typing Factory Defaults
 
 ```ts
-import { inject } from 'vue'
-import type { InjectionKey } from 'vue'
+import { inject } from "vue";
+import type { InjectionKey } from "vue";
 
 interface Config {
-  apiUrl: string
-  debug: boolean
-  features: string[]
+	apiUrl: string;
+	debug: boolean;
+	features: string[];
 }
 
-const ConfigKey: InjectionKey<Config> = Symbol('config')
+const ConfigKey: InjectionKey<Config> = Symbol("config");
 
 // TypeScript understands the factory return type
-const config = inject(ConfigKey, () => ({
-  apiUrl: 'https://api.example.com',
-  debug: false,
-  features: []
-}), true)
+const config = inject(
+	ConfigKey,
+	() => ({
+		apiUrl: "https://api.example.com",
+		debug: false,
+		features: [],
+	}),
+	true,
+);
 ```
 
 ## Common Mistake in Testing
@@ -210,35 +217,36 @@ This gotcha often appears in tests where components are rendered without provide
 
 ```ts
 // test.spec.ts
-import { mount } from '@vue/test-utils'
-import MyComponent from './MyComponent.vue'
+import { mount } from "@vue/test-utils";
+import MyComponent from "./MyComponent.vue";
 
 // Without provider, all test instances share the wrong default
-it('test 1', () => {
-  const wrapper = mount(MyComponent)
-  wrapper.vm.config.debug = true // Pollutes other tests!
-})
+it("test 1", () => {
+	const wrapper = mount(MyComponent);
+	wrapper.vm.config.debug = true; // Pollutes other tests!
+});
 
-it('test 2', () => {
-  const wrapper = mount(MyComponent)
-  // Might fail because debug is still true from test 1
-})
+it("test 2", () => {
+	const wrapper = mount(MyComponent);
+	// Might fail because debug is still true from test 1
+});
 ```
 
 **Fix: Use factory functions in the component, or provide in tests:**
 
 ```ts
-it('test with provider', () => {
-  const wrapper = mount(MyComponent, {
-    global: {
-      provide: {
-        config: { debug: false, apiUrl: '' }
-      }
-    }
-  })
-})
+it("test with provider", () => {
+	const wrapper = mount(MyComponent, {
+		global: {
+			provide: {
+				config: { debug: false, apiUrl: "" },
+			},
+		},
+	});
+});
 ```
 
 ## Reference
+
 - [Vue.js inject() API Reference](https://vuejs.org/api/composition-api-dependency-injection.html#inject)
 - [Vue.js Provide/Inject Guide](https://vuejs.org/guide/components/provide-inject.html)

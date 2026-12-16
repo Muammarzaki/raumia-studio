@@ -1,4 +1,5 @@
 ---
+
 title: Use flush post When Accessing Updated DOM in Watchers
 impact: MEDIUM
 impactDescription: Default watcher timing runs before DOM updates, causing stale DOM reads
@@ -18,6 +19,7 @@ tags: [vue3, watch, watchers, flush, DOM, timing, post]
 - [ ] Remember default timing is ideal for most non-DOM operations
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, watch, watchEffect } from 'vue'
@@ -42,16 +44,17 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="counter">{{ count }}</div>
-  <ul>
-    <li v-for="item in listItems" :key="item" class="list-item">
-      {{ item }}
-    </li>
-  </ul>
+	<div class="counter">{{ count }}</div>
+	<ul>
+		<li v-for="item in listItems" :key="item" class="list-item">
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, watch, watchEffect, watchPostEffect } from 'vue'
@@ -89,66 +92,70 @@ watchEffect(
 </script>
 
 <template>
-  <div class="counter">{{ count }}</div>
-  <ul>
-    <li v-for="item in listItems" :key="item" class="list-item">
-      {{ item }}
-    </li>
-  </ul>
+	<div class="counter">{{ count }}</div>
+	<ul>
+		<li v-for="item in listItems" :key="item" class="list-item">
+			{{ item }}
+		</li>
+	</ul>
 </template>
 ```
 
 ## Flush Timing Options
 
 ```javascript
-import { watch, watchEffect, watchPostEffect, watchSyncEffect } from 'vue'
+import { watch, watchEffect, watchPostEffect, watchSyncEffect } from "vue";
 
 // Default: 'pre' - runs before component DOM update
-watch(source, callback)  // Same as { flush: 'pre' }
+watch(source, callback); // Same as { flush: 'pre' }
 
 // Post: runs after component DOM update
-watch(source, callback, { flush: 'post' })
-watchPostEffect(callback)  // Shorthand
+watch(source, callback, { flush: "post" });
+watchPostEffect(callback); // Shorthand
 
 // Sync: runs immediately when reactive value changes
 // USE WITH CAUTION - no batching, fires on every mutation
-watch(source, callback, { flush: 'sync' })
-watchSyncEffect(callback)  // Shorthand
+watch(source, callback, { flush: "sync" });
+watchSyncEffect(callback); // Shorthand
 ```
 
 ## When to Use Each Flush Timing
 
-| Timing | Use Case |
-|--------|----------|
-| `'pre'` (default) | Logic that doesn't need DOM access |
-| `'post'` | Reading or measuring updated DOM |
-| `'sync'` | Debug logging, simple boolean flags only |
+| Timing            | Use Case                                 |
+| ----------------- | ---------------------------------------- |
+| `'pre'` (default) | Logic that doesn't need DOM access       |
+| `'post'`          | Reading or measuring updated DOM         |
+| `'sync'`          | Debug logging, simple boolean flags only |
 
 ## Sync Watcher Warning
 
 ```javascript
-import { ref, watch } from 'vue'
+import { ref, watch } from "vue";
 
-const items = ref([1, 2, 3])
+const items = ref([1, 2, 3]);
 
 // DANGEROUS: Fires for EVERY array mutation
 watch(
-  items,
-  () => {
-    console.log('Changed!')  // Called 3 times for push, push, push
-  },
-  { flush: 'sync' }
-)
+	items,
+	() => {
+		console.log("Changed!"); // Called 3 times for push, push, push
+	},
+	{ flush: "sync" },
+);
 
 // This triggers the watcher 3 times synchronously
-items.value.push(4)
-items.value.push(5)
-items.value.push(6)
+items.value.push(4);
+items.value.push(5);
+items.value.push(6);
 
 // Better: Use default flush which batches updates
-watch(items, () => {
-  console.log('Changed!')  // Called once after all mutations
-}, { deep: true })
+watch(
+	items,
+	() => {
+		console.log("Changed!"); // Called once after all mutations
+	},
+	{ deep: true },
+);
 ```
 
 ## Practical Example: Auto-scroll
@@ -177,13 +184,14 @@ function addMessage(text) {
 </script>
 
 <template>
-  <div ref="containerRef" class="messages">
-    <div v-for="msg in messages" :key="msg.timestamp">
-      {{ msg.text }}
-    </div>
-  </div>
+	<div ref="containerRef" class="messages">
+		<div v-for="msg in messages" :key="msg.timestamp">
+			{{ msg.text }}
+		</div>
+	</div>
 </template>
 ```
 
 ## Reference
+
 - [Vue.js Watchers - Callback Flush Timing](https://vuejs.org/guide/essentials/watchers.html#callback-flush-timing)

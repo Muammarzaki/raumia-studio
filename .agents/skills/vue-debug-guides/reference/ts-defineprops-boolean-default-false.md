@@ -1,4 +1,5 @@
 ---
+
 title: Boolean Props Default to false, Not undefined
 impact: MEDIUM
 impactDescription: TypeScript expects optional boolean to be undefined but Vue defaults it to false, causing type confusion
@@ -35,9 +36,9 @@ if (props.disabled === undefined) {
 </script>
 
 <template>
-  <!-- When used without the prop -->
-  <MyComponent />
-  <!-- disabled is false, NOT undefined -->
+	<!-- When used without the prop -->
+	<MyComponent />
+	<!-- disabled is false, NOT undefined -->
 </template>
 ```
 
@@ -59,6 +60,7 @@ Vue has special "boolean casting" behavior inherited from HTML boolean attribute
 ```
 
 This is by design to match how HTML works:
+
 ```html
 <!-- HTML: presence means true, absence means false -->
 <button disabled>Can't click</button>
@@ -143,9 +145,9 @@ Vue also has special behavior when Boolean and String are both valid:
 ```typescript
 // Order matters in runtime declaration!
 defineProps({
-  // Boolean first: empty string becomes true
-  disabled: [Boolean, String]
-})
+	// Boolean first: empty string becomes true
+	disabled: [Boolean, String],
+});
 
 // <MyComponent disabled /> → disabled = true
 // <MyComponent disabled="" /> → disabled = true
@@ -153,9 +155,9 @@ defineProps({
 
 ```typescript
 defineProps({
-  // String first: empty string stays as string
-  disabled: [String, Boolean]
-})
+	// String first: empty string stays as string
+	disabled: [String, Boolean],
+});
 
 // <MyComponent disabled /> → disabled = ''
 // <MyComponent disabled="" /> → disabled = ''
@@ -179,8 +181,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- Bug: undefined becomes false, not "inherit system preference" -->
-  <ThemeToggle :darkMode="userPreferences.darkMode" />
+	<!-- Bug: undefined becomes false, not "inherit system preference" -->
+	<ThemeToggle :darkMode="userPreferences.darkMode" />
 </template>
 ```
 
@@ -196,8 +198,8 @@ const userPreferences = ref<{
 </script>
 
 <template>
-  <!-- Now ThemeToggle can distinguish between null and false -->
-  <ThemeToggle :darkMode="userPreferences.darkMode" />
+	<!-- Now ThemeToggle can distinguish between null and false -->
+	<ThemeToggle :darkMode="userPreferences.darkMode" />
 </template>
 ```
 
@@ -207,10 +209,10 @@ The Vue type system handles this, but it can be confusing:
 
 ```typescript
 interface Props {
-  disabled?: boolean
+	disabled?: boolean;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 // At compile time: boolean | undefined
 // At runtime: boolean (never undefined due to Vue's boolean casting)
@@ -220,6 +222,7 @@ const props = defineProps<Props>()
 ```
 
 ## Reference
+
 - [Vue.js Props - Boolean Casting](https://vuejs.org/guide/components/props.html#boolean-casting)
 - [GitHub Issue: Boolean props default to false](https://github.com/vuejs/core/issues/8576)
 - [TypeScript Vue 3 Props](https://madewithlove.com/blog/typescript-vue-3-and-strongly-typed-props/)

@@ -1,4 +1,5 @@
 ---
+
 title: Select Element iOS Bug - Always Include Disabled Placeholder Option
 impact: HIGH
 impactDescription: On iOS, users cannot select the first option if v-model initial value doesn't match any option
@@ -20,6 +21,7 @@ This is a platform-specific bug that only manifests on iOS Safari. Desktop brows
 - [ ] Consider this for any user-facing forms, especially on mobile-first apps
 
 **Problem - iOS users cannot select first option:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -42,6 +44,7 @@ const selected = ref('')
 ```
 
 **Solution - Add disabled placeholder option:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -88,4 +91,5 @@ const country = ref('us')  // Pre-selects "United States"
 ```
 
 ## Reference
+
 - [Vue.js Form Input Bindings - Select](https://vuejs.org/guide/essentials/forms.html#select)

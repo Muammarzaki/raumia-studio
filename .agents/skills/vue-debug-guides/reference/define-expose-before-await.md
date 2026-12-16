@@ -1,4 +1,5 @@
 ---
+
 title: defineExpose Must Be Called Before Any Await
 impact: HIGH
 impactDescription: Properties exposed after await are inaccessible to parent component refs
@@ -20,6 +21,7 @@ The compiler transforms top-level await, and code after await runs in a differen
 - [ ] Test parent ref access when using async setup
 
 **Incorrect:**
+
 ```vue
 <!-- ChildComponent.vue -->
 <script setup>
@@ -45,7 +47,7 @@ defineExpose({
 </script>
 
 <template>
-  <div>{{ data }}</div>
+	<div>{{ data }}</div>
 </template>
 ```
 
@@ -65,13 +67,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <Suspense>
-    <ChildComponent ref="childRef" />
-  </Suspense>
+	<Suspense>
+		<ChildComponent ref="childRef" />
+	</Suspense>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <!-- ChildComponent.vue -->
 <script setup>
@@ -97,7 +100,7 @@ data.value = await response.json()
 </script>
 
 <template>
-  <div>{{ data }}</div>
+	<div>{{ data }}</div>
 </template>
 ```
 
@@ -135,8 +138,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="loading">Loading...</div>
-  <div v-else>{{ data }}</div>
+	<div v-if="loading">Loading...</div>
+	<div v-else>{{ data }}</div>
 </template>
 ```
 
@@ -188,5 +191,6 @@ async setup() {
 ```
 
 ## Reference
+
 - [Vue.js Script Setup - defineExpose](https://vuejs.org/api/sfc-script-setup.html#defineexpose)
 - [Vue.js Async Components](https://vuejs.org/guide/components/async.html)

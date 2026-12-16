@@ -1,4 +1,5 @@
 ---
+
 title: Never Use v-if and v-for on the Same Element
 impact: HIGH
 impactDescription: Causes confusing precedence issues and Vue 2 to 3 migration bugs
@@ -20,6 +21,7 @@ The ESLint rule `vue/no-use-v-if-with-v-for` enforces this best practice.
 - [ ] Enable eslint-plugin-vue rule `vue/no-use-v-if-with-v-for`
 
 **Incorrect:**
+
 ```html
 <!-- WRONG: v-if and v-for on same element - ambiguous precedence -->
 <template>
@@ -51,6 +53,7 @@ The ESLint rule `vue/no-use-v-if-with-v-for` enforces this best practice.
 ```
 
 **Correct:**
+
 ```html
 <!-- CORRECT: Filter with computed property -->
 <script setup>
@@ -117,20 +120,19 @@ const activeUsers = computed(() =>
 // 4. Testable - can unit test the filtering logic
 // 5. No ambiguity about intent
 
-const activeUsers = computed(() =>
-  users.value.filter(u => u.isActive)
-)
+const activeUsers = computed(() => users.value.filter((u) => u.isActive));
 
 // Can add more complex filtering
 const filteredUsers = computed(() =>
-  users.value
-    .filter(u => u.isActive)
-    .filter(u => u.role === selectedRole.value)
-    .sort((a, b) => a.name.localeCompare(b.name))
-)
+	users.value
+		.filter((u) => u.isActive)
+		.filter((u) => u.role === selectedRole.value)
+		.sort((a, b) => a.name.localeCompare(b.name)),
+);
 ```
 
 ## Reference
+
 - [Vue.js Style Guide - Avoid v-if with v-for](https://vuejs.org/style-guide/rules-essential.html#avoid-v-if-with-v-for)
 - [Vue 3 Migration Guide - v-if vs v-for Precedence](https://v3-migration.vuejs.org/breaking-changes/v-if-v-for)
 - [ESLint Plugin Vue - no-use-v-if-with-v-for](https://eslint.vuejs.org/rules/no-use-v-if-with-v-for)

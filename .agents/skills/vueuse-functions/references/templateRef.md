@@ -1,6 +1,6 @@
 ---
-category: Component
----
+
+## category: Component
 
 ::: info
 This function will be removed in future version.
@@ -30,23 +30,23 @@ export default {
 </script>
 
 <template>
-  <div ref="target" />
+	<div ref="target" />
 </template>
 ```
 
 ### With JSX/TSX
 
 ```tsx
-import { templateRef } from '@vueuse/core'
+import { templateRef } from "@vueuse/core";
 
 export default {
-  setup() {
-    const target = templateRef<HTMLElement | null>('target', null)
+	setup() {
+		const target = templateRef<HTMLElement | null>("target", null);
 
-    // use string ref
-    return () => <div ref="target"></div>
-  },
-}
+		// use string ref
+		return () => <div ref="target"></div>;
+	},
+};
 ```
 
 ### `<script setup>`
@@ -61,7 +61,7 @@ const target = ref<HTMLElement | null>(null)
 </script>
 
 <template>
-  <div ref="target" />
+	<div ref="target" />
 </template>
 ```
 
@@ -80,7 +80,7 @@ const target = ref<HTMLElement | null>(null)
  * @__NO_SIDE_EFFECTS__
  */
 export declare function templateRef<
-  T extends HTMLElement | SVGElement | Component | null,
-  Keys extends string = string,
->(key: Keys, initialValue?: T | null): Readonly<Ref<T>>
+	T extends HTMLElement | SVGElement | Component | null,
+	Keys extends string = string,
+>(key: Keys, initialValue?: T | null): Readonly<Ref<T>>;
 ```

@@ -16,9 +16,9 @@ When a Vue 3 component has multiple root elements, class and style bindings from
 ```vue
 <!-- ChildComponent.vue - WRONG: classes from parent won't apply -->
 <template>
-  <header>Header</header>
-  <main>Content</main>
-  <footer>Footer</footer>
+	<header>Header</header>
+	<main>Content</main>
+	<footer>Footer</footer>
 </template>
 
 <!-- Parent usage -->
@@ -31,16 +31,16 @@ When a Vue 3 component has multiple root elements, class and style bindings from
 ```vue
 <!-- ChildComponent.vue - CORRECT: explicitly bind $attrs.class -->
 <template>
-  <header>Header</header>
-  <main :class="$attrs.class" :style="$attrs.style">Content</main>
-  <footer>Footer</footer>
+	<header>Header</header>
+	<main :class="$attrs.class" :style="$attrs.style">Content</main>
+	<footer>Footer</footer>
 </template>
 
 <!-- Or bind all attrs to one element -->
 <template>
-  <header>Header</header>
-  <main v-bind="$attrs">Content</main>
-  <footer>Footer</footer>
+	<header>Header</header>
+	<main v-bind="$attrs">Content</main>
+	<footer>Footer</footer>
 </template>
 ```
 
@@ -54,9 +54,9 @@ const attrs = useAttrs()
 </script>
 
 <template>
-  <header>Header</header>
-  <main :class="attrs.class">Content</main>
-  <footer>Footer</footer>
+	<header>Header</header>
+	<main :class="attrs.class">Content</main>
+	<footer>Footer</footer>
 </template>
 ```
 
@@ -77,9 +77,9 @@ const attrs = useAttrs()
 </script>
 
 <template>
-  <div class="wrapper">
-    <input v-bind="attrs" />
-  </div>
+	<div class="wrapper">
+		<input v-bind="attrs">
+	</div>
 </template>
 ```
 

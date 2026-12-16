@@ -1,6 +1,6 @@
 ---
-category: Utilities
----
+
+## category: Utilities
 
 # useCycleList
 
@@ -11,47 +11,47 @@ Cycle through a list of items.
 ## Usage
 
 ```ts
-import { useCycleList } from '@vueuse/core'
+import { useCycleList } from "@vueuse/core";
 
 const { state, next, prev, go } = useCycleList([
-  'Dog',
-  'Cat',
-  'Lizard',
-  'Shark',
-  'Whale',
-  'Dolphin',
-  'Octopus',
-  'Seal',
-])
+	"Dog",
+	"Cat",
+	"Lizard",
+	"Shark",
+	"Whale",
+	"Dolphin",
+	"Octopus",
+	"Seal",
+]);
 
-console.log(state.value) // 'Dog'
+console.log(state.value); // 'Dog'
 
-prev()
+prev();
 
-console.log(state.value) // 'Seal'
+console.log(state.value); // 'Seal'
 
-go(3)
+go(3);
 
-console.log(state.value) // 'Shark'
+console.log(state.value); // 'Shark'
 ```
 
 ## Type Declarations
 
 ```ts
 export interface UseCycleListOptions<T> {
-  /**
-   * The initial value of the state.
-   * A ref can be provided to reuse.
-   */
-  initialValue?: MaybeRef<T>
-  /**
-   * The default index when
-   */
-  fallbackIndex?: number
-  /**
-   * Custom function to get the index of the current value.
-   */
-  getIndexOf?: (value: T, list: T[]) => number
+	/**
+	 * The initial value of the state.
+	 * A ref can be provided to reuse.
+	 */
+	initialValue?: MaybeRef<T>;
+	/**
+	 * The default index when
+	 */
+	fallbackIndex?: number;
+	/**
+	 * Custom function to get the index of the current value.
+	 */
+	getIndexOf?: (value: T, list: T[]) => number;
 }
 /**
  * Cycle through a list of items
@@ -59,17 +59,17 @@ export interface UseCycleListOptions<T> {
  * @see https://vueuse.org/useCycleList
  */
 export declare function useCycleList<T>(
-  list: MaybeRefOrGetter<T[]>,
-  options?: UseCycleListOptions<T>,
-): UseCycleListReturn<T>
+	list: MaybeRefOrGetter<T[]>,
+	options?: UseCycleListOptions<T>,
+): UseCycleListReturn<T>;
 export interface UseCycleListReturn<T> {
-  state: ShallowRef<T>
-  index: WritableComputedRef<number>
-  next: (n?: number) => T
-  prev: (n?: number) => T
-  /**
-   * Go to a specific index
-   */
-  go: (i: number) => T
+	state: ShallowRef<T>;
+	index: WritableComputedRef<number>;
+	next: (n?: number) => T;
+	prev: (n?: number) => T;
+	/**
+	 * Go to a specific index
+	 */
+	go: (i: number) => T;
 }
 ```

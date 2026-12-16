@@ -1,4 +1,5 @@
 ---
+
 title: TransitionGroup Move Animation Requires Position Absolute on Leaving Items
 impact: HIGH
 impactDescription: Without position absolute, surrounding items jump instead of smoothly animating
@@ -20,13 +21,14 @@ The fix is to set `position: absolute` on the `leave-active` class so leaving it
 - [ ] Test with rapid add/remove operations to verify smooth animations
 
 **Incorrect - Items jump instead of moving:**
+
 ```vue
 <template>
-  <TransitionGroup name="list" tag="ul">
-    <li v-for="item in items" :key="item.id">
-      {{ item.name }}
-    </li>
-  </TransitionGroup>
+	<TransitionGroup name="list" tag="ul">
+		<li v-for="item in items" :key="item.id">
+			{{ item.name }}
+		</li>
+	</TransitionGroup>
 </template>
 
 <style>
@@ -45,13 +47,14 @@ The fix is to set `position: absolute` on the `leave-active` class so leaving it
 ```
 
 **Correct - Smooth move transitions:**
+
 ```vue
 <template>
-  <TransitionGroup name="list" tag="ul">
-    <li v-for="item in items" :key="item.id">
-      {{ item.name }}
-    </li>
-  </TransitionGroup>
+	<TransitionGroup name="list" tag="ul">
+		<li v-for="item in items" :key="item.id">
+			{{ item.name }}
+		</li>
+	</TransitionGroup>
 </template>
 
 <style>
@@ -111,8 +114,8 @@ With position: absolute:
 
 ```css
 .list-leave-active {
-  position: absolute;
-  width: 100%; /* Or specific width to maintain layout during leave */
+	position: absolute;
+	width: 100%; /* Or specific width to maintain layout during leave */
 }
 ```
 
@@ -120,11 +123,12 @@ With position: absolute:
 
 ```css
 .list-leave-active {
-  position: absolute;
-  z-index: -1; /* Optional: put behind other items */
+	position: absolute;
+	z-index: -1; /* Optional: put behind other items */
 }
 ```
 
 ## Reference
+
 - [Vue.js TransitionGroup Move Transitions](https://vuejs.org/guide/built-ins/transition-group.html#move-transitions)
 - [FLIP Animation Technique](https://aerotwist.com/blog/flip-your-animations/)

@@ -1,4 +1,5 @@
 ---
+
 title: Avoid Mutating Methods on Arrays in Computed Properties
 impact: HIGH
 impactDescription: Array mutating methods in computed modify source data causing unexpected behavior
@@ -18,6 +19,7 @@ tags: [vue3, computed, arrays, mutation, sort, reverse]
 - [ ] Be aware which array methods mutate vs return new arrays
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -49,13 +51,14 @@ const sortedUsers = computed(() => {
 </script>
 
 <template>
-  <!-- Original array is corrupted! -->
-  <div>Original: {{ items }}</div>
-  <div>Sorted: {{ sortedItems }}</div>
+	<!-- Original array is corrupted! -->
+	<div>Original: {{ items }}</div>
+	<div>Sorted: {{ sortedItems }}</div>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref, computed } from 'vue'
@@ -93,25 +96,25 @@ const reversedItemsModern = computed(() => {
 </script>
 
 <template>
-  <!-- Original array stays intact -->
-  <div>Original: {{ items }}</div>
-  <div>Sorted: {{ sortedItems }}</div>
-  <div>Reversed: {{ reversedItems }}</div>
+	<!-- Original array stays intact -->
+	<div>Original: {{ items }}</div>
+	<div>Sorted: {{ sortedItems }}</div>
+	<div>Reversed: {{ reversedItems }}</div>
 </template>
 ```
 
 ## Mutating vs Non-Mutating Array Methods
 
-| Mutating (Avoid in Computed) | Non-Mutating (Safe) |
-|------------------------------|---------------------|
-| `sort()` | `toSorted()` (ES2023) |
-| `reverse()` | `toReversed()` (ES2023) |
-| `splice()` | `toSpliced()` (ES2023) |
-| `push()` | `concat()` |
-| `pop()` | `slice(0, -1)` |
-| `shift()` | `slice(1)` |
-| `unshift()` | `[item, ...array]` |
-| `fill()` | `map()` with new values |
+| Mutating (Avoid in Computed) | Non-Mutating (Safe)     |
+| ---------------------------- | ----------------------- |
+| `sort()`                     | `toSorted()` (ES2023)   |
+| `reverse()`                  | `toReversed()` (ES2023) |
+| `splice()`                   | `toSpliced()` (ES2023)  |
+| `push()`                     | `concat()`              |
+| `pop()`                      | `slice(0, -1)`          |
+| `shift()`                    | `slice(1)`              |
+| `unshift()`                  | `[item, ...array]`      |
+| `fill()`                     | `map()` with new values |
 
 ## ES2023 Non-Mutating Alternatives
 
@@ -119,10 +122,10 @@ Modern JavaScript (ES2023) provides non-mutating versions of common array method
 
 ```javascript
 // These return NEW arrays, safe for computed properties
-const sorted = array.toSorted((a, b) => a - b)
-const reversed = array.toReversed()
-const spliced = array.toSpliced(1, 2, 'new')
-const withReplaced = array.with(0, 'newFirst')
+const sorted = array.toSorted((a, b) => a - b);
+const reversed = array.toReversed();
+const spliced = array.toSpliced(1, 2, "new");
+const withReplaced = array.with(0, "newFirst");
 ```
 
 ## Deep Copy for Nested Arrays
@@ -130,19 +133,20 @@ const withReplaced = array.with(0, 'newFirst')
 For arrays of objects where you might mutate nested properties:
 
 ```javascript
-const items = ref([{ name: 'A', values: [1, 2, 3] }])
+const items = ref([{ name: "A", values: [1, 2, 3] }]);
 
 // Shallow copy - nested arrays still shared
-const copied = computed(() => [...items.value])
+const copied = computed(() => [...items.value]);
 
 // Deep copy if you need to mutate nested structures
 const deepCopied = computed(() => {
-  return JSON.parse(JSON.stringify(items.value))
-  // Or use structuredClone():
-  // return structuredClone(items.value)
-})
+	return JSON.parse(JSON.stringify(items.value));
+	// Or use structuredClone():
+	// return structuredClone(items.value)
+});
 ```
 
 ## Reference
+
 - [Vue.js Computed Properties - Avoid Mutating Computed Value](https://vuejs.org/guide/essentials/computed.html#avoid-mutating-computed-value)
 - [MDN Array Methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)

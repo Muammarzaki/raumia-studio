@@ -1,4 +1,5 @@
 ---
+
 title: Suspense Overrides Async Component Loading and Error Options
 impact: MEDIUM
 impactDescription: Async component loading/error options are ignored under a parent Suspense, leading to missing spinners and error UIs
@@ -18,6 +19,7 @@ tags: [vue3, suspense, async-components, loading, error-handling]
 - [ ] Provide a retry path for failed loads
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { defineAsyncComponent } from 'vue'
@@ -31,14 +33,15 @@ const AsyncDashboard = defineAsyncComponent({
 </script>
 
 <template>
-  <Suspense>
-    <AsyncDashboard />
-    <template #fallback>Loading...</template>
-  </Suspense>
+	<Suspense>
+		<AsyncDashboard />
+		<template #fallback>Loading...</template>
+	</Suspense>
 </template>
 ```
 
 **Correct (component handles its own states):**
+
 ```vue
 <script setup>
 import { defineAsyncComponent } from 'vue'
@@ -53,11 +56,12 @@ const AsyncDashboard = defineAsyncComponent({
 </script>
 
 <template>
-  <AsyncDashboard />
+	<AsyncDashboard />
 </template>
 ```
 
 **Correct (parent Suspense owns loading/error UI):**
+
 ```vue
 <script setup>
 import { onErrorCaptured, ref } from 'vue'
@@ -72,13 +76,13 @@ onErrorCaptured((err) => {
 </script>
 
 <template>
-  <ErrorDisplay v-if="error" :error="error" />
+	<ErrorDisplay v-if="error" :error="error" />
 
-  <Suspense v-else>
-    <AsyncDashboard />
-    <template #fallback>
-      <LoadingSpinner />
-    </template>
-  </Suspense>
+	<Suspense v-else>
+		<AsyncDashboard />
+		<template #fallback>
+			<LoadingSpinner />
+		</template>
+	</Suspense>
 </template>
 ```

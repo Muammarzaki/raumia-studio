@@ -1,6 +1,6 @@
 ---
-category: Elements
----
+
+## category: Elements
 
 # useWindowScroll
 
@@ -16,15 +16,9 @@ const { x, y } = useWindowScroll()
 </script>
 
 <template>
-  <div>
-    read current x, y scroll: {{ x }}, {{ y }}
-  </div>
-  <button @click="x = 100">
-    scroll X to 100
-  </button>
-  <button @click="y = 100">
-    scroll Y to 100
-  </button>
+	<div>read current x, y scroll: {{ x }}, {{ y }}</div>
+	<button @click="x = 100">scroll X to 100</button>
+	<button @click="y = 100">scroll Y to 100</button>
 </template>
 ```
 
@@ -32,7 +26,8 @@ const { x, y } = useWindowScroll()
 
 ```ts
 export interface UseWindowScrollOptions
-  extends ConfigurableWindow, UseScrollOptions {}
+	extends ConfigurableWindow,
+		UseScrollOptions {}
 export interface UseWindowScrollReturn extends UseScrollReturn {}
 /**
  * Reactive window scroll.
@@ -41,6 +36,6 @@ export interface UseWindowScrollReturn extends UseScrollReturn {}
  * @param options
  */
 export declare function useWindowScroll(
-  options?: UseWindowScrollOptions,
-): UseWindowScrollReturn
+	options?: UseWindowScrollOptions,
+): UseWindowScrollReturn;
 ```

@@ -1,4 +1,5 @@
 ---
+
 title: State-driven Animations with CSS Transitions and Style Bindings
 impact: LOW
 impactDescription: Combining Vue's reactive style bindings with CSS transitions creates smooth, interactive animations
@@ -33,14 +34,14 @@ function onMousemove(e) {
 </script>
 
 <template>
-  <div
-    @mousemove="onMousemove"
-    :style="{ backgroundColor: `hsl(${hue}, 80%, 50%)` }"
-    class="interactive-area"
-  >
-    <p>Move your mouse across this div...</p>
-    <p>Hue: {{ hue }}</p>
-  </div>
+	<div
+		@mousemove="onMousemove"
+		:style="{ backgroundColor: `hsl(${hue}, 80%, 50%)` }"
+		class="interactive-area"
+	>
+		<p>Move your mouse across this div...</p>
+		<p>Hue: {{ hue }}</p>
+	</div>
 </template>
 
 <style>
@@ -74,17 +75,14 @@ function onMousemove(e) {
 </script>
 
 <template>
-  <div
-    class="container"
-    @mousemove="onMousemove"
-  >
-    <div
-      class="follower"
-      :style="{
+	<div class="container" @mousemove="onMousemove">
+		<div
+			class="follower"
+			:style="{
         transform: `translate(${x}px, ${y}px)`
       }"
-    />
-  </div>
+		/>
+	</div>
 </template>
 
 <style>
@@ -117,18 +115,10 @@ const progress = ref(0)
 </script>
 
 <template>
-  <div class="progress-container">
-    <div
-      class="progress-bar"
-      :style="{ width: `${progress}%` }"
-    />
-  </div>
-  <input
-    type="range"
-    v-model.number="progress"
-    min="0"
-    max="100"
-  />
+	<div class="progress-container">
+		<div class="progress-bar" :style="{ width: `${progress}%` }" />
+	</div>
+	<input type="range" v-model.number="progress" min="0" max="100">
 </template>
 
 <style>
@@ -177,15 +167,15 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    class="hero"
-    :style="{
+	<div
+		class="hero"
+		:style="{
       opacity: heroOpacity,
       transform: `translateY(${scrollOffset}px)`
     }"
-  >
-    <h1>Scroll Down</h1>
-  </div>
+	>
+		<h1>Scroll Down</h1>
+	</div>
 </template>
 
 <style>
@@ -220,13 +210,10 @@ function toggleTheme() {
 </script>
 
 <template>
-  <div
-    class="app"
-    :style="themeStyles"
-  >
-    <button @click="toggleTheme">Toggle Theme</button>
-    <p>Current theme: {{ isDark ? 'Dark' : 'Light' }}</p>
-  </div>
+	<div class="app" :style="themeStyles">
+		<button @click="toggleTheme">Toggle Theme</button>
+		<p>Current theme: {{ isDark ? 'Dark' : 'Light' }}</p>
+	</div>
 </template>
 
 <style>
@@ -262,10 +249,10 @@ watch(targetNumber, (newValue) => {
 </script>
 
 <template>
-  <div>
-    <input v-model.number="targetNumber" type="number" />
-    <p class="counter">{{ displayNumber.toFixed(0) }}</p>
-  </div>
+	<div>
+		<input v-model.number="targetNumber" type="number">
+		<p class="counter">{{ displayNumber.toFixed(0) }}</p>
+	</div>
 </template>
 ```
 

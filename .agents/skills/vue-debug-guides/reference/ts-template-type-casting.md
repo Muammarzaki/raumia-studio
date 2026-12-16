@@ -1,4 +1,5 @@
 ---
+
 title: Use Type Casting in Templates for Union Types
 impact: MEDIUM
 impactDescription: Template expressions with union types cause TypeScript errors even when the runtime type is known
@@ -22,6 +23,7 @@ tags: [typescript, templates, type-casting, union-types, script-setup]
 When a variable has a union type, TypeScript cannot know which specific type it is at template compile time:
 
 **Template with type error:**
+
 ```vue
 <script setup lang="ts">
 // Union type: could be string OR number
@@ -29,8 +31,8 @@ let x: string | number = 1
 </script>
 
 <template>
-  <!-- ERROR: Property 'toFixed' does not exist on type 'string | number' -->
-  {{ x.toFixed(2) }}
+	<!-- ERROR: Property 'toFixed' does not exist on type 'string | number' -->
+	{{ x.toFixed(2) }}
 </template>
 ```
 
@@ -46,8 +48,8 @@ let x: string | number = 1
 </script>
 
 <template>
-  <!-- CORRECT: Cast to number to access toFixed -->
-  {{ (x as number).toFixed(2) }}
+	<!-- CORRECT: Cast to number to access toFixed -->
+	{{ (x as number).toFixed(2) }}
 </template>
 ```
 
@@ -70,8 +72,8 @@ const formattedValue = computed(() => {
 </script>
 
 <template>
-  <!-- Clean template, type-safe logic in script -->
-  {{ formattedValue }}
+	<!-- Clean template, type-safe logic in script -->
+	{{ formattedValue }}
 </template>
 ```
 
@@ -95,12 +97,12 @@ function formatNumber(val: number): string {
 </script>
 
 <template>
-  <div v-if="isNumber(data)">
-    {{ formatNumber(data) }}
-  </div>
-  <div v-else-if="data !== null">
-    {{ data }}
-  </div>
+	<div v-if="isNumber(data)">
+		{{ formatNumber(data) }}
+	</div>
+	<div v-else-if="data !== null">
+		{{ data }}
+	</div>
 </template>
 ```
 
@@ -120,14 +122,15 @@ const response = ref<ApiResponse | null>(null)
 </script>
 
 <template>
-  <div v-if="response?.status === 'success'">
-    <!-- Cast to access data safely -->
-    {{ (response as { data: UserData }).data.name }}
-  </div>
+	<div v-if="response?.status === 'success'">
+		<!-- Cast to access data safely -->
+		{{ (response as { data: UserData }).data.name }}
+	</div>
 </template>
 ```
 
 **Better approach with computed:**
+
 ```vue
 <script setup lang="ts">
 const userData = computed(() => {
@@ -139,9 +142,9 @@ const userData = computed(() => {
 </script>
 
 <template>
-  <div v-if="userData">
-    {{ userData.name }}
-  </div>
+	<div v-if="userData">
+		{{ userData.name }}
+	</div>
 </template>
 ```
 
@@ -157,7 +160,7 @@ function handleInput(event: Event) {
 </script>
 
 <template>
-  <input @input="handleInput" />
+	<input @input="handleInput">
 </template>
 ```
 
@@ -169,34 +172,33 @@ const items = ref<(string | number)[]>([1, 'two', 3])
 </script>
 
 <template>
-  <ul>
-    <li v-for="item in items" :key="item">
-      <!-- Cast when you know the type -->
-      <span v-if="typeof item === 'number'">
-        Number: {{ (item as number).toFixed(1) }}
-      </span>
-      <span v-else>
-        String: {{ (item as string).toUpperCase() }}
-      </span>
-    </li>
-  </ul>
+	<ul>
+		<li v-for="item in items" :key="item">
+			<!-- Cast when you know the type -->
+			<span v-if="typeof item === 'number'">
+				Number: {{ (item as number).toFixed(1) }}
+			</span>
+			<span v-else> String: {{ (item as string).toUpperCase() }} </span>
+		</li>
+	</ul>
 </template>
 ```
 
 ## When Type Casting is Needed
 
-| Scenario | Solution |
-|----------|----------|
-| Union types | Cast to specific type |
+| Scenario       | Solution                                       |
+| -------------- | ---------------------------------------------- |
+| Union types    | Cast to specific type                          |
 | Nullable types | Use optional chaining or cast after null check |
-| Event targets | Cast `event.target` to specific element type |
-| Array methods | Cast when TS can't narrow array item types |
+| Event targets  | Cast `event.target` to specific element type   |
+| Array methods  | Cast when TS can't narrow array item types     |
 
 ## Important Notes
 
 ### Template Type Checking Requirements
 
 Template type checking is enabled when:
+
 1. `<script lang="ts">` or `<script setup lang="ts">` is used
 2. Vue Language Server (Volar) is active in your IDE
 3. For webpack: vue-loader >= 16.8.0 is required
@@ -204,6 +206,7 @@ Template type checking is enabled when:
 ### Avoid Excessive Casting
 
 If you find yourself casting frequently in templates, consider:
+
 - Moving logic to computed properties
 - Using type guards in the script section
 - Refactoring data structures to be more specific

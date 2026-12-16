@@ -1,6 +1,6 @@
 ---
-category: Browser
----
+
+## category: Browser
 
 # useObjectUrl
 
@@ -24,9 +24,9 @@ function onFileChange(event) {
 </script>
 
 <template>
-  <input type="file" @change="onFileChange">
+	<input type="file" @change="onFileChange">
 
-  <a :href="url">Open file</a>
+	<a :href="url">Open file</a>
 </template>
 ```
 
@@ -34,9 +34,9 @@ function onFileChange(event) {
 
 ```vue
 <template>
-  <UseObjectUrl v-slot="url" :object="file">
-    <a :href="url">Open file</a>
-  </UseObjectUrl>
+	<UseObjectUrl v-slot="url" :object="file">
+		<a :href="url">Open file</a>
+	</UseObjectUrl>
 </template>
 ```
 
@@ -50,6 +50,6 @@ function onFileChange(event) {
  * @param object
  */
 export declare function useObjectUrl(
-  object: MaybeRefOrGetter<Blob | MediaSource | null | undefined>,
-): Readonly<ShallowRef<string | undefined, string | undefined>>
+	object: MaybeRefOrGetter<Blob | MediaSource | null | undefined>,
+): Readonly<ShallowRef<string | undefined, string | undefined>>;
 ```

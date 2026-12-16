@@ -15,14 +15,24 @@ function confirmDelete() {
 </script>
 
 <template>
-  <UButton label="Delete" color="error" variant="soft" @click="isOpen = true" />
+	<UButton label="Delete" color="error" variant="soft" @click="isOpen = true" />
 
-  <UModal v-model:open="isOpen" title="Delete item" description="This action cannot be undone. Are you sure?" :ui="{ footer: 'justify-end' }">
-    <template #footer="{ close }">
-      <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
-      <UButton label="Delete" color="error" @click="confirmDelete" />
-    </template>
-  </UModal>
+	<UModal
+		v-model:open="isOpen"
+		title="Delete item"
+		description="This action cannot be undone. Are you sure?"
+		:ui="{ footer: 'justify-end' }"
+	>
+		<template #footer="{ close }">
+			<UButton
+				label="Cancel"
+				color="neutral"
+				variant="outline"
+				@click="close"
+			/>
+			<UButton label="Delete" color="error" @click="confirmDelete" />
+		</template>
+	</UModal>
 </template>
 ```
 
@@ -43,29 +53,38 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <UModal :close="{ onClick: () => emit('close', false) }" :title="title" :description="description">
-    <template #footer>
-      <UButton label="Cancel" color="neutral" variant="outline" @click="emit('close', false)" />
-      <UButton label="Confirm" color="error" @click="emit('close', true)" />
-    </template>
-  </UModal>
+	<UModal
+		:close="{ onClick: () => emit('close', false) }"
+		:title="title"
+		:description="description"
+	>
+		<template #footer>
+			<UButton
+				label="Cancel"
+				color="neutral"
+				variant="outline"
+				@click="emit('close', false)"
+			/>
+			<UButton label="Confirm" color="error" @click="emit('close', true)" />
+		</template>
+	</UModal>
 </template>
 ```
 
 ```ts
 // Usage anywhere
-const overlay = useOverlay()
-const confirm = overlay.create(ConfirmModal)
+const overlay = useOverlay();
+const confirm = overlay.create(ConfirmModal);
 
 async function deleteItem(item) {
-  const instance = confirm.open({
-    title: 'Delete item',
-    description: `Are you sure you want to delete "${item.name}"?`
-  })
+	const instance = confirm.open({
+		title: "Delete item",
+		description: `Are you sure you want to delete "${item.name}"?`,
+	});
 
-  if (await instance.result) {
-    // user confirmed
-  }
+	if (await instance.result) {
+		// user confirmed
+	}
 }
 ```
 
@@ -92,25 +111,40 @@ function onSave() {
 </script>
 
 <template>
-  <UButton label="Add user" @click="isOpen = true" />
+	<UButton label="Add user" @click="isOpen = true" />
 
-  <USlideover v-model:open="isOpen" title="Add user" description="Fill in the details below.">
-    <template #body>
-      <UForm id="user-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
-        <UFormField name="name" label="Name">
-          <UInput v-model="state.name" />
-        </UFormField>
-        <UFormField name="email" label="Email">
-          <UInput v-model="state.email" type="email" />
-        </UFormField>
-      </UForm>
-    </template>
+	<USlideover
+		v-model:open="isOpen"
+		title="Add user"
+		description="Fill in the details below."
+	>
+		<template #body>
+			<UForm
+				id="user-form"
+				:schema="schema"
+				:state="state"
+				class="space-y-4"
+				@submit="onSave"
+			>
+				<UFormField name="name" label="Name">
+					<UInput v-model="state.name" />
+				</UFormField>
+				<UFormField name="email" label="Email">
+					<UInput v-model="state.email" type="email" />
+				</UFormField>
+			</UForm>
+		</template>
 
-    <template #footer="{ close }">
-      <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
-      <UButton type="submit" form="user-form" label="Save" />
-    </template>
-  </USlideover>
+		<template #footer="{ close }">
+			<UButton
+				label="Cancel"
+				color="neutral"
+				variant="outline"
+				@click="close"
+			/>
+			<UButton type="submit" form="user-form" label="Save" />
+		</template>
+	</USlideover>
 </template>
 ```
 
@@ -142,13 +176,24 @@ const groups = [{
 </script>
 
 <template>
-  <UButton label="Search..." icon="i-lucide-search" color="neutral" variant="outline" @click="isOpen = true" />
+	<UButton
+		label="Search..."
+		icon="i-lucide-search"
+		color="neutral"
+		variant="outline"
+		@click="isOpen = true"
+	/>
 
-  <UModal v-model:open="isOpen">
-    <template #content>
-      <UCommandPalette :groups="groups" placeholder="Type a command or search..." close @update:open="isOpen = $event" />
-    </template>
-  </UModal>
+	<UModal v-model:open="isOpen">
+		<template #content>
+			<UCommandPalette
+				:groups="groups"
+				placeholder="Type a command or search..."
+				close
+				@update:open="isOpen = $event"
+			/>
+		</template>
+	</UModal>
 </template>
 ```
 
@@ -160,18 +205,28 @@ const isOpen = ref(false)
 </script>
 
 <template>
-  <UButton label="Options" @click="isOpen = true" />
+	<UButton label="Options" @click="isOpen = true" />
 
-  <UDrawer v-model:open="isOpen" title="Options">
-    <template #body>
-      <div class="space-y-2 p-4">
-        <UButton label="Share" icon="i-lucide-share" block variant="ghost" />
-        <UButton label="Export" icon="i-lucide-download" block variant="ghost" />
-        <USeparator />
-        <UButton label="Delete" icon="i-lucide-trash" block variant="ghost" color="error" />
-      </div>
-    </template>
-  </UDrawer>
+	<UDrawer v-model:open="isOpen" title="Options">
+		<template #body>
+			<div class="space-y-2 p-4">
+				<UButton label="Share" icon="i-lucide-share" block variant="ghost" />
+				<UButton
+					label="Export"
+					icon="i-lucide-download"
+					block
+					variant="ghost"
+				/>
+				<USeparator />
+				<UButton
+					label="Delete"
+					icon="i-lucide-trash"
+					block
+					variant="ghost"
+					color="error"
+				/>
+			</div>
+		</template>
+	</UDrawer>
 </template>
 ```
-

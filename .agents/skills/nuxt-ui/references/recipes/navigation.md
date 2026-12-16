@@ -30,6 +30,7 @@ Patterns for headers, sidebars, breadcrumbs, and tab navigation.
 ## Sidebar navigation (dashboard)
 
 See [dashboard layout](../layouts/dashboard.md) for the full sidebar pattern with `UDashboardSidebar` + `UNavigationMenu`. Key points:
+
 - Pass `:collapsed="collapsed"` to `UNavigationMenu` inside collapsible sidebars
 - Use `NavigationMenuItem[][]` (nested arrays) for separate nav groups
 - Use `#footer` slot for user menu with `UDropdownMenu`
@@ -50,7 +51,7 @@ const breadcrumbs = computed(() => {
 </script>
 
 <template>
-  <UBreadcrumb :items="breadcrumbs" />
+	<UBreadcrumb :items="breadcrumbs" />
 </template>
 ```
 
@@ -74,17 +75,16 @@ const items = [{
 </script>
 
 <template>
-  <UTabs :items="items">
-    <template #overview>
-      <!-- Overview content -->
-    </template>
-    <template #activity>
-      <!-- Activity feed -->
-    </template>
-    <template #members>
-      <!-- Members list -->
-    </template>
-  </UTabs>
+	<UTabs :items="items">
+		<template #overview>
+			<!-- Overview content -->
+		</template>
+		<template #activity>
+			<!-- Activity feed -->
+		</template>
+		<template #members>
+			<!-- Members list -->
+		</template>
+	</UTabs>
 </template>
 ```
-

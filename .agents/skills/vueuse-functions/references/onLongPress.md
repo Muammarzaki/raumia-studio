@@ -1,6 +1,6 @@
 ---
-category: Sensors
----
+
+## category: Sensors
 
 # onLongPress
 
@@ -35,15 +35,11 @@ onLongPress(
 </script>
 
 <template>
-  <p>Long Pressed: {{ longPressedHook }}</p>
+	<p>Long Pressed: {{ longPressedHook }}</p>
 
-  <button ref="htmlRefHook" class="ml-2 button small">
-    Press long
-  </button>
+	<button ref="htmlRefHook" class="ml-2 button small">Press long</button>
 
-  <button class="ml-2 button small" @click="resetHook">
-    Reset
-  </button>
+	<button class="ml-2 button small" @click="resetHook">Reset</button>
 </template>
 ```
 
@@ -52,15 +48,15 @@ onLongPress(
 By default, the handler fires after 500ms. You can customize this with the `delay` option. It can be a number or a function that receives the `PointerEvent`.
 
 ```ts
-import { onLongPress } from '@vueuse/core'
+import { onLongPress } from "@vueuse/core";
 
 // Fixed delay
-onLongPress(target, handler, { delay: 1000 })
+onLongPress(target, handler, { delay: 1000 });
 
 // Dynamic delay based on event
 onLongPress(target, handler, {
-  delay: ev => ev.pointerType === 'touch' ? 800 : 500,
-})
+	delay: (ev) => (ev.pointerType === "touch" ? 800 : 500),
+});
 ```
 
 ### Distance Threshold
@@ -68,13 +64,13 @@ onLongPress(target, handler, {
 The long press will be canceled if the pointer moves more than the threshold (default: 10 pixels). Set to `false` to disable movement detection.
 
 ```ts
-import { onLongPress } from '@vueuse/core'
+import { onLongPress } from "@vueuse/core";
 
 // Custom threshold
-onLongPress(target, handler, { distanceThreshold: 20 })
+onLongPress(target, handler, { distanceThreshold: 20 });
 
 // Disable movement detection
-onLongPress(target, handler, { distanceThreshold: false })
+onLongPress(target, handler, { distanceThreshold: false });
 ```
 
 ### On Mouse Up Callback
@@ -82,13 +78,15 @@ onLongPress(target, handler, { distanceThreshold: false })
 You can provide an `onMouseUp` callback to be notified when the pointer is released.
 
 ```ts
-import { onLongPress } from '@vueuse/core'
+import { onLongPress } from "@vueuse/core";
 
 onLongPress(target, handler, {
-  onMouseUp(duration, distance, isLongPress, pointerEvent) {
-    console.log(`Held for ${duration}ms, moved ${distance}px, long press: ${isLongPress}, x: ${pointerEvent.clientX}`)
-  },
-})
+	onMouseUp(duration, distance, isLongPress, pointerEvent) {
+		console.log(
+			`Held for ${duration}ms, moved ${distance}px, long press: ${isLongPress}, x: ${pointerEvent.clientX}`,
+		);
+	},
+});
 ```
 
 ### Modifiers
@@ -105,11 +103,11 @@ The following modifiers are available:
 
 ```ts
 onLongPress(target, handler, {
-  modifiers: {
-    prevent: true,
-    stop: true,
-  },
-})
+	modifiers: {
+		prevent: true,
+		stop: true,
+	},
+});
 ```
 
 ## Component Usage
@@ -130,19 +128,17 @@ function resetComponent() {
 </script>
 
 <template>
-  <p>Long Pressed: {{ longPressedComponent }}</p>
+	<p>Long Pressed: {{ longPressedComponent }}</p>
 
-  <OnLongPress
-    as="button"
-    class="ml-2 button small"
-    @trigger="onLongPressCallbackComponent"
-  >
-    Press long
-  </OnLongPress>
+	<OnLongPress
+		as="button"
+		class="ml-2 button small"
+		@trigger="onLongPressCallbackComponent"
+	>
+		Press long
+	</OnLongPress>
 
-  <button class="ml-2 button small" @click="resetComponent">
-    Reset
-  </button>
+	<button class="ml-2 button small" @click="resetComponent">Reset</button>
 </template>
 ```
 
@@ -164,25 +160,23 @@ function resetDirective() {
 </script>
 
 <template>
-  <p>Long Pressed: {{ longPressedDirective }}</p>
+	<p>Long Pressed: {{ longPressedDirective }}</p>
 
-  <button
-    v-on-long-press.prevent="onLongPressCallbackDirective"
-    class="ml-2 button small"
-  >
-    Press long
-  </button>
+	<button
+		v-on-long-press.prevent="onLongPressCallbackDirective"
+		class="ml-2 button small"
+	>
+		Press long
+	</button>
 
-  <button
-    v-on-long-press="[onLongPressCallbackDirective, { delay: 1000, modifiers: { stop: true } }]"
-    class="ml-2 button small"
-  >
-    Press long (with options)
-  </button>
+	<button
+		v-on-long-press="[onLongPressCallbackDirective, { delay: 1000, modifiers: { stop: true } }]"
+		class="ml-2 button small"
+	>
+		Press long (with options)
+	</button>
 
-  <button class="ml-2 button small" @click="resetDirective">
-    Reset
-  </button>
+	<button class="ml-2 button small" @click="resetDirective">Reset</button>
 </template>
 ```
 
@@ -190,46 +184,46 @@ function resetDirective() {
 
 ```ts
 export interface OnLongPressOptions {
-  /**
-   * Time in ms till `longpress` gets called
-   *
-   * @default 500
-   */
-  delay?: number | ((ev: PointerEvent) => number)
-  modifiers?: OnLongPressModifiers
-  /**
-   * Allowance of moving distance in pixels,
-   * The action will get canceled When moving too far from the pointerdown position.
-   * @default 10
-   */
-  distanceThreshold?: number | false
-  /**
-   * Function called when the ref element is released.
-   * @param duration how long the element was pressed in ms
-   * @param distance distance from the pointerdown position
-   * @param isLongPress whether the action was a long press or not
-   * @param pointerEvent the native {@link PointerEvent} triggered by the browser
-   */
-  onMouseUp?: (
-    duration: number,
-    distance: number,
-    isLongPress: boolean,
-    pointerEvent: PointerEvent,
-  ) => void
+	/**
+	 * Time in ms till `longpress` gets called
+	 *
+	 * @default 500
+	 */
+	delay?: number | ((ev: PointerEvent) => number);
+	modifiers?: OnLongPressModifiers;
+	/**
+	 * Allowance of moving distance in pixels,
+	 * The action will get canceled When moving too far from the pointerdown position.
+	 * @default 10
+	 */
+	distanceThreshold?: number | false;
+	/**
+	 * Function called when the ref element is released.
+	 * @param duration how long the element was pressed in ms
+	 * @param distance distance from the pointerdown position
+	 * @param isLongPress whether the action was a long press or not
+	 * @param pointerEvent the native {@link PointerEvent} triggered by the browser
+	 */
+	onMouseUp?: (
+		duration: number,
+		distance: number,
+		isLongPress: boolean,
+		pointerEvent: PointerEvent,
+	) => void;
 }
 export interface OnLongPressModifiers {
-  stop?: boolean
-  once?: boolean
-  prevent?: boolean
-  capture?: boolean
-  self?: boolean
+	stop?: boolean;
+	once?: boolean;
+	prevent?: boolean;
+	capture?: boolean;
+	self?: boolean;
 }
-export type OnLongPressReturn = () => void
+export type OnLongPressReturn = () => void;
 /** @deprecated use {@link OnLongPressReturn} instead */
-export type UseOnLongPressReturn = OnLongPressReturn
+export type UseOnLongPressReturn = OnLongPressReturn;
 export declare function onLongPress(
-  target: MaybeElementRef,
-  handler: (evt: PointerEvent) => void,
-  options?: OnLongPressOptions,
-): OnLongPressReturn
+	target: MaybeElementRef,
+	handler: (evt: PointerEvent) => void,
+	options?: OnLongPressOptions,
+): OnLongPressReturn;
 ```

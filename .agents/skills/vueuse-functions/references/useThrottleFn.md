@@ -1,4 +1,5 @@
 ---
+
 category: Utilities
 related: refThrottled, refDebounced, useDebounceFn
 ---
@@ -12,13 +13,13 @@ Throttle execution of a function. Especially useful for rate limiting execution 
 ## Usage
 
 ```ts
-import { useThrottleFn } from '@vueuse/core'
+import { useThrottleFn } from "@vueuse/core";
 
 const throttledFn = useThrottleFn(() => {
-  // do something, it will be called at most 1 time per second
-}, 1000)
+	// do something, it will be called at most 1 time per second
+}, 1000);
 
-useEventListener(window, 'resize', throttledFn)
+useEventListener(window, "resize", throttledFn);
 ```
 
 ## Recommended Reading
@@ -48,10 +49,10 @@ useEventListener(window, 'resize', throttledFn)
  * @__NO_SIDE_EFFECTS__
  */
 export declare function useThrottleFn<T extends FunctionArgs>(
-  fn: T,
-  ms?: MaybeRefOrGetter<number>,
-  trailing?: boolean,
-  leading?: boolean,
-  rejectOnCancel?: boolean,
-): PromisifyFn<T>
+	fn: T,
+	ms?: MaybeRefOrGetter<number>,
+	trailing?: boolean,
+	leading?: boolean,
+	rejectOnCancel?: boolean,
+): PromisifyFn<T>;
 ```

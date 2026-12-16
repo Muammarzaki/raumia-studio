@@ -1,4 +1,5 @@
 ---
+
 title: Teleport Component Best Practices
 impact: MEDIUM
 impactDescription: Teleport renders content outside the component's DOM position, which is essential for overlays but affects styling and layout
@@ -23,14 +24,15 @@ tags: [vue3, teleport, modal, overlay, positioning, responsive]
 When an ancestor has `transform`, `filter`, or `perspective`, fixed-position overlays can behave like they are locally positioned. Teleport escapes that context.
 
 **BAD:**
+
 ```vue
 <template>
-  <div class="animated-container">
-    <button @click="open = true">Open</button>
+	<div class="animated-container">
+		<button @click="open = true">Open</button>
 
-    <!-- Broken: fixed positioning is scoped to the transformed parent -->
-    <div v-if="open" class="modal">Modal</div>
-  </div>
+		<!-- Broken: fixed positioning is scoped to the transformed parent -->
+		<div v-if="open" class="modal">Modal</div>
+	</div>
 </template>
 
 <style>
@@ -47,15 +49,16 @@ When an ancestor has `transform`, `filter`, or `perspective`, fixed-position ove
 ```
 
 **GOOD:**
+
 ```vue
 <template>
-  <div class="animated-container">
-    <button @click="open = true">Open</button>
+	<div class="animated-container">
+		<button @click="open = true">Open</button>
 
-    <Teleport to="body">
-      <div v-if="open" class="modal">Modal</div>
-    </Teleport>
-  </div>
+		<Teleport to="body">
+			<div v-if="open" class="modal">Modal</div>
+		</Teleport>
+	</div>
 </template>
 ```
 
@@ -71,9 +74,9 @@ const isMobile = useMediaQuery('(max-width: 768px)')
 </script>
 
 <template>
-  <Teleport to="body" :disabled="isMobile">
-    <nav class="sidebar">Navigation</nav>
-  </Teleport>
+	<Teleport to="body" :disabled="isMobile">
+		<nav class="sidebar">Navigation</nav>
+	</Teleport>
 </template>
 ```
 
@@ -83,9 +86,9 @@ Teleport changes DOM position, not the Vue component tree. Props, emits, slots, 
 
 ```vue
 <template>
-  <Teleport to="body">
-    <ChildPanel :message="message" @close="open = false" />
-  </Teleport>
+	<Teleport to="body">
+		<ChildPanel :message="message" @close="open = false" />
+	</Teleport>
 </template>
 ```
 
@@ -95,13 +98,13 @@ Teleports to the same target append in declaration order:
 
 ```vue
 <template>
-  <Teleport to="#notifications">
-    <div>First</div>
-  </Teleport>
+	<Teleport to="#notifications">
+		<div>First</div>
+	</Teleport>
 
-  <Teleport to="#notifications">
-    <div>Second</div>
-  </Teleport>
+	<Teleport to="#notifications">
+		<div>Second</div>
+	</Teleport>
 </template>
 ```
 

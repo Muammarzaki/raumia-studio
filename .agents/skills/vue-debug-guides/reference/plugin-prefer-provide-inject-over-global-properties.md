@@ -102,12 +102,12 @@ If you must use globalProperties, you need proper type augmentation:
 
 ```typescript
 // types/vue.d.ts
-export {}
+export {};
 
-declare module 'vue' {
-  interface ComponentCustomProperties {
-    $translate: (key: string) => string
-  }
+declare module "vue" {
+	interface ComponentCustomProperties {
+		$translate: (key: string) => string;
+	}
 }
 ```
 

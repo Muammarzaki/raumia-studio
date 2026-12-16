@@ -1,6 +1,6 @@
 ---
-category: Component
----
+
+## category: Component
 
 # tryOnMounted
 
@@ -9,11 +9,9 @@ Safe `onMounted`. Call `onMounted()` if it's inside a component lifecycle, if no
 ## Usage
 
 ```ts
-import { tryOnMounted } from '@vueuse/core'
+import { tryOnMounted } from "@vueuse/core";
 
-tryOnMounted(() => {
-
-})
+tryOnMounted(() => {});
 ```
 
 ## Type Declarations
@@ -27,8 +25,8 @@ tryOnMounted(() => {
  * @param target
  */
 export declare function tryOnMounted(
-  fn: Fn,
-  sync?: boolean,
-  target?: ComponentInternalInstance | null,
-): void
+	fn: Fn,
+	sync?: boolean,
+	target?: ComponentInternalInstance | null,
+): void;
 ```

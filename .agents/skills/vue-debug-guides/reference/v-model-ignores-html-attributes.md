@@ -1,4 +1,5 @@
 ---
+
 title: v-model Ignores Initial HTML Attributes
 impact: HIGH
 impactDescription: v-model ignores value, checked, and selected HTML attributes - initial state must be set in JavaScript
@@ -20,6 +21,7 @@ Vue's v-model always treats the bound JavaScript state as the single source of t
 - [ ] Audit existing forms for hardcoded HTML default values that may be silently ignored
 
 **Incorrect:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -43,6 +45,7 @@ const country = ref('')  // No default selection!
 ```
 
 **Correct:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -69,15 +72,16 @@ const country = ref('us')
 ```javascript
 // Options API equivalent
 export default {
-  data() {
-    return {
-      username: 'default_user',
-      isSubscribed: true,
-      country: 'us'
-    }
-  }
-}
+	data() {
+		return {
+			username: "default_user",
+			isSubscribed: true,
+			country: "us",
+		};
+	},
+};
 ```
 
 ## Reference
+
 - [Vue.js Form Input Bindings](https://vuejs.org/guide/essentials/forms.html)

@@ -1,4 +1,5 @@
 ---
+
 title: Textarea Interpolation is One-Way Only - Use v-model for Two-Way Binding
 impact: HIGH
 impactDescription: Using {{ text }} inside textarea displays initial value but user input does NOT update the ref
@@ -20,6 +21,7 @@ Unlike v-model which provides two-way binding, interpolation only renders the in
 - [ ] Add linting rules to catch this pattern if possible
 
 **Incorrect:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -28,17 +30,18 @@ const message = ref('Hello World')
 </script>
 
 <template>
-  <!-- WRONG: One-way binding only! Shows initial value but edits don't update ref -->
-  <textarea>{{ message }}</textarea>
+	<!-- WRONG: One-way binding only! Shows initial value but edits don't update ref -->
+	<textarea>{{ message }}</textarea>
 
-  <!-- Also WRONG: User can type but changes are lost -->
-  <textarea>{{ userBio }}</textarea>
+	<!-- Also WRONG: User can type but changes are lost -->
+	<textarea>{{ userBio }}</textarea>
 
-  <!-- The textarea displays content but ref never updates -->
+	<!-- The textarea displays content but ref never updates -->
 </template>
 ```
 
 **Correct:**
+
 ```html
 <script setup>
 import { ref } from 'vue'
@@ -69,4 +72,5 @@ const message = ref('Hello World')
 ```
 
 ## Reference
+
 - [Vue.js Form Input Bindings - Multiline text](https://vuejs.org/guide/essentials/forms.html#multiline-text)

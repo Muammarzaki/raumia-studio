@@ -1,4 +1,5 @@
 ---
+
 title: Keep Props Stable to Minimize Child Re-renders
 impact: HIGH
 impactDescription: Passing changing props to list items causes ALL children to re-render unnecessarily
@@ -20,6 +21,7 @@ Move comparison logic to the parent and pass the boolean result instead. This is
 - [ ] Consider this pattern especially critical for large lists
 
 **Incorrect:**
+
 ```vue
 <script setup>
 import { ref } from 'vue'
@@ -34,13 +36,13 @@ const activeId = ref(null)
 </script>
 
 <template>
-  <!-- BAD: activeId changes -> ALL 100 ListItems re-render -->
-  <ListItem
-    v-for="item in list"
-    :key="item.id"
-    :id="item.id"
-    :active-id="activeId"
-  />
+	<!-- BAD: activeId changes -> ALL 100 ListItems re-render -->
+	<ListItem
+		v-for="item in list"
+		:key="item.id"
+		:id="item.id"
+		:active-id="activeId"
+	/>
 </template>
 ```
 
@@ -54,13 +56,14 @@ defineProps({
 </script>
 
 <template>
-  <div :class="{ active: id === activeId }">
-    {{ id }}
-  </div>
+	<div :class="{ active: id === activeId }">
+		{{ id }}
+	</div>
 </template>
 ```
 
 **Correct:**
+
 ```vue
 <script setup>
 import { ref } from 'vue'
@@ -75,13 +78,13 @@ const activeId = ref(null)
 </script>
 
 <template>
-  <!-- GOOD: Only items whose :active actually changed will re-render -->
-  <ListItem
-    v-for="item in list"
-    :key="item.id"
-    :id="item.id"
-    :active="item.id === activeId"
-  />
+	<!-- GOOD: Only items whose :active actually changed will re-render -->
+	<ListItem
+		v-for="item in list"
+		:key="item.id"
+		:id="item.id"
+		:active="item.id === activeId"
+	/>
 </template>
 ```
 
@@ -95,9 +98,9 @@ defineProps({
 </script>
 
 <template>
-  <div :class="{ active }">
-    {{ id }}
-  </div>
+	<div :class="{ active }">
+		{{ id }}
+	</div>
 </template>
 ```
 
@@ -106,35 +109,36 @@ defineProps({
 ```vue
 <!-- BAD: Passing index that could shift -->
 <Item
-  v-for="(item, index) in items"
-  :key="item.id"
-  :index="index"
-  :total="items.length"  <!-- Changes when list changes -->
+	v-for="(item, index) in items"
+	:key="item.id"
+	:index="index"
+	:total="items.length"<!-- Changes when list changes -->
 />
 
 <!-- BAD: Passing entire selection set -->
 <Item
-  v-for="item in items"
-  :key="item.id"
-  :selected-ids="selectedIds"  <!-- All items re-render on any selection -->
+	v-for="item in items"
+	:key="item.id"
+	:selected-ids="selectedIds"<!-- All items re-render on any selection -->
 />
 
 <!-- GOOD: Pre-compute the boolean -->
 <Item
-  v-for="item in items"
-  :key="item.id"
-  :selected="selectedIds.includes(item.id)"
+	v-for="item in items"
+	:key="item.id"
+	:selected="selectedIds.includes(item.id)"
 />
 ```
 
 ## Performance Impact Example
 
-| Scenario | Props Changed | Components Re-rendered |
-|----------|---------------|------------------------|
-| 100 items, pass `activeId` | 100 | 100 (all) |
-| 100 items, pass `:active` boolean | 2 | 2 (only changed) |
-| 1000 items, pass `activeId` | 1000 | 1000 (all) |
-| 1000 items, pass `:active` boolean | 2 | 2 (only changed) |
+| Scenario                           | Props Changed | Components Re-rendered |
+| ---------------------------------- | ------------- | ---------------------- |
+| 100 items, pass `activeId`         | 100           | 100 (all)              |
+| 100 items, pass `:active` boolean  | 2             | 2 (only changed)       |
+| 1000 items, pass `activeId`        | 1000          | 1000 (all)             |
+| 1000 items, pass `:active` boolean | 2             | 2 (only changed)       |
 
 ## Reference
+
 - [Vue.js Performance - Props Stability](https://vuejs.org/guide/best-practices/performance.html#props-stability)
